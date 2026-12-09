@@ -7,6 +7,7 @@
 
 ## Done
 
+- P07 follow-up (Review transcript hits): changed `buildTranscriptHits` (`src/core/review.js`) to emit one hit per matching segment with its own `t` and `text` (no clustering/joining) and `before`/`after` context only from non-hit neighbours (`null` otherwise); removed noisy `kurang` from `reviewCons` (`src/core/lexicon.js`); updated `review_test.js`, `.agents/rules/extraction-heuristics.md`, and `.agents/rules/testing.md`.
 - P07 (Review mode): split `Kupas.LEXICON.reviewKeywords` into `reviewVerdict`, `reviewCons`, and `reviewPros` with optional `-nya`/`nya` suffix matching in `compileWordList` (`src/core/lexicon.js`), added `Kupas.extractReview` + `Kupas.reviewToText` (`src/core/review.js`), added `Review` tab + kind chips + transcript search with context + collapsed all-chapters + Copy switch (`src/panel/panel.js`, `panel.css.js`, EN/ID locales), `tools/preview.html` review transcript sample lines, `review_test.js`, and `review` expectations in `fixtures_test.js` + all 10 `expected.json` files.
 
 - P06 (List mode): added `Kupas.LEXICON.listTitleWords` (`src/core/lexicon.js`), `Kupas.extractList` + `Kupas.listToText` (`src/core/list.js`), `List` tab + warnings + collapsed viewer candidates + Copy switch (`src/panel/panel.js`, `panel.css.js`, EN/ID locales), `list_test.js`, and `list` expectations in `fixtures_test.js` + all 10 `expected.json` files.
