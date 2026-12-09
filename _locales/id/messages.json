@@ -1,0 +1,34 @@
+{
+  "ext_name": {
+    "message": "Kupas",
+    "description": "Extension name."
+  },
+  "ext_description": {
+    "message": "Ubah resep, daftar top, dan ulasan YouTube jadi catatan rapi. Tanpa AI, tanpa API key.",
+    "description": "Extension description shown in the browser extensions page."
+  },
+  "action_title": {
+    "message": "Buka/tutup panel Kupas",
+    "description": "Tooltip for the toolbar button and description for the keyboard shortcut."
+  },
+  "panel_title": {
+    "message": "Kupas",
+    "description": "Heading text in the drawer header."
+  },
+  "panel_close": {
+    "message": "Tutup panel Kupas",
+    "description": "Accessible label for the drawer close button."
+  },
+  "panel_placeholder": {
+    "message": "Catatan untuk video ini akan muncul di sini pada versi berikutnya.",
+    "description": "Placeholder message shown inside the empty drawer on a watch page."
+  },
+  "panel_open_video_first": {
+    "message": "Buka video YouTube terlebih dahulu untuk menggunakan Kupas.",
+    "description": "Message shown when the drawer is opened on a non-watch YouTube page."
+  },
+  "error_generic": {
+    "message": "Terjadi kesalahan. Coba tutup lalu buka kembali panel.",
+    "description": "Generic fallback error message shown in the drawer."
+  }
+}

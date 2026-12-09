@@ -1,0 +1,34 @@
+{
+  "ext_name": {
+    "message": "Kupas",
+    "description": "Extension name."
+  },
+  "ext_description": {
+    "message": "Turn YouTube recipes, top lists, and reviews into tidy notes. No AI, no API key.",
+    "description": "Extension description shown in the browser extensions page."
+  },
+  "action_title": {
+    "message": "Toggle Kupas panel",
+    "description": "Tooltip for the toolbar button and description for the keyboard shortcut."
+  },
+  "panel_title": {
+    "message": "Kupas",
+    "description": "Heading text in the drawer header."
+  },
+  "panel_close": {
+    "message": "Close Kupas panel",
+    "description": "Accessible label for the drawer close button."
+  },
+  "panel_placeholder": {
+    "message": "Notes for this video will appear here in a later version.",
+    "description": "Placeholder message shown inside the empty drawer on a watch page."
+  },
+  "panel_open_video_first": {
+    "message": "Open a YouTube video first to use Kupas.",
+    "description": "Message shown when the drawer is opened on a non-watch YouTube page."
+  },
+  "error_generic": {
+    "message": "Something went wrong. Try closing and reopening the panel.",
+    "description": "Generic fallback error message shown in the drawer."
+  }
+}
