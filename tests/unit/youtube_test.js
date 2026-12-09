@@ -188,6 +188,32 @@ module.exports = (test, assert) => {
     assert.deepEqual(JSON.parse(JSON.stringify(res.chapters)), [{ t: 65, title: "Key moment", source: "auto_chapter" }]);
   });
 
+  test("youtube: parseWatch treats zero, live, and upcoming lengthSeconds as null", () => {
+    const zero = Kupas.parseWatch({
+      playerResponse: { videoDetails: { videoId: "abc12345678", lengthSeconds: "0" } }
+    });
+    assert.equal(zero.lengthSeconds, null);
+    assert.equal(zero.isLive, false);
+
+    const live = Kupas.parseWatch({
+      playerResponse: { videoDetails: { videoId: "abc12345678", isLive: true, lengthSeconds: "3600" } }
+    });
+    assert.equal(live.lengthSeconds, null);
+    assert.equal(live.isLive, true);
+
+    const upcoming = Kupas.parseWatch({
+      playerResponse: { videoDetails: { videoId: "abc12345678", isUpcoming: true, lengthSeconds: "3600" } }
+    });
+    assert.equal(upcoming.lengthSeconds, null);
+    assert.equal(upcoming.isLive, false);
+
+    const normal = Kupas.parseWatch({
+      playerResponse: { videoDetails: { videoId: "abc12345678", lengthSeconds: "405" } }
+    });
+    assert.equal(normal.lengthSeconds, 405);
+    assert.equal(normal.isLive, false);
+  });
+
   test("youtube: parseWatch returns parse_error on bad input", () => {
     assert.deepEqual(JSON.parse(JSON.stringify(Kupas.parseWatch(null))), { ok: false, reason: "parse_error" });
     assert.deepEqual(JSON.parse(JSON.stringify(Kupas.parseWatch({}))), { ok: false, reason: "parse_error" });

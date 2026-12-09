@@ -180,9 +180,12 @@
         nonEmpty(Kupas.textOf(secondaryInfo?.owner?.videoOwnerRenderer?.title)) ||
         nonEmpty(Kupas.textOf(Kupas._walk(initialData, "videoOwnerRenderer")[0]?.title));
 
+      const isLive = videoDetails?.isLive === true;
+      const isUpcoming = videoDetails?.isUpcoming === true;
       const rawLen = videoDetails?.lengthSeconds;
       const numLen = rawLen != null && rawLen !== "" ? Number(rawLen) : NaN;
-      const lengthSeconds = Number.isFinite(numLen) && numLen >= 0 ? numLen : null;
+      const lengthSeconds =
+        !isLive && !isUpcoming && Number.isFinite(numLen) && numLen > 0 ? numLen : null;
 
       let description = null;
       if (typeof videoDetails?.shortDescription === "string") {
@@ -222,6 +225,7 @@
         title,
         channel,
         lengthSeconds,
+        isLive,
         playability,
         description,
         chapters,

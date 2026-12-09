@@ -100,6 +100,26 @@ module.exports = (test, assert) => {
     assert.equal(Kupas.isSeekable("10", 600), false);
   });
 
+  test("buildOverview: keeps all description timestamps when lengthSeconds is null", () => {
+    const Kupas = loadCore();
+    const ov = plain(
+      Kupas.buildOverview({
+        watch: {
+          lengthSeconds: null,
+          chapters: [],
+          description: "0:00 Intro\n2:00 Middle\n5:00 End"
+        }
+      })
+    );
+    assert.deepEqual(ov.timestampList, [
+      { text: "Intro", t: 0, source: "description", detail: null },
+      { text: "Middle", t: 120, source: "description", detail: null },
+      { text: "End", t: 300, source: "description", detail: null }
+    ]);
+    assert.deepEqual(ov.nav, ov.timestampList);
+    assert.equal(Kupas.isSeekable(120, null), true);
+  });
+
   test("buildOverview: adds description_only_links warning and handles null/bad inputs", () => {
     const Kupas = loadCore();
     const ov = plain(

@@ -13,7 +13,7 @@ Facts below were measured on 10 real videos on 2026-12-08. YouTube changes these
 - `ytcfg.set({...})` holds `INNERTUBE_API_KEY`, `INNERTUBE_CLIENT_VERSION`, `VISITOR_DATA`, `HL`, `GL`.
 - **Title:** `playerResponse.videoDetails.title`, else `videoPrimaryInfoRenderer.title` (runs).
 - **Channel:** `videoDetails.author`, else `videoOwnerRenderer.title`.
-- **Length:** `videoDetails.lengthSeconds` (can be missing).
+- **Length:** `videoDetails.lengthSeconds` (can be missing; `"0"`, `isLive: true`, and `isUpcoming: true` are treated as unknown `null`).
 - **Description:** `videoDetails.shortDescription`, else `videoSecondaryInfoRenderer.attributedDescription.content`. YouTube may auto-translate the description into the UI language while chapters stay in the original language (seen on Cnext). Show what YouTube returns.
 - **Creator chapters:** `...decoratedPlayerBarRenderer...playerBar.multiMarkersPlayerBarRenderer.markersMap[].value.chapters[].chapterRenderer` → `title.simpleText`, `timeRangeStartMillis`.
 - **Auto chapters ("key moments"):** `macroMarkersListItemRenderer` inside `engagementPanels` → `title`, `timeDescription`. Label as `auto chapter` and use only when no creator chapters exist.

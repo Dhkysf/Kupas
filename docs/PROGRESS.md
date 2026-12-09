@@ -7,6 +7,8 @@
 
 ## Done
 
+- P09 audit finding #1: `Kupas.parseWatch` (`src/core/youtube.js`) now treats `lengthSeconds` <= 0, non-numeric, `isLive: true`, or `isUpcoming: true` as `null` (unknown) and exposes `isLive` (boolean); added unit tests in `youtube_test.js` and `overview_test.js`, and updated `.agents/rules/youtube-data.md`.
+
 - P08 (Classifier + polish): added `Kupas.classifyVideo` (`src/core/classify.js`) + `classify_test.js` + `classify.tab` expectations on all 10 fixtures; computed overview/extractors once per video (and on transcript load); auto-selected default tab (or fixed `defaultTab` from settings) with screen-reader `auto` hint; muted empty tabs (`Nothing found for this video`, still clickable); added `src/content/settings.js` (`chrome.storage.sync` key `kupas.settings`, `Kupas.log` gated by `debug`), in-drawer Settings view (gear button, Back button, focus management, About), debug-gated Data tab, `tools/chrome_stub.js` storage/manifest/`?settings=` stubs, and `settings_test.js` + `repo_check_test.js` storage check. Confirmed description-collapse fix live 2026-12-10 after reloading the extension and the YouTube tab.
 - P08 follow-up (drawer `[hidden]` fix): added `[hidden] { display: none !important; }` at the top of `src/panel/panel.css.js` so `.kupas-list` / `.kupas-tabs` / `.kupas-video-bar` display rules cannot override the `hidden` attribute (fixes removed-lines toggle, tab panels, video bar, and tab bar); added `repo_check_test.js` guard and updated `.agents/rules/extension-mv3.md`.
 
