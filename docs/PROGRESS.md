@@ -2,10 +2,13 @@
 
 ## Current state
 
-- **Phase:** P09 audit + fixes complete (2026-12-10) — Must-fix 3 fixed in A1–A3.
-- **Next:** P10 — Release v0.1.0.
+- **Version:** 0.1.0
+- **Phase:** P10 release prep complete (2026-12-10) — pending owner's manual release steps.
+- **Next:** Owner runs `@release-checklist` §3–4 (Chrome + Edge smoke test, tag, push, GitHub Release).
 
 ## Done
+
+- P10 (Release v0.1.0 prep): added `icons/icon-{16,32,48,128}.png` + `docs/assets/icon-1024.png`, bumped `manifest.json` to `0.1.0` with `icons` and `action.default_icon`, added `PRIVACY.md`, `CHANGELOG.md`, `docs/STORE.md`, updated `README.md` with release install guide, added zero-dependency deterministic `tools/pack.js` + `tests/unit/pack_test.js`, and added SemVer/icon/privacy/changelog checks to `tests/unit/repo_check_test.js`.
 
 - P09 audit fixes (A1–A6): `347d290` (A1: zero/live `lengthSeconds` as unknown), `c8a0640` + `43beb46` (A2: transcript cleanup navigation guard, `truncated` flag), `6904169` + `3350f1a` (A3: cache cap at 30, `main_test.js`), `2347909` (A4: muted tab contrast, focus, `dir="auto"`), `4fcf400` + `ec9d064` (A5: `why_*` i18n, labels, restricted notice), `06c3dc5` (A6: single loading render, status line).
 
@@ -49,22 +52,17 @@
 - [x] P07 Review mode
 - [x] P08 Classifier + polish
 - [x] P09 Audit + fixes
-- [ ] P10 Release v0.1.0
+- [x] P10 Release v0.1.0 (prep done; pending owner's manual release steps)
 
 ## Open manual checks (owner)
 
-- **Tip:** After every update: Reload Kupas at `chrome://extensions`, then refresh the YouTube tab.
-- P09 (transcript nav guard): Reload → refresh YouTube → open a long video → Load transcript and immediately click another video in the sidebar → the new page does not jump and nothing on it closes; then Load transcript normally on `n1j8vqOqcYg` (gameranx) → still 327 lines.
-- P08 (Chrome, then Edge): Reload Kupas → refresh YouTube → open `LCx46_E4th0` (opens on Recipe), click a top-N video in the sidebar (opens on List), `8FE9HxKxeWY` (Review), `RcakhQN0lOM` (Overview) → gear → "Open on: Overview" → next video opens on Overview → set back to Auto → turn on "Show raw data tab" → Data tab appears → turn it off → gone → close and reopen Chrome → settings are kept.
-
-- P07 (Chrome, then Edge): Reload → refresh YouTube → Review tab on `8FE9HxKxeWY` (`Kesimpulan`, `Kekurangan ARM`, `Minus` at the top; click `Minus` → jumps to `12:55`), `oPZY7nKtUTc` (`Kesimpulan`; then Search transcript), `RcakhQN0lOM` (pinned note; Search transcript → lines with context, click one → jumps) → Copy on okemudin → paste into Notepad.
-
-- P06 (Chrome, then Edge): Reload → refresh YouTube → List tab on `n1j8vqOqcYg` (20 games + Intro/Bonus apart), `0QqQwvTf1vY` (ranks without names, rank 6 missing, disagreement warning, open the viewer list), `xYnJFR-GE0w` (42 games from a viewer comment, click `0:14` → jumps), `QxUnueSg1Rs` (price chapters + viewer phone list), and one recipe video ("No list found") → Copy on Cnext → paste into Notepad.
-
-- P05 (Chrome, then Edge): Reload → refresh YouTube → Recipe tab on `LCx46_E4th0` (4 groups + 7 steps), `5zHFg0F1_Ao` (3 groups + chapter outline, click a step time → jumps), `PzSHErWPv1M` (9 ingredients, then "Load transcript" → spoken steps appear), and one non-recipe video (honest "no recipe" line) → Copy on Rudy → paste into Notepad.
-- P04b (Chrome, then Edge): Reload → refresh YouTube → `5zHFg0F1_Ao` (5 chapters once, inline clickable timestamps in Description, separate-row toggles, single-line ellipsis on removed lines, Copy → Notepad) → `RcakhQN0lOM` (links-only notice, removed lines toggle, Load transcript + seek) → `0QqQwvTf1vY` (pinned creator note + Data tab).
-- P04/transcript collapse: Reload extension → refresh YouTube → `LCx46_E4th0` with description collapsed → "Load transcript" → description is collapsed again and page did not jump; then open description by hand → Refresh in drawer → "Load transcript" → description stays open.
-- P02b/P03b: Edge and logged-out runs still open.
+- **Smoke test (`@release-checklist` §3, Chrome AND Edge):**
+  - Remove the unpacked dev copy, unzip `dist/kupas-0.1.0.zip`, and load the unzipped folder.
+  - Open each acceptance video from `docs/PLAN.md` §7: the drawer opens on the expected tab and shows the expected result.
+  - Click a timestamp → the video jumps. Copy → clipboard has plain text.
+  - Navigate from one video to another without reloading → the drawer updates.
+  - YouTube dark and light theme both readable.
+  - DevTools console on the YouTube tab: no `[Kupas]` errors (with debug off there should be no output at all).
 
 ## Known issues
 

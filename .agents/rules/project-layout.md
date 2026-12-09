@@ -12,7 +12,7 @@ manifest.json
 _locales/
   en/messages.json
   id/messages.json
-icons/                      16/32/48/128 px PNG (P10; until then Chrome shows a default letter icon)
+icons/                      16/32/48/128 px PNG
 src/
   background/worker.js      toolbar + shortcut -> "kupas:toggle" message
   core/                     pure functions, Node-testable
@@ -40,7 +40,7 @@ src/
 tests/
   run_all.js
   helpers/harness.js
-  unit/*_test.js            agents, classify, comments, fetch, fixtures, list, main, numbers, overview, pagedata, recipe, repo_check, review, settings, text, transcript, youtube
+  unit/*_test.js            agents, classify, comments, fetch, fixtures, list, main, numbers, overview, pack, pagedata, recipe, repo_check, review, settings, text, transcript, youtube
   fixtures/videos/<id>/     watch.json, comments.json, expected.json (transcript.json in P03)
   fixtures/raw/             git-ignored raw captures
 tools/
@@ -48,11 +48,12 @@ tools/
   preview.html              fake watch page that loads the content scripts with stubbed chrome.* APIs (fixtures from P02)
   chrome_stub.js            chrome.i18n / runtime / storage stubs for preview.html
   capture_fixture.js        fetch + trim + anonymise a video into tests/fixtures/
-  pack.js                   (P10) allowlisted zip for release
+  pack.js                   allowlisted zip for release
 docs/
-  PLAN.md  PROGRESS.md  DECISIONS.md
+  assets/icon-1024.png
+  PLAN.md  PROGRESS.md  DECISIONS.md  STORE.md
 .agents/rules/*.md  .agents/skills/*/SKILL.md
-AGENTS.md  README.md  LICENSE  PRIVACY.md (P10)  .gitignore
+AGENTS.md  README.md  LICENSE  PRIVACY.md  CHANGELOG.md  .gitignore
 ```
 
 ## Content-script load order (`manifest.json`)
