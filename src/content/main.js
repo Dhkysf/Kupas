@@ -138,7 +138,7 @@
         return;
       }
 
-      Kupas.panel.toggle({ status: "loading", videoId: currentVideoId, onRefresh: handleRefresh });
+      Kupas.panel.toggle();
       loadCurrent({ refresh: false });
     } catch (err) {
       if (typeof Kupas.log === "function") Kupas.log("toggle error", err);

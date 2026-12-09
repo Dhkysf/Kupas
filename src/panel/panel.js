@@ -22,6 +22,8 @@
   let tabsEl = null;
   let bodyEl = null;
   let statusEl = null;
+  let srStatusEl = null;
+  let statusTimer = null;
   let copyBtn = null;
   let refreshBtn = null;
   let settingsBtn = null;
@@ -112,14 +114,29 @@
     host.dataset.theme = document.documentElement.hasAttribute("dark") ? "dark" : "light";
   }
 
+  function setStatus(text) {
+    if (statusTimer) {
+      clearTimeout(statusTimer);
+      statusTimer = null;
+    }
+    if (!statusEl) return;
+    statusEl.textContent = text || "";
+    if (text) {
+      statusTimer = setTimeout(() => {
+        statusTimer = null;
+        if (statusEl) statusEl.textContent = "";
+      }, 4000);
+    }
+  }
+
   function seekTo(seconds) {
     const v = document.querySelector("#movie_player video") || document.querySelector("video");
     if (!v) {
-      if (statusEl) statusEl.textContent = t("panel_no_player");
+      setStatus(t("panel_no_player"));
       return;
     }
     v.currentTime = seconds;
-    if (statusEl) statusEl.textContent = t("panel_jumped_to", [Kupas.formatTime(seconds)]);
+    setStatus(t("panel_jumped_to", [Kupas.formatTime(seconds)]));
   }
 
   function makeTimeBtn(seconds, labelText) {
@@ -248,9 +265,9 @@
               : Kupas.overviewToText(overview, labels);
       const text = [header, body].filter(Boolean).join("\n\n");
       await navigator.clipboard.writeText(text);
-      if (statusEl) statusEl.textContent = t("panel_copied");
+      setStatus(t("panel_copied"));
     } catch {
-      if (statusEl) statusEl.textContent = t("panel_copy_failed");
+      setStatus(t("panel_copy_failed"));
     }
   }
 
@@ -319,9 +336,13 @@
     statusEl.setAttribute("role", "status");
     statusEl.setAttribute("aria-live", "polite");
 
+    srStatusEl = makeEl("p", "kupas-sr-only");
+    srStatusEl.setAttribute("role", "status");
+    srStatusEl.setAttribute("aria-live", "polite");
+
     bodyEl = makeEl("div", "kupas-body");
 
-    drawer.append(header, videoBarEl, tabsEl, statusEl, bodyEl);
+    drawer.append(header, videoBarEl, tabsEl, statusEl, srStatusEl, bodyEl);
     shadow.append(style, drawer);
     document.body.appendChild(host);
 
@@ -1101,7 +1122,7 @@
     videoBarEl.hidden = true;
     copyBtn.disabled = true;
     refreshBtn.disabled = true;
-    statusEl.textContent = "";
+    setStatus("");
 
     const bar = makeEl("div", "kupas-settings-bar");
     const backBtn = makeEl("button", "kupas-btn", `\u2190 ${t("settings_back")}`);
@@ -1135,7 +1156,7 @@
       if (typeof Kupas.setSettings === "function") {
         currentSettings = await Kupas.setSettings({ defaultTab: select.value });
       }
-      statusEl.textContent = t("settings_saved");
+      setStatus(t("settings_saved"));
     });
     settingsSelectEl = select;
     tabField.append(tabLabel, select);
@@ -1150,7 +1171,7 @@
       if (typeof Kupas.setSettings === "function") {
         currentSettings = await Kupas.setSettings({ debug: check.checked });
       }
-      statusEl.textContent = t("settings_saved");
+      setStatus(t("settings_saved"));
     });
     settingsDebugEl = check;
     checkRow.append(check, makeEl("span", "", t("settings_debug")));
@@ -1250,7 +1271,8 @@
 
       if (status === "loading") {
         bodyEl.setAttribute("aria-busy", "true");
-        statusEl.textContent = t("panel_loading");
+        setStatus(t("panel_loading"));
+        if (srStatusEl) srStatusEl.textContent = "";
         bodyEl.appendChild(makeEl("p", "kupas-message", t("panel_loading")));
         return;
       }
@@ -1259,7 +1281,8 @@
 
       if (status === "error") {
         const msg = errorMessage(state && state.reason);
-        statusEl.textContent = msg;
+        setStatus(msg);
+        if (srStatusEl) srStatusEl.textContent = "";
         const box = makeEl("div", "kupas-error-box");
         box.appendChild(makeEl("p", "kupas-message", msg));
         if (currentOnRefresh) {
@@ -1273,7 +1296,8 @@
       }
 
       if (status === "data" && state && state.watch) {
-        statusEl.textContent = t("panel_loaded");
+        setStatus("");
+        if (srStatusEl) srStatusEl.textContent = t("panel_loaded");
         const titleText = state.watch.title || t("debug_unknown");
         const channelText = state.watch.channel || t("debug_unknown");
         videoTitleEl.textContent = titleText;
@@ -1286,7 +1310,8 @@
         return;
       }
 
-      statusEl.textContent = "";
+      setStatus("");
+      if (srStatusEl) srStatusEl.textContent = "";
       bodyEl.appendChild(makeEl("p", "kupas-message", t("panel_open_video_first")));
     } catch {
       // Never break YouTube.
@@ -1298,7 +1323,7 @@
     if (!isOpen()) {
       previousFocus = document.activeElement;
     }
-    render(state);
+    if (state) render(state);
     host.dataset.open = "true";
     if (closeBtn) {
       closeBtn.focus();
