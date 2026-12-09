@@ -1,0 +1,10 @@
+node_modules/
+dist/
+tests/fixtures/raw/
+.codegraph/
+/AUDIT*.md
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
