@@ -147,6 +147,15 @@
       "sebutan terhormat",
       "outro",
       "kesimpulan"
+    ]),
+    listTitleWords: Object.freeze([
+      "top",
+      "best",
+      "terbaik",
+      "rekomendasi",
+      "ranking",
+      "tier list",
+      "daftar"
     ])
   });
 
