@@ -7,6 +7,7 @@
 
 ## Done
 
+- P09 audit findings #2, #4, #11, #14: `src/content/transcript.js` now skips UI/scroll/focus/collapse/last-panel cleanup when `currentPageVideoId() !== videoId` in `finally`, uses `findVisible(SELECTORS.panelCloseBtn, panel)` (removing unused `descriptionCollapse`), and sets `truncated: true` when lazy-scroll hits `MAX_ROWS` or `LAZY_TIMEOUT_MS` while rows are still growing; `src/panel/panel.js` + EN/ID locales show the `transcript_truncated` note in Overview/Recipe/Review; `tools/preview.html` adds `?panel=huge`; `src/content/fetch.js` and `src/content/transcript.js` cap per-video caches at 30 (LRU, never evicting in-flight Promises) with 3 fail-first tests in `fetch_test.js`.
 - P09 audit finding #1: `Kupas.parseWatch` (`src/core/youtube.js`) now treats `lengthSeconds` <= 0, non-numeric, `isLive: true`, or `isUpcoming: true` as `null` (unknown) and exposes `isLive` (boolean); added unit tests in `youtube_test.js` and `overview_test.js`, and updated `.agents/rules/youtube-data.md`.
 
 - P08 (Classifier + polish): added `Kupas.classifyVideo` (`src/core/classify.js`) + `classify_test.js` + `classify.tab` expectations on all 10 fixtures; computed overview/extractors once per video (and on transcript load); auto-selected default tab (or fixed `defaultTab` from settings) with screen-reader `auto` hint; muted empty tabs (`Nothing found for this video`, still clickable); added `src/content/settings.js` (`chrome.storage.sync` key `kupas.settings`, `Kupas.log` gated by `debug`), in-drawer Settings view (gear button, Back button, focus management, About), debug-gated Data tab, `tools/chrome_stub.js` storage/manifest/`?settings=` stubs, and `settings_test.js` + `repo_check_test.js` storage check. Confirmed description-collapse fix live 2026-12-10 after reloading the extension and the YouTube tab.
@@ -48,6 +49,7 @@
 ## Open manual checks (owner)
 
 - **Tip:** After every update: Reload Kupas at `chrome://extensions`, then refresh the YouTube tab.
+- P09 (transcript nav guard): Reload → refresh YouTube → open a long video → Load transcript and immediately click another video in the sidebar → the new page does not jump and nothing on it closes; then Load transcript normally on `n1j8vqOqcYg` (gameranx) → still 327 lines.
 - P08 (Chrome, then Edge): Reload Kupas → refresh YouTube → open `LCx46_E4th0` (opens on Recipe), click a top-N video in the sidebar (opens on List), `8FE9HxKxeWY` (Review), `RcakhQN0lOM` (Overview) → gear → "Open on: Overview" → next video opens on Overview → set back to Auto → turn on "Show raw data tab" → Data tab appears → turn it off → gone → close and reopen Chrome → settings are kept.
 
 - P07 (Chrome, then Edge): Reload → refresh YouTube → Review tab on `8FE9HxKxeWY` (`Kesimpulan`, `Kekurangan ARM`, `Minus` at the top; click `Minus` → jumps to `12:55`), `oPZY7nKtUTc` (`Kesimpulan`; then Search transcript), `RcakhQN0lOM` (pinned note; Search transcript → lines with context, click one → jumps) → Copy on okemudin → paste into Notepad.

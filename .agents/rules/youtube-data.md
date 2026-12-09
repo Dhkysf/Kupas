@@ -38,8 +38,9 @@ Facts below were measured on 10 real videos on 2026-12-08. YouTube changes these
   - Open button: `ytd-video-description-transcript-section-renderer button` (pick first visible; if missing, click visible `#description ytd-text-inline-expander > tp-yt-paper-button#expand` once, remember its `ytd-text-inline-expander`, and collapse via that same expander's `:scope > tp-yt-paper-button#collapse` after waiting until visible).
   - Chips: if the "In this video" panel opens, click the Transcript chip.
   - Rows: `transcript-segment-view-model` (`.ytwTranscriptSegmentViewModelTimestamp` + `span[role="text"]`, ignoring `.ytwTranscriptSegmentViewModelTimestampA11yLabel`), falling back to legacy `ytd-transcript-segment-renderer` (`.segment-timestamp` + `.segment-text`).
-  - Lazy list: scroll the rows' scrollable ancestor to the bottom in steps (≤ 20 s, ≤ 5000 rows, 2 stable checks), then normalize via `Kupas.normalizeTranscript`.
-  - Cleanup: if Kupas opened the panel, click its close button (`#visibility-button button`, `button[aria-label='Close']` / `'Tutup'`) in `finally` and restore `window.scrollY` + focus.
+  - Lazy list: scroll the rows' scrollable ancestor to the bottom in steps (≤ 20 s, ≤ 5000 rows, 2 stable checks), then normalize via `Kupas.normalizeTranscript`. If it stops at `MAX_ROWS` or `LAZY_TIMEOUT_MS` while rows are still growing, return `{ ok: true, segments, layout, truncated: true }` and show a muted `transcript_truncated` note in panel transcript sections.
+  - Cleanup: if Kupas opened the panel, click its visible close button (`findVisible(SELECTORS.panelCloseBtn, panel)`) in `finally` and restore `window.scrollY` + focus. If the page video changed before cleanup (`currentPageVideoId() !== videoId`), skip `window.scrollTo`, focus restore, description collapse, scroller restore, and the "last visible panel" fallback (only close `openedPanel` if still connected).
+  - Cache: per-video transcript cache is capped at 30 videos (LRU; reading re-inserts; in-flight reads live in a separate map and are never evicted).
 - **Failure reasons:** `no_transcript_button`, `panel_timeout`, `no_rows`, `video_changed`. Verify selectors on a live page when rows come back zero.
 
 ## Parsing rules
@@ -48,5 +49,5 @@ Facts below were measured on 10 real videos on 2026-12-08. YouTube changes these
 - Text helpers: `simpleText`, `runs[].text`, `content` — one helper `textOf(node)` in `src/core/`.
 
 ## Requests (ADR-07)
-- Only after the drawer opens or Refresh is pressed. One watch page + one comments page + one transcript per video, cached per video ID for the tab's life. At most one retry on a network error, or one retry with `credentials: "omit"` on comments HTTP 401/403.
+- Only after the drawer opens or Refresh is pressed. One watch page + one comments page + one transcript per video, cached per video ID (capped at 30 videos, LRU; reading re-inserts; in-flight Promises are never evicted). At most one retry on a network error, or one retry with `credentials: "omit"` on comments HTTP 401/403.
 - No requests to any host other than `www.youtube.com`.
