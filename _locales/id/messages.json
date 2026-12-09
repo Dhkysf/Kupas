@@ -79,6 +79,10 @@
     "message": "Daftar",
     "description": "Label for the List tab."
   },
+  "panel_tab_review": {
+    "message": "Ulasan",
+    "description": "Label for the Review tab."
+  },
   "panel_tab_data": {
     "message": "Data",
     "description": "Label for the raw Data tab."
@@ -330,5 +334,45 @@
   "list_and": {
     "message": "dan",
     "description": "Conjunction used when joining two or more rank numbers in warnings."
+  },
+  "review_section_jump_to": {
+    "message": "Lompat ke",
+    "description": "Heading for highlighted review chapters in the Review tab."
+  },
+  "review_section_transcript": {
+    "message": "Dari transkrip",
+    "description": "Heading for transcript keyword hits in the Review tab."
+  },
+  "review_all_chapters": {
+    "message": "Semua bab ($1)",
+    "description": "Summary label for the collapsed all-chapters list in the Review tab."
+  },
+  "review_not_found_yet": {
+    "message": "Belum ada bagian ulasan yang ditemukan.",
+    "description": "Message shown on the Review tab when no highlights are found and transcript is not loaded yet."
+  },
+  "review_warn_no_written": {
+    "message": "Kreator tidak menandai kesimpulan atau kekurangan di bab.",
+    "description": "Warning shown on the Review tab when no chapters match review keywords."
+  },
+  "review_search_transcript": {
+    "message": "Cari di transkrip",
+    "description": "Button label to load and search the transcript for review keywords."
+  },
+  "review_transcript_none": {
+    "message": "Tidak ada kata ulasan yang ditemukan di transkrip.",
+    "description": "Message shown when the transcript has no review keyword hits."
+  },
+  "review_kind_verdict": {
+    "message": "kesimpulan",
+    "description": "Chip label for verdict review highlights and hits."
+  },
+  "review_kind_cons": {
+    "message": "kekurangan",
+    "description": "Chip label for cons review highlights and hits."
+  },
+  "review_kind_pros": {
+    "message": "kelebihan",
+    "description": "Chip label for pros review highlights and hits."
   }
 }

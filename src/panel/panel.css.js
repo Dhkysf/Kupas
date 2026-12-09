@@ -175,7 +175,7 @@
 }
 
 .kupas-tab {
-  padding: 6px 10px;
+  padding: 6px 8px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
@@ -536,6 +536,28 @@
 
 .kupas-candidate[open] .kupas-candidate-summary {
   margin-bottom: 8px;
+}
+
+.kupas-kind-chip {
+  font-weight: 600;
+}
+
+.kupas-kind-verdict {
+  background: var(--banner-bg);
+  color: var(--banner-fg);
+}
+
+.kupas-kind-cons {
+  background: var(--error-bg);
+  color: var(--error-fg);
+}
+
+.kupas-context-line {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 `;
 })();

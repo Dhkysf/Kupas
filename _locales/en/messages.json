@@ -79,6 +79,10 @@
     "message": "List",
     "description": "Label for the List tab."
   },
+  "panel_tab_review": {
+    "message": "Review",
+    "description": "Label for the Review tab."
+  },
   "panel_tab_data": {
     "message": "Data",
     "description": "Label for the raw Data tab."
@@ -330,5 +334,45 @@
   "list_and": {
     "message": "and",
     "description": "Conjunction used when joining two or more rank numbers in warnings."
+  },
+  "review_section_jump_to": {
+    "message": "Jump to",
+    "description": "Heading for highlighted review chapters in the Review tab."
+  },
+  "review_section_transcript": {
+    "message": "From the transcript",
+    "description": "Heading for transcript keyword hits in the Review tab."
+  },
+  "review_all_chapters": {
+    "message": "All chapters ($1)",
+    "description": "Summary label for the collapsed all-chapters list in the Review tab."
+  },
+  "review_not_found_yet": {
+    "message": "No review sections found yet.",
+    "description": "Message shown on the Review tab when no highlights are found and transcript is not loaded yet."
+  },
+  "review_warn_no_written": {
+    "message": "The creator did not mark the verdict or cons in chapters.",
+    "description": "Warning shown on the Review tab when no chapters match review keywords."
+  },
+  "review_search_transcript": {
+    "message": "Search transcript",
+    "description": "Button label to load and search the transcript for review keywords."
+  },
+  "review_transcript_none": {
+    "message": "No review words found in the transcript.",
+    "description": "Message shown when the transcript has no review keyword hits."
+  },
+  "review_kind_verdict": {
+    "message": "verdict",
+    "description": "Chip label for verdict review highlights and hits."
+  },
+  "review_kind_cons": {
+    "message": "cons",
+    "description": "Chip label for cons review highlights and hits."
+  },
+  "review_kind_pros": {
+    "message": "pros",
+    "description": "Chip label for pros review highlights and hits."
   }
 }

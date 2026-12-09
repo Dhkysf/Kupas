@@ -200,7 +200,14 @@
           steps: t("recipe_section_steps"),
           items: t("list_section_items"),
           nonRanked: t("list_section_non_ranked"),
-          candidate: t("list_candidate_summary")
+          candidate: t("list_candidate_summary"),
+          highlights: t("review_section_jump_to"),
+          transcriptHits: t("review_section_transcript")
+        },
+        kinds: {
+          verdict: t("review_kind_verdict"),
+          cons: t("review_kind_cons"),
+          pros: t("review_kind_pros")
         },
         nameNotWritten: t("list_name_not_written"),
         andWord: t("list_and"),
@@ -239,7 +246,17 @@
                 }),
                 labels
               )
-            : Kupas.overviewToText(overview, labels);
+            : activeTabId === "review"
+              ? Kupas.reviewToText(
+                  Kupas.extractReview({
+                    watch: currentState.watch,
+                    comments: currentState.comments,
+                    transcript: currentState.transcript || null,
+                    overview
+                  }),
+                  labels
+                )
+              : Kupas.overviewToText(overview, labels);
       const text = [header, body].filter(Boolean).join("\n\n");
       await navigator.clipboard.writeText(text);
       if (statusEl) statusEl.textContent = t("panel_copied");
@@ -597,43 +614,43 @@
     container.appendChild(comSec);
   }
 
+  function appendTranscriptLoader(parent, state, onLoaded, btnLabel) {
+    parent.appendChild(makeEl("p", "kupas-meta", t("debug_transcript_note")));
+    const loadBtn = makeEl("button", "kupas-btn", btnLabel || t("debug_transcript_load"));
+    loadBtn.type = "button";
+    const trStatus = makeEl("p", "kupas-meta", "");
+    trStatus.setAttribute("role", "status");
+    trStatus.setAttribute("aria-live", "polite");
+
+    loadBtn.addEventListener("click", async () => {
+      loadBtn.disabled = true;
+      trStatus.textContent = t("debug_transcript_loading");
+      try {
+        const res = await state.onLoadTranscript();
+        if (!parent.isConnected) return;
+        if (!res) {
+          trStatus.textContent = "";
+          return;
+        }
+        if (!res.ok) {
+          trStatus.textContent = errorMessage(res.reason);
+          return;
+        }
+        state.transcript = res;
+        onLoaded();
+      } catch {
+        if (parent.isConnected) trStatus.textContent = t("error_generic");
+      } finally {
+        if (parent.isConnected) loadBtn.disabled = false;
+      }
+    });
+
+    parent.append(loadBtn, trStatus);
+  }
+
   function renderRecipeTab(container, state) {
     const watch = state.watch;
     const len = watch.lengthSeconds;
-
-    function appendTranscriptLoader(parent) {
-      parent.appendChild(makeEl("p", "kupas-meta", t("debug_transcript_note")));
-      const loadBtn = makeEl("button", "kupas-btn", t("debug_transcript_load"));
-      loadBtn.type = "button";
-      const trStatus = makeEl("p", "kupas-meta", "");
-      trStatus.setAttribute("role", "status");
-      trStatus.setAttribute("aria-live", "polite");
-
-      loadBtn.addEventListener("click", async () => {
-        loadBtn.disabled = true;
-        trStatus.textContent = t("debug_transcript_loading");
-        try {
-          const res = await state.onLoadTranscript();
-          if (!parent.isConnected) return;
-          if (!res) {
-            trStatus.textContent = "";
-            return;
-          }
-          if (!res.ok) {
-            trStatus.textContent = errorMessage(res.reason);
-            return;
-          }
-          state.transcript = res;
-          paint();
-        } catch {
-          if (parent.isConnected) trStatus.textContent = t("error_generic");
-        } finally {
-          if (parent.isConnected) loadBtn.disabled = false;
-        }
-      });
-
-      parent.append(loadBtn, trStatus);
-    }
 
     function paint() {
       container.replaceChildren();
@@ -663,7 +680,7 @@
         } else if (state.transcript) {
           container.appendChild(makeEl("p", "kupas-meta", t("recipe_warn_steps_none")));
         } else if (typeof state.onLoadTranscript === "function") {
-          appendTranscriptLoader(container);
+          appendTranscriptLoader(container, state, paint);
         }
         return;
       }
@@ -711,7 +728,7 @@
       }
 
       if (recipe.needsTranscript && typeof state.onLoadTranscript === "function") {
-        appendTranscriptLoader(stepsSec);
+        appendTranscriptLoader(stepsSec, state, paint);
       }
       container.appendChild(stepsSec);
     }
@@ -836,10 +853,114 @@
     }
   }
 
+  function makeKindChip(kind) {
+    const key =
+      kind === "verdict" ? "review_kind_verdict" : kind === "cons" ? "review_kind_cons" : "review_kind_pros";
+    return makeEl("span", `kupas-chip kupas-kind-chip kupas-kind-${kind}`, t(key));
+  }
+
+  function renderReviewTab(container, state) {
+    const watch = state.watch;
+    const len = watch.lengthSeconds;
+
+    function paint() {
+      container.replaceChildren();
+      const overview = Kupas.buildOverview({
+        watch,
+        comments: state.comments,
+        transcript: state.transcript || null
+      });
+      const review = Kupas.extractReview({
+        watch,
+        comments: state.comments,
+        transcript: state.transcript || null,
+        overview
+      });
+
+      if (!review.hasReview && review.needsTranscript) {
+        container.appendChild(makeEl("p", "kupas-message", t("review_not_found_yet")));
+      }
+
+      if (review.highlights.length > 0) {
+        const jumpSec = makeSection(t("review_section_jump_to"), review.highlights[0].source);
+        const ul = makeEl("ul", "kupas-list");
+        for (const item of review.highlights) {
+          const li = makeItemRow(item, len, { hideSourceChip: true });
+          li.appendChild(makeKindChip(item.detail?.kind || "pros"));
+          ul.appendChild(li);
+        }
+        jumpSec.appendChild(ul);
+        container.appendChild(jumpSec);
+      } else if (review.warnings.includes("no_written_review")) {
+        container.appendChild(makeEl("p", "kupas-notice", t("review_warn_no_written")));
+      }
+
+      if (typeof state.onLoadTranscript === "function" || state.transcript) {
+        const trSec = makeSection(
+          t("review_section_transcript"),
+          review.transcriptHits.length > 0 ? "transcript" : null
+        );
+        if (review.needsTranscript) {
+          appendTranscriptLoader(trSec, state, paint, t("review_search_transcript"));
+        } else if (review.transcriptHits.length > 0) {
+          const ul = makeEl("ul", "kupas-list");
+          for (const hit of review.transcriptHits) {
+            const li = makeEl("li", "kupas-row");
+            if (Kupas.isSeekable(hit.t, len)) {
+              li.appendChild(makeTimeBtn(hit.t));
+            }
+            const body = makeEl("div", "kupas-row-body");
+            const ctx = hit.detail?.context;
+            if (ctx && ctx.before) {
+              body.appendChild(makeEl("span", "kupas-context-line", ctx.before));
+            }
+            body.appendChild(makeEl("span", "kupas-row-text", hit.text || ""));
+            if (ctx && ctx.after) {
+              body.appendChild(makeEl("span", "kupas-context-line", ctx.after));
+            }
+            li.appendChild(body);
+            li.appendChild(makeKindChip(hit.detail?.kind || "pros"));
+            ul.appendChild(li);
+          }
+          trSec.appendChild(ul);
+        } else {
+          trSec.appendChild(makeEl("p", "kupas-meta", t("review_transcript_none")));
+        }
+        container.appendChild(trSec);
+      }
+
+      if (review.notes.length > 0) {
+        const notesSec = makeSection(t("overview_section_notes"));
+        const ul = makeEl("ul", "kupas-list");
+        for (const note of review.notes) {
+          ul.appendChild(makeItemRow(note, len, { collapseLines: 6 }));
+        }
+        notesSec.appendChild(ul);
+        container.appendChild(notesSec);
+      }
+
+      if (review.chapters.length > 0) {
+        const details = makeEl("details", "kupas-candidate");
+        details.appendChild(
+          makeEl("summary", "kupas-candidate-summary", t("review_all_chapters", [String(review.chapters.length)]))
+        );
+        const ul = makeEl("ul", "kupas-list");
+        for (const ch of review.chapters) {
+          ul.appendChild(makeItemRow(ch, len, { hideSourceChip: true }));
+        }
+        details.appendChild(ul);
+        container.appendChild(details);
+      }
+    }
+
+    paint();
+  }
+
   const TABS = [
     { id: "overview", labelKey: "panel_tab_overview", render: renderOverviewTab },
     { id: "recipe", labelKey: "panel_tab_recipe", render: renderRecipeTab },
     { id: "list", labelKey: "panel_tab_list", render: renderListTab },
+    { id: "review", labelKey: "panel_tab_review", render: renderReviewTab },
     { id: "data", labelKey: "panel_tab_data", render: renderDataTab }
   ];
 
