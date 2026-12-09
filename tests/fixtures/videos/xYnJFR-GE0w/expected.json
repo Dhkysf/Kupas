@@ -33,5 +33,22 @@
     "groups": [],
     "steps_count": 0,
     "warnings": []
+  },
+  "list": {
+    "hasList": true,
+    "titleCount": 42,
+    "primary": {
+      "source": "comment_viewer",
+      "likes": 73,
+      "count": 42,
+      "first": "1. 0:14 - Neon nights",
+      "first_t": 14,
+      "last": "42. 11:12 - Minor inconvenience",
+      "last_t": 672
+    },
+    "nonRanked": [],
+    "notes_count": 0,
+    "candidates": [],
+    "warnings": []
   }
 }

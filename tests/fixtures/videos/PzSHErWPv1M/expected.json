@@ -1,16 +1,41 @@
 {
   "title_includes": "CHEDDAR CHEESECAKE",
   "channel": "Luvita Ho",
-  "chapters": { "count": 0, "first": null, "last": null, "source": null },
+  "chapters": {
+    "count": 0,
+    "first": null,
+    "last": null,
+    "source": null
+  },
   "has_description": true,
-  "comments": { "min_count": 20, "has_pinned": false, "creator_count": 1 },
+  "comments": {
+    "min_count": 20,
+    "has_pinned": false,
+    "creator_count": 1
+  },
   "overview": {
-    "nav": { "count": 0, "source": null, "first_t": null, "last_t": null },
+    "nav": {
+      "count": 0,
+      "source": null,
+      "first_t": null,
+      "last_t": null
+    },
     "navDuplicates": false,
-    "kept_includes": ["-135 ml Ultra Milk full cream", "- 75 Gr Gula pasir"],
-    "kept_excludes": ["http", "@", "[email]", "Music", "Thank you"],
+    "kept_includes": [
+      "-135 ml Ultra Milk full cream",
+      "- 75 Gr Gula pasir"
+    ],
+    "kept_excludes": [
+      "http",
+      "@",
+      "[email]",
+      "Music",
+      "Thank you"
+    ],
     "notes_count": 1,
-    "notes_sources": ["comment_creator"]
+    "notes_sources": [
+      "comment_creator"
+    ]
   },
   "recipe": {
     "hasRecipe": true,
@@ -26,7 +51,12 @@
     ],
     "steps_count": 0,
     "steps_source": null,
-    "warnings": ["steps_not_written"],
+    "warnings": [
+      "steps_not_written"
+    ],
     "needsTranscript": true
+  },
+  "list": {
+    "hasList": false
   }
 }

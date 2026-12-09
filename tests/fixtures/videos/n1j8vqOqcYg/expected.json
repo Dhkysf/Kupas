@@ -37,5 +37,25 @@
     "groups": [],
     "steps_count": 0,
     "warnings": []
+  },
+  "list": {
+    "hasList": true,
+    "titleCount": 20,
+    "primary": {
+      "source": "chapter",
+      "count": 20,
+      "first": "Visage",
+      "first_t": 16,
+      "last": "Alien: Isolation",
+      "last_t": 1980,
+      "all_rank_null": true
+    },
+    "nonRanked": [
+      "Intro",
+      "Bonus"
+    ],
+    "notes_count": 0,
+    "candidates": [],
+    "warnings": []
   }
 }

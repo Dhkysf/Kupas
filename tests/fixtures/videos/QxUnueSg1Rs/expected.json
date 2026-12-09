@@ -37,5 +37,30 @@
     "groups": [],
     "steps_count": 0,
     "warnings": []
+  },
+  "list": {
+    "hasList": true,
+    "titleCount": null,
+    "primary": {
+      "source": "chapter",
+      "count": 13,
+      "first": "Rekomendasi Oktober 2026!",
+      "last": "20 Juta",
+      "includes": [
+        "2 - 1.5 Juta"
+      ]
+    },
+    "nonRanked": [],
+    "notes_count": 0,
+    "candidates": [
+      {
+        "source": "comment_viewer",
+        "likes": 2800,
+        "count": 8,
+        "first": "# 1 Jutaan : Poco C81 Pro + Villaon Hyper 100 + Advan X1 Neo + Infinix Smart 20",
+        "last": "# 8 Jutaan : Iqoo 15R"
+      }
+    ],
+    "warnings": []
   }
 }

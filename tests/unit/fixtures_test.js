@@ -182,6 +182,106 @@ module.exports = (test, assert) => {
           assert.equal(rec.needsTranscript, expRec.needsTranscript, `${id}: recipe needsTranscript`);
         }
       }
+
+      if (expected.list) {
+        const list = Kupas.extractList({ watch: w, comments: c });
+        const expList = expected.list;
+        assert.equal(list.hasList, expList.hasList, `${id}: list hasList`);
+        if (expList.titleCount !== undefined) {
+          assert.equal(list.titleCount, expList.titleCount, `${id}: list titleCount`);
+        }
+        if (expList.primary) {
+          assert.ok(list.primary, `${id}: list primary missing`);
+          assert.equal(list.primary.source, expList.primary.source, `${id}: list primary source`);
+          assert.equal(list.primary.items.length, expList.primary.count, `${id}: list primary count`);
+          if (expList.primary.likes !== undefined) {
+            assert.equal(list.primary.detail?.likes, expList.primary.likes, `${id}: list primary likes`);
+          }
+          if (expList.primary.first !== undefined) {
+            assert.equal(list.primary.items[0]?.text, expList.primary.first, `${id}: list primary first`);
+          }
+          if (expList.primary.first_t !== undefined) {
+            assert.equal(list.primary.items[0]?.t, expList.primary.first_t, `${id}: list primary first_t`);
+          }
+          if (expList.primary.last !== undefined) {
+            assert.equal(
+              list.primary.items[list.primary.items.length - 1]?.text,
+              expList.primary.last,
+              `${id}: list primary last`
+            );
+          }
+          if (expList.primary.last_t !== undefined) {
+            assert.equal(
+              list.primary.items[list.primary.items.length - 1]?.t,
+              expList.primary.last_t,
+              `${id}: list primary last_t`
+            );
+          }
+          if (Array.isArray(expList.primary.ranks)) {
+            assert.deepEqual(
+              JSON.parse(JSON.stringify(list.primary.items.map((it) => it.detail?.rank ?? null))),
+              expList.primary.ranks,
+              `${id}: list primary ranks`
+            );
+          }
+          if (expList.primary.all_rank_null) {
+            assert.ok(
+              list.primary.items.every((it) => it.detail?.rank === null),
+              `${id}: list primary all_rank_null`
+            );
+          }
+          if (expList.primary.all_text_null) {
+            assert.ok(
+              list.primary.items.every((it) => it.text === null),
+              `${id}: list primary all_text_null`
+            );
+          }
+          if (Array.isArray(expList.primary.includes)) {
+            const texts = list.primary.items.map((it) => it.text);
+            for (const needle of expList.primary.includes) {
+              assert.ok(texts.includes(needle), `${id}: list primary missing "${needle}"`);
+            }
+          }
+        }
+        if (Array.isArray(expList.nonRanked)) {
+          assert.deepEqual(
+            JSON.parse(JSON.stringify(list.nonRanked.map((it) => it.text))),
+            expList.nonRanked,
+            `${id}: list nonRanked`
+          );
+        }
+        if (typeof expList.notes_count === "number") {
+          assert.equal(list.notes.length, expList.notes_count, `${id}: list notes count`);
+        }
+        if (Array.isArray(expList.notes_ranks)) {
+          assert.deepEqual(
+            JSON.parse(JSON.stringify(list.notes.map((it) => it.detail?.rank ?? null))),
+            expList.notes_ranks,
+            `${id}: list notes ranks`
+          );
+        }
+        if (Array.isArray(expList.candidates)) {
+          assert.equal(list.candidates.length, expList.candidates.length, `${id}: list candidates count`);
+          for (let i = 0; i < expList.candidates.length; i += 1) {
+            const cnd = list.candidates[i];
+            const ec = expList.candidates[i];
+            assert.equal(cnd.source, ec.source, `${id}: list candidate[${i}] source`);
+            assert.equal(cnd.detail?.likes, ec.likes, `${id}: list candidate[${i}] likes`);
+            assert.equal(cnd.items.length, ec.count, `${id}: list candidate[${i}] count`);
+            if (ec.first !== undefined) assert.equal(cnd.items[0]?.text, ec.first, `${id}: list candidate[${i}] first`);
+            if (ec.last !== undefined) {
+              assert.equal(cnd.items[cnd.items.length - 1]?.text, ec.last, `${id}: list candidate[${i}] last`);
+            }
+          }
+        }
+        if (Array.isArray(expList.warnings)) {
+          assert.deepEqual(
+            JSON.parse(JSON.stringify(list.warnings)),
+            expList.warnings,
+            `${id}: list warnings`
+          );
+        }
+      }
     });
   }
 };
