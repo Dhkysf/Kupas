@@ -63,6 +63,10 @@
     "message": "creator",
     "description": "Chip for a comment by the video creator."
   },
+  "source_transcript": {
+    "message": "transcript",
+    "description": "Source chip for transcript lines."
+  },
   "error_generic": {
     "message": "Something went wrong. Try refreshing or reopening the panel.",
     "description": "Generic fallback error message shown in the drawer."
@@ -86,6 +90,22 @@
   "error_mismatch": {
     "message": "YouTube returned data for a different video. Try refreshing.",
     "description": "Error message when the fetched watch page video ID differs from the URL."
+  },
+  "error_no_transcript": {
+    "message": "This video has no transcript.",
+    "description": "Error message when the video has no Show transcript button."
+  },
+  "error_panel_timeout": {
+    "message": "YouTube's transcript panel did not load in time.",
+    "description": "Error message when YouTube's transcript panel times out."
+  },
+  "error_no_rows": {
+    "message": "Transcript panel opened, but no lines were found.",
+    "description": "Error message when the transcript panel has zero readable lines."
+  },
+  "error_video_changed": {
+    "message": "Video changed while loading the transcript.",
+    "description": "Error message when the user navigates to another video while reading the transcript."
   },
   "debug_banner": {
     "message": "Temporary debug view — raw data extracted from YouTube.",
@@ -140,23 +160,27 @@
     "description": "Label for manual caption tracks."
   },
   "debug_section_transcript": {
-    "message": "Transcript test",
-    "description": "Heading for the temporary transcript spike test section."
+    "message": "Transcript",
+    "description": "Heading for the transcript section."
   },
-  "debug_transcript_run": {
-    "message": "Run transcript test",
-    "description": "Button label to run the transcript spike test."
+  "debug_transcript_note": {
+    "message": "Kupas will briefly open YouTube's transcript panel.",
+    "description": "Short note explaining that loading the transcript briefly opens YouTube's panel."
   },
-  "debug_transcript_running": {
-    "message": "Running transcript test...",
-    "description": "Status text while the transcript spike test is running."
+  "debug_transcript_load": {
+    "message": "Load transcript",
+    "description": "Button label to load the transcript from YouTube's panel."
   },
-  "debug_transcript_done": {
-    "message": "Transcript test finished.",
-    "description": "Status text when the transcript spike test finishes."
+  "debug_transcript_loading": {
+    "message": "Loading transcript...",
+    "description": "Status text while loading the transcript."
   },
-  "debug_transcript_track": {
-    "message": "Track",
-    "description": "Label for the picked caption track in the transcript test report."
+  "debug_transcript_count": {
+    "message": "$1 segments",
+    "description": "Segment count shown after loading the transcript."
+  },
+  "debug_transcript_showing": {
+    "message": "Showing $1 of $2",
+    "description": "Footer text showing how many transcript rows are displayed."
   }
 }

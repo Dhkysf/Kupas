@@ -63,6 +63,10 @@
     "message": "kreator",
     "description": "Chip for a comment by the video creator."
   },
+  "source_transcript": {
+    "message": "transkrip",
+    "description": "Source chip for transcript lines."
+  },
   "error_generic": {
     "message": "Terjadi kesalahan. Coba muat ulang atau buka kembali panel.",
     "description": "Generic fallback error message shown in the drawer."
@@ -86,6 +90,22 @@
   "error_mismatch": {
     "message": "YouTube mengembalikan data untuk video lain. Coba muat ulang.",
     "description": "Error message when the fetched watch page video ID differs from the URL."
+  },
+  "error_no_transcript": {
+    "message": "Video ini tidak memiliki transkrip.",
+    "description": "Error message when the video has no Show transcript button."
+  },
+  "error_panel_timeout": {
+    "message": "Panel transkrip YouTube tidak dimuat tepat waktu.",
+    "description": "Error message when YouTube's transcript panel times out."
+  },
+  "error_no_rows": {
+    "message": "Panel transkrip terbuka, tetapi tidak ada baris yang ditemukan.",
+    "description": "Error message when the transcript panel has zero readable lines."
+  },
+  "error_video_changed": {
+    "message": "Video berubah saat memuat transkrip.",
+    "description": "Error message when the user navigates to another video while reading the transcript."
   },
   "debug_banner": {
     "message": "Tampilan debug sementara — data mentah yang diambil dari YouTube.",
@@ -140,23 +160,27 @@
     "description": "Label for manual caption tracks."
   },
   "debug_section_transcript": {
-    "message": "Uji transkrip",
-    "description": "Heading for the temporary transcript spike test section."
+    "message": "Transkrip",
+    "description": "Heading for the transcript section."
   },
-  "debug_transcript_run": {
-    "message": "Jalankan uji transkrip",
-    "description": "Button label to run the transcript spike test."
+  "debug_transcript_note": {
+    "message": "Kupas akan membuka panel transkrip YouTube sebentar.",
+    "description": "Short note explaining that loading the transcript briefly opens YouTube's panel."
   },
-  "debug_transcript_running": {
-    "message": "Menjalankan uji transkrip...",
-    "description": "Status text while the transcript spike test is running."
+  "debug_transcript_load": {
+    "message": "Muat transkrip",
+    "description": "Button label to load the transcript from YouTube's panel."
   },
-  "debug_transcript_done": {
-    "message": "Uji transkrip selesai.",
-    "description": "Status text when the transcript spike test finishes."
+  "debug_transcript_loading": {
+    "message": "Memuat transkrip...",
+    "description": "Status text while loading the transcript."
   },
-  "debug_transcript_track": {
-    "message": "Trek",
-    "description": "Label for the picked caption track in the transcript test report."
+  "debug_transcript_count": {
+    "message": "$1 segmen",
+    "description": "Segment count shown after loading the transcript."
+  },
+  "debug_transcript_showing": {
+    "message": "Menampilkan $1 dari $2",
+    "description": "Footer text showing how many transcript rows are displayed."
   }
 }
