@@ -79,12 +79,14 @@
     return el;
   }
 
-  function makeSection(headingText, source) {
+  function makeSection(headingText, source, detail) {
     const sec = makeEl("section", "kupas-section");
     const h3 = makeEl("h3", "kupas-section-title");
     h3.appendChild(makeEl("span", "", headingText));
     if (source) {
-      h3.appendChild(makeEl("span", "kupas-chip", t(SOURCE_KEYS[source] || "source_description")));
+      const base = t(SOURCE_KEYS[source] || "source_description");
+      const likes = detail && detail.likes ? formatLikes(detail.likes) : "";
+      h3.appendChild(makeEl("span", "kupas-chip", likes ? `${base} \u00B7 ${likes}` : base));
     }
     sec.appendChild(h3);
     return sec;
@@ -195,7 +197,17 @@
           notes: t("overview_section_notes"),
           transcript: t("debug_section_transcript"),
           ingredients: t("recipe_section_ingredients"),
-          steps: t("recipe_section_steps")
+          steps: t("recipe_section_steps"),
+          items: t("list_section_items"),
+          nonRanked: t("list_section_non_ranked"),
+          candidate: t("list_candidate_summary")
+        },
+        nameNotWritten: t("list_name_not_written"),
+        andWord: t("list_and"),
+        warnings: {
+          rank_missing: t("list_warn_rank_missing"),
+          count_mismatch: t("list_warn_count_mismatch"),
+          sources_disagree: t("list_warn_sources_disagree")
         }
       };
       for (const [src, key] of Object.entries(SOURCE_KEYS)) {
@@ -218,7 +230,16 @@
               }),
               labels
             )
-          : Kupas.overviewToText(overview, labels);
+          : activeTabId === "list"
+            ? Kupas.listToText(
+                Kupas.extractList({
+                  watch: currentState.watch,
+                  comments: currentState.comments,
+                  overview
+                }),
+                labels
+              )
+            : Kupas.overviewToText(overview, labels);
       const text = [header, body].filter(Boolean).join("\n\n");
       await navigator.clipboard.writeText(text);
       if (statusEl) statusEl.textContent = t("panel_copied");
@@ -698,9 +719,127 @@
     paint();
   }
 
+  function formatRankList(nums) {
+    if (!Array.isArray(nums) || nums.length === 0) return "";
+    if (nums.length === 1) return String(nums[0]);
+    const andWord = t("list_and");
+    if (nums.length === 2) return `${nums[0]} ${andWord} ${nums[1]}`;
+    return `${nums.slice(0, -1).join(", ")} ${andWord} ${nums[nums.length - 1]}`;
+  }
+
+  function formatListWarning(w) {
+    if (w.code === "rank_missing") {
+      return t("list_warn_rank_missing", [formatRankList(w.detail?.missing)]);
+    }
+    if (w.code === "count_mismatch") {
+      return t("list_warn_count_mismatch", [
+        String(w.detail?.expected ?? ""),
+        String(w.detail?.found ?? "")
+      ]);
+    }
+    if (w.code === "sources_disagree") {
+      return t("list_warn_sources_disagree", [formatRankList(w.detail?.ranks)]);
+    }
+    return "";
+  }
+
+  function makeListRow(item, lengthSeconds) {
+    const li = makeEl("li", "kupas-row");
+    const body = makeEl("div", "kupas-row-body");
+    if (item.text === null) {
+      if (Kupas.isSeekable(item.t, lengthSeconds)) {
+        li.appendChild(makeTimeBtn(item.t));
+      }
+      const textEl = makeEl("span", "kupas-row-text");
+      textEl.appendChild(makeEl("span", "kupas-rank-badge", `#${item.detail?.rank ?? ""}`));
+      textEl.appendChild(makeEl("span", "kupas-muted", `\u2014 ${t("list_name_not_written")}`));
+      body.appendChild(textEl);
+      li.appendChild(body);
+      return li;
+    }
+
+    const hasInlineTs = Kupas.findTimestamps(item.text).some((h) => Kupas.isSeekable(h.t, lengthSeconds));
+    if (!hasInlineTs && Kupas.isSeekable(item.t, lengthSeconds)) {
+      li.appendChild(makeTimeBtn(item.t));
+    }
+    const textEl = makeEl("span", "kupas-row-text");
+    if (hasInlineTs) {
+      appendTextWithTimestamps(textEl, item.text, lengthSeconds);
+    } else {
+      textEl.textContent = item.text;
+    }
+    body.appendChild(textEl);
+    li.appendChild(body);
+    return li;
+  }
+
+  function renderListTab(container, state) {
+    const watch = state.watch;
+    const len = watch.lengthSeconds;
+    const list = Kupas.extractList({ watch, comments: state.comments });
+
+    if (!list.hasList) {
+      container.appendChild(makeEl("p", "kupas-message", t("list_not_found")));
+      return;
+    }
+
+    for (const w of list.warnings) {
+      const msg = formatListWarning(w);
+      if (msg) container.appendChild(makeEl("p", "kupas-notice", msg));
+    }
+
+    if (list.primary && list.primary.items.length > 0) {
+      const sec = makeSection(
+        `${t("list_section_items")} (${list.primary.items.length})`,
+        list.primary.source,
+        list.primary.detail
+      );
+      const ul = makeEl("ul", "kupas-list");
+      for (const item of list.primary.items) {
+        ul.appendChild(makeListRow(item, len));
+      }
+      sec.appendChild(ul);
+      container.appendChild(sec);
+    }
+
+    if (list.nonRanked.length > 0) {
+      const sec = makeSection(t("list_section_non_ranked"), list.nonRanked[0].source);
+      const ul = makeEl("ul", "kupas-list");
+      for (const item of list.nonRanked) {
+        ul.appendChild(makeListRow(item, len));
+      }
+      sec.appendChild(ul);
+      container.appendChild(sec);
+    }
+
+    if (list.notes.length > 0) {
+      const sec = makeSection(t("overview_section_notes"));
+      const ul = makeEl("ul", "kupas-list");
+      for (const note of list.notes) {
+        ul.appendChild(makeItemRow(note, len));
+      }
+      sec.appendChild(ul);
+      container.appendChild(sec);
+    }
+
+    for (const cand of list.candidates) {
+      if (!cand.items || cand.items.length === 0) continue;
+      const details = makeEl("details", "kupas-candidate");
+      const likes = formatLikes(cand.detail?.likes) || "0";
+      details.appendChild(makeEl("summary", "kupas-candidate-summary", t("list_candidate_summary", [likes])));
+      const ul = makeEl("ul", "kupas-list");
+      for (const item of cand.items) {
+        ul.appendChild(makeListRow(item, len));
+      }
+      details.appendChild(ul);
+      container.appendChild(details);
+    }
+  }
+
   const TABS = [
     { id: "overview", labelKey: "panel_tab_overview", render: renderOverviewTab },
     { id: "recipe", labelKey: "panel_tab_recipe", render: renderRecipeTab },
+    { id: "list", labelKey: "panel_tab_list", render: renderListTab },
     { id: "data", labelKey: "panel_tab_data", render: renderDataTab }
   ];
 

@@ -498,5 +498,44 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.kupas-rank-badge {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.kupas-muted {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.kupas-candidate {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.kupas-candidate-summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.kupas-candidate-summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.kupas-candidate[open] .kupas-candidate-summary {
+  margin-bottom: 8px;
+}
 `;
 })();

@@ -75,6 +75,10 @@
     "message": "Recipe",
     "description": "Label for the Recipe tab."
   },
+  "panel_tab_list": {
+    "message": "List",
+    "description": "Label for the List tab."
+  },
   "panel_tab_data": {
     "message": "Data",
     "description": "Label for the raw Data tab."
@@ -290,5 +294,41 @@
   "recipe_warn_steps_none": {
     "message": "No written or spoken steps were found.",
     "description": "Message shown when neither written steps nor transcript steps were found."
+  },
+  "list_not_found": {
+    "message": "No list found in this video.",
+    "description": "Message shown on the List tab when no list is found."
+  },
+  "list_section_items": {
+    "message": "List",
+    "description": "Heading for the primary list section in the List tab."
+  },
+  "list_section_non_ranked": {
+    "message": "Not ranked",
+    "description": "Heading for non-ranked chapters in the List tab."
+  },
+  "list_name_not_written": {
+    "message": "name not written",
+    "description": "Placeholder text when a chapter only states a rank number."
+  },
+  "list_warn_rank_missing": {
+    "message": "Rank $1 is missing from the video.",
+    "description": "Warning shown when one or more ranks are missing from the list."
+  },
+  "list_warn_count_mismatch": {
+    "message": "The title says $1, Kupas found $2.",
+    "description": "Warning shown when the title count differs from the number of list items found."
+  },
+  "list_warn_sources_disagree": {
+    "message": "Sources disagree on rank $1 — check below.",
+    "description": "Warning shown when creator notes or viewer comments disagree on item names."
+  },
+  "list_candidate_summary": {
+    "message": "Viewer list \u00B7 $1 likes \u2014 may be wrong",
+    "description": "Summary label for a collapsed viewer list candidate."
+  },
+  "list_and": {
+    "message": "and",
+    "description": "Conjunction used when joining two or more rank numbers in warnings."
   }
 }
