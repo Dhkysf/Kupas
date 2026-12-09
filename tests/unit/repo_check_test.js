@@ -214,4 +214,18 @@ module.exports = (test, assert) => {
       assert.equal(buf.readUInt32BE(20), size, `${relPath} height != ${size}`);
     }
   });
+
+  test("repo: PRIVACY.md exists and CHANGELOG.md has a section for manifest.version", () => {
+    assert.ok(fs.existsSync(path.join(ROOT, "PRIVACY.md")), "Missing PRIVACY.md");
+    const changelogPath = path.join(ROOT, "CHANGELOG.md");
+    assert.ok(fs.existsSync(changelogPath), "Missing CHANGELOG.md");
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
+    const changelog = fs.readFileSync(changelogPath, "utf8");
+    const escaped = manifest.version.replace(/\./g, "\\.");
+    assert.match(
+      changelog,
+      new RegExp(`^## \\[${escaped}\\]`, "m"),
+      `CHANGELOG.md missing section for ${manifest.version}`
+    );
+  });
 };
