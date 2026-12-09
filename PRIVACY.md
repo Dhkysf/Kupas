@@ -8,7 +8,7 @@ Kupas collects nothing. It has no server, no account system, no analytics, no te
 
 - **On-demand only:** Kupas sends requests only to `https://www.youtube.com`, only after you open the drawer or click **Refresh** or **Load transcript**, and only for the video you are watching (the watch page and the first page of comments).
 - **Transcripts:** Transcripts are read directly from YouTube's own transcript panel on the page when you click **Load transcript**.
-- **Stays in your browser:** Nothing read from YouTube ever leaves your browser. Commenter names, channel IDs, and avatars are never read, shown, or stored.
+- **Stays in your browser:** Nothing read from YouTube ever leaves your browser. Commenter names, channel IDs, and avatars are never extracted, shown, or stored.
 
 ## What Kupas stores
 
