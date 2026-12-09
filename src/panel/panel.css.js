@@ -21,8 +21,15 @@
   --fg: #111111;
   --muted: #52525b;
   --border: #d4d4d8;
+  --surface: #f4f4f5;
   --focus: #0b57d0;
   --btn-hover: #e4e4e7;
+  --chip-bg: #e4e4e7;
+  --chip-fg: #18181b;
+  --banner-bg: #eff6ff;
+  --banner-fg: #1e3a8a;
+  --error-bg: #fef2f2;
+  --error-fg: #991b1b;
 }
 
 :host([data-open="true"]) {
@@ -34,8 +41,15 @@
   --fg: #f4f4f5;
   --muted: #a1a1aa;
   --border: #3f3f46;
+  --surface: #27272a;
   --focus: #8ab4f8;
   --btn-hover: #3f3f46;
+  --chip-bg: #3f3f46;
+  --chip-fg: #f4f4f5;
+  --banner-bg: #172554;
+  --banner-fg: #bfdbfe;
+  --error-bg: #450a0a;
+  --error-fg: #fecaca;
 }
 
 .kupas-drawer {
@@ -54,7 +68,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
@@ -65,14 +79,20 @@
   font-weight: 600;
 }
 
-.kupas-close {
+.kupas-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kupas-icon-btn {
   width: 32px;
   height: 32px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--fg);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
@@ -80,17 +100,37 @@
   justify-content: center;
 }
 
-.kupas-close:hover {
+.kupas-icon-btn:hover:not(:disabled) {
   background: var(--btn-hover);
 }
 
-.kupas-close:focus-visible {
+.kupas-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.kupas-icon-btn:focus-visible,
+.kupas-btn:focus-visible,
+.kupas-link-btn:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
+.kupas-status {
+  margin: 0;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.kupas-status:empty {
+  display: none;
+}
+
 .kupas-body {
-  padding: 16px;
+  padding: 12px 16px 24px;
   overflow-y: auto;
   flex: 1;
 }
@@ -99,11 +139,151 @@
   margin: 0 0 8px;
 }
 
-.kupas-video-id {
-  margin: 0;
+.kupas-banner {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--banner-bg);
+  color: var(--banner-fg);
   font-size: 12px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.kupas-error-box {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--error-bg);
+  color: var(--error-fg);
+}
+
+.kupas-btn {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.kupas-btn:hover {
+  background: var(--btn-hover);
+}
+
+.kupas-section {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kupas-section:last-child {
+  border-bottom: 0;
+}
+
+.kupas-section-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--muted);
+}
+
+.kupas-video-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.kupas-meta {
+  margin: 2px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.kupas-desc {
+  margin: 0;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.kupas-desc.is-collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 12;
+  overflow: hidden;
+}
+
+.kupas-link-btn {
+  margin-top: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--focus);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kupas-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kupas-chapter-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.kupas-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.kupas-chapter-title {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.kupas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.kupas-chip {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.kupas-comment {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.kupas-comment-text {
+  margin: 0;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 `;
 })();

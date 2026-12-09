@@ -19,16 +19,124 @@
     "message": "Tutup panel Kupas",
     "description": "Accessible label for the drawer close button."
   },
-  "panel_placeholder": {
-    "message": "Catatan untuk video ini akan muncul di sini pada versi berikutnya.",
-    "description": "Placeholder message shown inside the empty drawer on a watch page."
+  "panel_refresh": {
+    "message": "Muat ulang data video",
+    "description": "Accessible label for the drawer refresh button."
+  },
+  "panel_retry": {
+    "message": "Coba lagi",
+    "description": "Button label to retry loading video data after an error."
+  },
+  "panel_loading": {
+    "message": "Memuat data video...",
+    "description": "Status and body message while fetching watch page and comments."
+  },
+  "panel_loaded": {
+    "message": "Data video dimuat.",
+    "description": "Screen-reader status announcement when video data finishes loading."
+  },
+  "panel_show_more": {
+    "message": "Tampilkan lebih banyak",
+    "description": "Button label to expand a long description."
+  },
+  "panel_show_less": {
+    "message": "Tampilkan lebih sedikit",
+    "description": "Button label to collapse an expanded description."
   },
   "panel_open_video_first": {
     "message": "Buka video YouTube terlebih dahulu untuk menggunakan Kupas.",
     "description": "Message shown when the drawer is opened on a non-watch YouTube page."
   },
+  "source_chapter": {
+    "message": "bab",
+    "description": "Source chip for creator chapters."
+  },
+  "source_auto_chapter": {
+    "message": "bab otomatis",
+    "description": "Source chip for YouTube auto-generated chapters."
+  },
+  "source_pinned_comment": {
+    "message": "disematkan",
+    "description": "Chip for a pinned comment."
+  },
+  "source_creator_comment": {
+    "message": "kreator",
+    "description": "Chip for a comment by the video creator."
+  },
   "error_generic": {
-    "message": "Terjadi kesalahan. Coba tutup lalu buka kembali panel.",
+    "message": "Terjadi kesalahan. Coba muat ulang atau buka kembali panel.",
     "description": "Generic fallback error message shown in the drawer."
+  },
+  "error_network": {
+    "message": "Tidak dapat menghubungi YouTube. Periksa koneksi lalu coba lagi.",
+    "description": "Error message when a network request fails."
+  },
+  "error_timeout": {
+    "message": "Permintaan habis waktu. Coba lagi.",
+    "description": "Error message when a request takes longer than 15 seconds."
+  },
+  "error_blocked": {
+    "message": "YouTube memblokir permintaan ini (HTTP 401/403/429).",
+    "description": "Error message when YouTube refuses the request."
+  },
+  "error_parse_error": {
+    "message": "Tidak dapat membaca data YouTube untuk video ini.",
+    "description": "Error message when page or API data cannot be parsed."
+  },
+  "error_mismatch": {
+    "message": "YouTube mengembalikan data untuk video lain. Coba muat ulang.",
+    "description": "Error message when the fetched watch page video ID differs from the URL."
+  },
+  "debug_banner": {
+    "message": "Tampilan debug sementara — data mentah yang diambil dari YouTube.",
+    "description": "Banner explaining that the current panel is a temporary debug view."
+  },
+  "debug_section_video": {
+    "message": "Video",
+    "description": "Heading for the video metadata section."
+  },
+  "debug_section_description": {
+    "message": "Deskripsi",
+    "description": "Heading for the description section."
+  },
+  "debug_section_chapters": {
+    "message": "Bab",
+    "description": "Heading for the chapters section."
+  },
+  "debug_section_captions": {
+    "message": "Teks (Captions)",
+    "description": "Heading for the captions section."
+  },
+  "debug_section_comments": {
+    "message": "Komentar",
+    "description": "Heading for the comments section."
+  },
+  "debug_label_channel": {
+    "message": "Channel",
+    "description": "Label for channel name."
+  },
+  "debug_label_length": {
+    "message": "Durasi",
+    "description": "Label for video length."
+  },
+  "debug_label_playability": {
+    "message": "Status putar",
+    "description": "Label for non-OK playability status."
+  },
+  "debug_none": {
+    "message": "tidak ada",
+    "description": "Shown when a section has no items."
+  },
+  "debug_unknown": {
+    "message": "tidak diketahui",
+    "description": "Shown when a metadata field is missing."
+  },
+  "debug_caption_auto": {
+    "message": "otomatis",
+    "description": "Label for auto-generated caption tracks."
+  },
+  "debug_caption_manual": {
+    "message": "manual",
+    "description": "Label for manual caption tracks."
   }
 }

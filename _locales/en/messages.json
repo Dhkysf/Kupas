@@ -19,16 +19,124 @@
     "message": "Close Kupas panel",
     "description": "Accessible label for the drawer close button."
   },
-  "panel_placeholder": {
-    "message": "Notes for this video will appear here in a later version.",
-    "description": "Placeholder message shown inside the empty drawer on a watch page."
+  "panel_refresh": {
+    "message": "Refresh video data",
+    "description": "Accessible label for the drawer refresh button."
+  },
+  "panel_retry": {
+    "message": "Retry",
+    "description": "Button label to retry loading video data after an error."
+  },
+  "panel_loading": {
+    "message": "Loading video data...",
+    "description": "Status and body message while fetching watch page and comments."
+  },
+  "panel_loaded": {
+    "message": "Video data loaded.",
+    "description": "Screen-reader status announcement when video data finishes loading."
+  },
+  "panel_show_more": {
+    "message": "Show more",
+    "description": "Button label to expand a long description."
+  },
+  "panel_show_less": {
+    "message": "Show less",
+    "description": "Button label to collapse an expanded description."
   },
   "panel_open_video_first": {
     "message": "Open a YouTube video first to use Kupas.",
     "description": "Message shown when the drawer is opened on a non-watch YouTube page."
   },
+  "source_chapter": {
+    "message": "chapter",
+    "description": "Source chip for creator chapters."
+  },
+  "source_auto_chapter": {
+    "message": "auto chapter",
+    "description": "Source chip for YouTube auto-generated chapters."
+  },
+  "source_pinned_comment": {
+    "message": "pinned",
+    "description": "Chip for a pinned comment."
+  },
+  "source_creator_comment": {
+    "message": "creator",
+    "description": "Chip for a comment by the video creator."
+  },
   "error_generic": {
-    "message": "Something went wrong. Try closing and reopening the panel.",
+    "message": "Something went wrong. Try refreshing or reopening the panel.",
     "description": "Generic fallback error message shown in the drawer."
+  },
+  "error_network": {
+    "message": "Could not reach YouTube. Check your connection and retry.",
+    "description": "Error message when a network request fails."
+  },
+  "error_timeout": {
+    "message": "Request timed out. Try again.",
+    "description": "Error message when a request takes longer than 15 seconds."
+  },
+  "error_blocked": {
+    "message": "YouTube blocked this request (HTTP 401/403/429).",
+    "description": "Error message when YouTube refuses the request."
+  },
+  "error_parse_error": {
+    "message": "Could not read YouTube data for this video.",
+    "description": "Error message when page or API data cannot be parsed."
+  },
+  "error_mismatch": {
+    "message": "YouTube returned data for a different video. Try refreshing.",
+    "description": "Error message when the fetched watch page video ID differs from the URL."
+  },
+  "debug_banner": {
+    "message": "Temporary debug view — raw data extracted from YouTube.",
+    "description": "Banner explaining that the current panel is a temporary debug view."
+  },
+  "debug_section_video": {
+    "message": "Video",
+    "description": "Heading for the video metadata section."
+  },
+  "debug_section_description": {
+    "message": "Description",
+    "description": "Heading for the description section."
+  },
+  "debug_section_chapters": {
+    "message": "Chapters",
+    "description": "Heading for the chapters section."
+  },
+  "debug_section_captions": {
+    "message": "Captions",
+    "description": "Heading for the captions section."
+  },
+  "debug_section_comments": {
+    "message": "Comments",
+    "description": "Heading for the comments section."
+  },
+  "debug_label_channel": {
+    "message": "Channel",
+    "description": "Label for channel name."
+  },
+  "debug_label_length": {
+    "message": "Length",
+    "description": "Label for video length."
+  },
+  "debug_label_playability": {
+    "message": "Playability",
+    "description": "Label for non-OK playability status."
+  },
+  "debug_none": {
+    "message": "none",
+    "description": "Shown when a section has no items."
+  },
+  "debug_unknown": {
+    "message": "unknown",
+    "description": "Shown when a metadata field is missing."
+  },
+  "debug_caption_auto": {
+    "message": "auto",
+    "description": "Label for auto-generated caption tracks."
+  },
+  "debug_caption_manual": {
+    "message": "manual",
+    "description": "Label for manual caption tracks."
   }
 }

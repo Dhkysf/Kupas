@@ -6,9 +6,12 @@
 
   let host = null;
   let bodyEl = null;
+  let statusEl = null;
+  let refreshBtn = null;
   let closeBtn = null;
   let previousFocus = null;
   let themeObserver = null;
+  let currentOnRefresh = null;
 
   function t(key) {
     try {
@@ -16,6 +19,43 @@
     } catch {
       return key;
     }
+  }
+
+  function errorMessage(reason) {
+    switch (reason) {
+      case "network":
+        return t("error_network");
+      case "timeout":
+        return t("error_timeout");
+      case "blocked":
+        return t("error_blocked");
+      case "parse_error":
+        return t("error_parse_error");
+      case "mismatch":
+        return t("error_mismatch");
+      default:
+        return t("error_generic");
+    }
+  }
+
+  function formatLikes(n) {
+    if (typeof n !== "number" || !Number.isFinite(n) || n <= 0) return "";
+    if (n >= 1e6) return `${(n / 1e6).toFixed(1).replace(/\.0$/, "")}M`;
+    if (n >= 1e3) return `${(n / 1e3).toFixed(1).replace(/\.0$/, "")}K`;
+    return String(n);
+  }
+
+  function makeEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function makeSection(headingText) {
+    const sec = makeEl("section", "kupas-section");
+    sec.appendChild(makeEl("h3", "kupas-section-title", headingText));
+    return sec;
   }
 
   function syncTheme() {
@@ -38,26 +78,32 @@
     drawer.setAttribute("aria-label", t("panel_title"));
     drawer.tabIndex = -1;
 
-    const header = document.createElement("div");
-    header.className = "kupas-header";
+    const header = makeEl("div", "kupas-header");
+    const title = makeEl("h2", "kupas-title", t("panel_title"));
 
-    const title = document.createElement("h2");
-    title.className = "kupas-title";
-    title.textContent = t("panel_title");
+    const actions = makeEl("div", "kupas-actions");
+    refreshBtn = makeEl("button", "kupas-icon-btn", "\u21BB");
+    refreshBtn.type = "button";
+    refreshBtn.setAttribute("aria-label", t("panel_refresh"));
+    refreshBtn.addEventListener("click", () => {
+      if (typeof currentOnRefresh === "function") currentOnRefresh();
+    });
 
-    closeBtn = document.createElement("button");
+    closeBtn = makeEl("button", "kupas-icon-btn", "\u00D7");
     closeBtn.type = "button";
-    closeBtn.className = "kupas-close";
     closeBtn.setAttribute("aria-label", t("panel_close"));
-    closeBtn.textContent = "\u00D7";
     closeBtn.addEventListener("click", close);
 
-    header.append(title, closeBtn);
+    actions.append(refreshBtn, closeBtn);
+    header.append(title, actions);
 
-    bodyEl = document.createElement("div");
-    bodyEl.className = "kupas-body";
+    statusEl = makeEl("p", "kupas-status");
+    statusEl.setAttribute("role", "status");
+    statusEl.setAttribute("aria-live", "polite");
 
-    drawer.append(header, bodyEl);
+    bodyEl = makeEl("div", "kupas-body");
+
+    drawer.append(header, statusEl, bodyEl);
     shadow.append(style, drawer);
     document.body.appendChild(host);
 
@@ -82,32 +128,146 @@
     return Boolean(host && host.dataset.open === "true");
   }
 
+  function renderData(watch, comments) {
+    bodyEl.appendChild(makeEl("p", "kupas-banner", t("debug_banner")));
+
+    const videoSec = makeSection(t("debug_section_video"));
+    videoSec.appendChild(makeEl("p", "kupas-video-title", watch.title || t("debug_unknown")));
+    videoSec.appendChild(
+      makeEl("p", "kupas-meta", `${t("debug_label_channel")}: ${watch.channel || t("debug_unknown")}`)
+    );
+    const lenText = Kupas.formatTime(watch.lengthSeconds) || t("debug_unknown");
+    videoSec.appendChild(makeEl("p", "kupas-meta", `${t("debug_label_length")}: ${lenText}`));
+    if (watch.playability && watch.playability !== "OK") {
+      videoSec.appendChild(
+        makeEl("p", "kupas-meta", `${t("debug_label_playability")}: ${watch.playability}`)
+      );
+    }
+    bodyEl.appendChild(videoSec);
+
+    const descSec = makeSection(t("debug_section_description"));
+    if (watch.description) {
+      const descEl = makeEl("p", "kupas-desc", watch.description);
+      const isLong = watch.description.split("\n").length > 12 || watch.description.length > 500;
+      if (isLong) {
+        descEl.classList.add("is-collapsed");
+        const toggleBtn = makeEl("button", "kupas-link-btn", t("panel_show_more"));
+        toggleBtn.type = "button";
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.addEventListener("click", () => {
+          const collapsed = descEl.classList.toggle("is-collapsed");
+          toggleBtn.setAttribute("aria-expanded", String(!collapsed));
+          toggleBtn.textContent = collapsed ? t("panel_show_more") : t("panel_show_less");
+        });
+        descSec.append(descEl, toggleBtn);
+      } else {
+        descSec.appendChild(descEl);
+      }
+    } else {
+      descSec.appendChild(makeEl("p", "kupas-meta", t("debug_none")));
+    }
+    bodyEl.appendChild(descSec);
+
+    const chapters = Array.isArray(watch.chapters) ? watch.chapters : [];
+    const chapSec = makeSection(`${t("debug_section_chapters")} (${chapters.length})`);
+    if (chapters.length === 0) {
+      chapSec.appendChild(makeEl("p", "kupas-meta", t("debug_none")));
+    } else {
+      const ul = makeEl("ul", "kupas-list");
+      for (const ch of chapters) {
+        const li = makeEl("li", "kupas-chapter-row");
+        li.appendChild(makeEl("span", "kupas-time", Kupas.formatTime(ch.t)));
+        li.appendChild(makeEl("span", "kupas-chapter-title", ch.title));
+        const chipKey = ch.source === "auto_chapter" ? "source_auto_chapter" : "source_chapter";
+        li.appendChild(makeEl("span", "kupas-chip", t(chipKey)));
+        ul.appendChild(li);
+      }
+      chapSec.appendChild(ul);
+    }
+    bodyEl.appendChild(chapSec);
+
+    const captions = Array.isArray(watch.captionTracks) ? watch.captionTracks : [];
+    const capSec = makeSection(`${t("debug_section_captions")} (${captions.length})`);
+    if (captions.length === 0) {
+      capSec.appendChild(makeEl("p", "kupas-meta", t("debug_none")));
+    } else {
+      const ul = makeEl("ul", "kupas-list");
+      for (const tr of captions) {
+        const kindLabel = tr.kind === "asr" ? t("debug_caption_auto") : t("debug_caption_manual");
+        ul.appendChild(makeEl("li", "kupas-meta", `${tr.languageCode || t("debug_unknown")} (${kindLabel})`));
+      }
+      capSec.appendChild(ul);
+    }
+    bodyEl.appendChild(capSec);
+
+    const list = comments && comments.ok && Array.isArray(comments.comments) ? comments.comments : [];
+    const comSec = makeSection(`${t("debug_section_comments")} (${list.length})`);
+    if (!comments || !comments.ok) {
+      const msg =
+        comments && comments.reason === "no_comments"
+          ? t("debug_none")
+          : errorMessage(comments && comments.reason);
+      comSec.appendChild(makeEl("p", "kupas-meta", msg));
+    } else {
+      const ul = makeEl("ul", "kupas-list");
+      for (const c of list) {
+        const li = makeEl("li", "kupas-comment");
+        const chips = makeEl("div", "kupas-chips");
+        if (c.isPinned) chips.appendChild(makeEl("span", "kupas-chip", t("source_pinned_comment")));
+        if (c.isCreator) chips.appendChild(makeEl("span", "kupas-chip", t("source_creator_comment")));
+        const likesLabel = formatLikes(c.likes);
+        if (likesLabel) chips.appendChild(makeEl("span", "kupas-chip", likesLabel));
+        if (chips.childElementCount > 0) li.appendChild(chips);
+        li.appendChild(makeEl("p", "kupas-comment-text", c.text || ""));
+        ul.appendChild(li);
+      }
+      comSec.appendChild(ul);
+    }
+    bodyEl.appendChild(comSec);
+  }
+
   function render(state) {
     try {
       ensureHost();
       syncTheme();
       bodyEl.replaceChildren();
+      currentOnRefresh = state && typeof state.onRefresh === "function" ? state.onRefresh : null;
 
-      const msg = document.createElement("p");
-      msg.className = "kupas-message";
+      const status = state && state.status ? state.status : state && state.error ? "error" : "empty";
+      refreshBtn.disabled = status === "loading" || !state || !state.videoId;
 
-      if (state && state.error) {
-        msg.textContent = t("error_generic");
-        bodyEl.appendChild(msg);
+      if (status === "loading") {
+        bodyEl.setAttribute("aria-busy", "true");
+        statusEl.textContent = t("panel_loading");
+        bodyEl.appendChild(makeEl("p", "kupas-message", t("panel_loading")));
         return;
       }
 
-      if (state && state.videoId) {
-        msg.textContent = t("panel_placeholder");
-        const idEl = document.createElement("p");
-        idEl.className = "kupas-video-id";
-        idEl.textContent = state.videoId;
-        bodyEl.append(msg, idEl);
+      bodyEl.removeAttribute("aria-busy");
+
+      if (status === "error") {
+        const msg = errorMessage(state && state.reason);
+        statusEl.textContent = msg;
+        const box = makeEl("div", "kupas-error-box");
+        box.appendChild(makeEl("p", "kupas-message", msg));
+        if (currentOnRefresh) {
+          const retryBtn = makeEl("button", "kupas-btn", t("panel_retry"));
+          retryBtn.type = "button";
+          retryBtn.addEventListener("click", () => currentOnRefresh());
+          box.appendChild(retryBtn);
+        }
+        bodyEl.appendChild(box);
         return;
       }
 
-      msg.textContent = t("panel_open_video_first");
-      bodyEl.appendChild(msg);
+      if (status === "data" && state && state.watch) {
+        statusEl.textContent = t("panel_loaded");
+        renderData(state.watch, state.comments);
+        return;
+      }
+
+      statusEl.textContent = "";
+      bodyEl.appendChild(makeEl("p", "kupas-message", t("panel_open_video_first")));
     } catch {
       // Never break YouTube.
     }
