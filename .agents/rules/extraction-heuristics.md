@@ -10,16 +10,20 @@ All keyword lists live in `src/core/lexicon.js` (Indonesian + English). Never co
 
 ## Item format (ADR-02)
 - Every extractor returns items `{ text, t, source, detail }`: `t` = seconds or `null`; `source` ∈ `chapter`, `auto_chapter`, `description`, `comment_pinned`, `comment_creator`, `comment_viewer`, `transcript`; `detail` = e.g. `{ likes: 2800 }` or `{ group: "Bumbu halus" }`.
-- Results are `{ ok, items, groups?, warnings[], notFound? }`. Warnings are codes (`rank_missing`, `count_mismatch`, `sources_disagree`, `steps_not_written`) rendered via i18n.
+- Results are `{ ok, items, groups?, warnings[], notFound? }`. Warnings are codes (`rank_missing`, `count_mismatch`, `sources_disagree`, `steps_not_written`, `description_only_links`) rendered via i18n.
 - Text is trimmed and de-duplicated but otherwise unchanged (no spelling fixes, no translation).
 
 ## Description noise filter
+Keyword matching uses whole-word / whole-phrase, case-insensitive, Unicode-aware boundaries (`Kupas.compileWordList`), never raw substrings (so `2 buah belimbing` survives `beli`).
 Drop a line when it:
-- contains a URL (`http`, `www.`, `.com/`, `.link/`, `s.shopee`, `tokopedia`, `invol.co`, `linktr.ee`) or is only `@handle`s;
-- is hashtags only, or a separator (`====`, `----`, `____`);
-- is promo text: voucher, code/kode, claim, checkout, diskon/discount, promo, "beli di", "link di bawah", affiliate;
-- is social/sign-off: subscribe, follow, instagram, twitter, tiktok, facebook, business email, "music:", "musik:", "thank you".
-Keep the remaining lines in order. Empty-line runs collapse to one.
+- contains a URL (`http`, `www.`, `.com/`, `.link/`, `s.shopee`, `tokopedia`, `invol.co`, `linktr.ee`) or is only `@handle`s (`url` / `social`);
+- contains an e-mail address or `[email]` placeholder (`email`);
+- is hashtags only (`hashtag`), or a separator (`====`, `----`, `____`, `separator`; lone `-` is kept);
+- is emoji/arrow-only with no letters or digits (`👇👇👇`, `emoji`);
+- is promo text (`promo`): voucher, code/kode, claim, checkout, diskon/discount, promo, "beli di", belinya, "link di bawah", "link dibawah", affiliate, pembelian, "official store", belanja, "support channel", saweria, trakteer, nyawer, member, copyright, "do not own", sub_confirmation;
+- is social/sign-off (`social`): subscribe, follow, instagram, twitter, tiktok, facebook, "social media", "business email", "music:", "musik:", "thank you";
+- is an orphan header (`orphan_header`): a header line (ends with `:`, all caps, or spaced letters like `V I D E O S`) whose entire block until the next blank line, separator, or kept line was removed.
+Keep the remaining lines in order with `t` = first timestamp on the line (or `null`). Empty-line runs collapse to one; leading/trailing blanks are dropped. If the description had text but zero lines were kept, emit `description_only_links`.
 
 ## Timestamps
 - Formats: `m:ss`, `mm:ss`, `h:mm:ss`. Line shapes: `0:45 Title`, `00:45 - Title`, `Title - 0:45`, `1. 0:14 - Neon nights`, `#3 Title (2:10)`.

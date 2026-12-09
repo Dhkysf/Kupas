@@ -18,12 +18,13 @@ src/
   core/                     pure functions, Node-testable
     ns.js                   creates globalThis.Kupas
     youtube.js              videoIdFromUrl, textOf, parseWatch
-    lexicon.js              ID + EN keyword lists        (P04)
+    lexicon.js              ID + EN keyword lists + compileWordList
     numbers.js              like-count parsing
     pagedata.js             find + decode ytInitialData / player response / ytcfg
     comments.js             comment entities, pinned, creator, likes
-    transcript.js           transcript parsing
-    text.js                 formatTime (noise filter, timestamps in P04)
+    transcript.js           transcript normalization
+    text.js                 formatTime, parseTimestamp, findTimestamps, parseTimestampList, cleanDescription
+    overview.js             buildOverview, overviewToText
     recipe.js               (P05)
     list.js                 (P06)
     review.js               (P07)
@@ -55,7 +56,7 @@ AGENTS.md  README.md  LICENSE  PRIVACY.md (P10)  .gitignore
 
 ## Content-script load order (`manifest.json`)
 1. `src/core/ns.js`
-2. other `src/core/*.js` (dependency order: `lexicon`, `numbers`, `text`, `pagedata`, `youtube`, `comments`, `transcript`, `recipe`, `list`, `review`, `classify`)
+2. other `src/core/*.js` (dependency order: `lexicon`, `numbers`, `text`, `pagedata`, `youtube`, `comments`, `transcript`, `overview`, `recipe`, `list`, `review`, `classify`)
 3. `src/content/fetch.js`, `src/content/transcript.js`, `src/content/main.js`
 4. `src/panel/panel.css.js`, `src/panel/panel.js`
 

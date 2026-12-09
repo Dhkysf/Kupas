@@ -2,10 +2,13 @@
 
 ## Current state
 
-- **Phase:** P03 complete — transcript panel reader (`src/content/transcript.js`) replaced the spike (ADR-12).
-- **Next:** P04 — Panel framework (Overview tab).
+- **Phase:** P04 complete — pure Overview logic (`lexicon.js`, `text.js`, `overview.js`) + transcript reader state fixes.
+- **Next:** P04b — Panel framework (tabs, Overview rendering, click-to-seek, Copy button).
 
 ## Done
+
+- P04 (Overview core logic + transcript reader fixes): added `src/core/lexicon.js` (ID+EN whole-word lists + `compileWordList`), moved `parseTimestamp` to `src/core/text.js` and added `findTimestamps`, `parseTimestampList`, `cleanDescription`, added `src/core/overview.js` (`buildOverview`, `overviewToText`), fixed `src/content/transcript.js` (collapse description if Kupas expanded it, restore `scrollTop` on already-open panel, per-video `inFlight` map, updated `debug_transcript_note`), updated `overview_test.js`, `text_test.js`, `fixtures_test.js`, and all 10 `expected.json` files.
+- Live results (owner, Chrome, logged in, 2026-12-10): P02b = exactly 1 watch + 1 next request from `fetch.js` per opened video, HTTP 200, 20 comments; P03b = `RcakhQN0lOM` (17:49) 139 transcript segments, `n1j8vqOqcYg` (35:39) 327 segments; YouTube's transcript panel opens and closes behind the Kupas drawer, so the user does not see it.
 
 - P03 (transcript panel reader, ADR-12): removed `testTranscript` spike; added `Kupas.parseTimestamp` + `Kupas.normalizeTranscript` (`src/core/transcript.js`), `Kupas.readTranscript` (`src/content/transcript.js`), debug drawer "Load transcript" UI (`src/panel/panel.js`, EN/ID locales), fake transcript panel in `tools/preview.html`, and `transcript_test.js` + `repo_check_test.js` rules. Spike confirmed `timedtext` json3 = 200 (0 bytes) and `get_transcript` = 400.
 - P02b (live fetch + debug view): `src/core/text.js` (`formatTime`), `src/content/fetch.js` (`loadVideo` + per-tab cache + 15 s timeout + 401/403 `omit` retry), `src/content/main.js` (on-demand load, stale-result guard), `src/panel/` temporary debug view (loading/error/data, EN/ID locales), `tools/chrome_stub.js` + `preview.html` fixture runner, `text_test.js`, `fetch_test.js`.
@@ -19,7 +22,8 @@
 - [x] P02 Data layer + fixtures (offline parsers + 10 fixtures)
 - [x] P02b Live fetch + debug view in panel
 - [x] P03 Transcript reader (ADR-12)
-- [ ] P04 Panel framework (Overview tab)
+- [x] P04 Overview core logic + transcript reader fixes
+- [ ] P04b Panel framework (tabs, Overview rendering, click-to-seek, Copy)
 - [ ] P05 Recipe mode
 - [ ] P06 List mode
 - [ ] P07 Review mode
@@ -29,8 +33,8 @@
 
 ## Open manual checks (owner)
 
-- P03: Reload extension, refresh YouTube, and test "Load transcript" on `n1j8vqOqcYg`, `5zHFg0F1_Ao`, `RcakhQN0lOM`, and one no-subtitles video (verify auto-close, and that an already-open panel stays open).
-- P02b: Verify live `watch?v=` + `youtubei/v1/next` requests from `fetch.js` in Chrome and Edge (both logged in and logged out), sidebar navigation while open/closed, and cache reuse.
+- P04: Reload extension → refresh YouTube → `LCx46_E4th0` → note whether description is collapsed → "Load transcript" → description looks the same as before.
+- P02b/P03b: Edge and logged-out runs still open.
 
 ## Known issues
 

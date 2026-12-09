@@ -33,7 +33,8 @@ Keep this list current when adding a test file.
 - `youtube_test.js`: `videoIdFromUrl` and `parseWatch` (creator chapters, `auto_chapter` fallback, `LOGIN_REQUIRED` fallback, bad input).
 - `comments_test.js`: `parseComments` (pinned, creator, viewer, likes/replies, order, no PII, `no_comments`, `parse_error`).
 - `fixtures_test.js`: runs `parseWatch` + `parseComments` on every folder in `tests/fixtures/videos/` against `expected.json`.
-- `text_test.js`: `formatTime` on seconds, hours, and null/invalid inputs.
-- `transcript_test.js`: `parseTimestamp` and `normalizeTranscript` (whitespace, invalid/empty rows, sorting, consecutive deduplication, never throws).
+- `text_test.js`: `formatTime`, `parseTimestamp`, `lexicon`, `findTimestamps`, `parseTimestampList`, and `cleanDescription`.
+- `transcript_test.js`: `normalizeTranscript` (whitespace, invalid/empty rows, sorting, consecutive deduplication, never throws).
+- `overview_test.js`: `buildOverview` and `overviewToText`.
 - `fetch_test.js`: `loadVideo` caching, `refresh`, failed-load & transient comment-failure non-caching, `mismatch`, comments 403 `omit` retry, network retry, timeout, and comments-failure isolation.
 - `repo_check_test.js`: no `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`eval`/`new Function` in `src/`; no `fetch(` outside `src/content/fetch.js`; no `.click(` outside `src/content/transcript.js`; no stray selector literals in `src/content/transcript.js`; no `http(s)://` hosts other than `www.youtube.com` in `src/`; no local paths or emails in tracked text files; manifest permissions exactly `storage` + the YouTube host; every `manifest.json` script exists; every `__MSG_` key and every `getMessage("...")` key exists in both locales; both locales have the same keys; fixtures within size limits, anonymised, and `ytcfg` redacted.
