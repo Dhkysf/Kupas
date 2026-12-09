@@ -54,6 +54,10 @@
             videoId,
             watch: res.watch,
             comments: res.comments,
+            transcript:
+              typeof Kupas.getCachedTranscript === "function"
+                ? Kupas.getCachedTranscript(videoId)
+                : null,
             onRefresh: handleRefresh,
             onLoadTranscript: () => handleLoadTranscript(videoId, seq)
           });

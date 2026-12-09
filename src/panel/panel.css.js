@@ -111,9 +111,65 @@
 
 .kupas-icon-btn:focus-visible,
 .kupas-btn:focus-visible,
-.kupas-link-btn:focus-visible {
+.kupas-link-btn:focus-visible,
+.kupas-tab:focus-visible,
+.kupas-time-btn:focus-visible,
+.kupas-tabpanel:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+.kupas-video-bar {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.kupas-video-bar-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kupas-video-bar-channel {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kupas-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 16px 0;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.kupas-tab {
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kupas-tab:hover {
+  color: var(--fg);
+}
+
+.kupas-tab[aria-selected="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--focus);
 }
 
 .kupas-status {
@@ -132,6 +188,7 @@
 .kupas-body {
   padding: 12px 16px 24px;
   overflow-y: auto;
+  overflow-x: hidden;
   flex: 1;
 }
 
@@ -289,6 +346,100 @@
   font-size: 13px;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.kupas-notice {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.kupas-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.kupas-row-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.kupas-row-text {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kupas-row-text.is-collapsed-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}
+
+.kupas-time-btn {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--focus);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.kupas-time-btn:hover {
+  background: var(--btn-hover);
+}
+
+.kupas-desc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.kupas-desc-lines.is-collapsed {
+  max-height: 18em;
+  overflow: hidden;
+}
+
+.kupas-desc-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kupas-desc-text {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kupas-desc-gap {
+  height: 8px;
+}
+
+.kupas-desc-sep {
+  border-top: 1px dashed var(--border);
+  margin: 4px 0 0;
+  height: 4px;
+}
+
+.kupas-removed-list {
+  margin-top: 8px;
+  color: var(--muted);
 }
 `;
 })();

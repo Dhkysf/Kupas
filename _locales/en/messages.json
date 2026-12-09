@@ -47,6 +47,70 @@
     "message": "Open a YouTube video first to use Kupas.",
     "description": "Message shown when the drawer is opened on a non-watch YouTube page."
   },
+  "panel_tabs_label": {
+    "message": "Kupas views",
+    "description": "Accessible label for the drawer tab list."
+  },
+  "panel_tab_overview": {
+    "message": "Overview",
+    "description": "Label for the Overview tab."
+  },
+  "panel_tab_data": {
+    "message": "Data",
+    "description": "Label for the raw Data tab."
+  },
+  "panel_jump_to": {
+    "message": "Jump to $1",
+    "description": "Accessible label for a timestamp jump button."
+  },
+  "panel_jumped_to": {
+    "message": "Jumped to $1",
+    "description": "Status announcement after seeking the video."
+  },
+  "panel_no_player": {
+    "message": "Could not find the video player",
+    "description": "Status message when no video element is found for seeking."
+  },
+  "source_description": {
+    "message": "description",
+    "description": "Source chip for items from the video description."
+  },
+  "source_viewer_comment": {
+    "message": "viewer",
+    "description": "Source chip for items from a viewer comment."
+  },
+  "overview_warn_links_only": {
+    "message": "The description only contains links.",
+    "description": "Notice shown when all description lines were filtered out as links/noise."
+  },
+  "overview_section_chapters": {
+    "message": "Chapters",
+    "description": "Heading for chapters in the Overview tab."
+  },
+  "overview_section_timestamps": {
+    "message": "Timestamps from description",
+    "description": "Heading for description timestamps when no chapters exist."
+  },
+  "overview_section_notes": {
+    "message": "Creator notes",
+    "description": "Heading for pinned and creator comments in the Overview tab."
+  },
+  "overview_section_description": {
+    "message": "Description",
+    "description": "Heading for the cleaned description in the Overview tab."
+  },
+  "overview_show_removed": {
+    "message": "Show $1 removed lines",
+    "description": "Toggle button to show filtered description lines."
+  },
+  "overview_hide_removed": {
+    "message": "Hide $1 removed lines",
+    "description": "Toggle button to hide filtered description lines."
+  },
+  "overview_transcript_show_all": {
+    "message": "Show all $1",
+    "description": "Button to render all remaining transcript segments."
+  },
   "source_chapter": {
     "message": "chapter",
     "description": "Source chip for creator chapters."
@@ -178,9 +242,5 @@
   "debug_transcript_count": {
     "message": "$1 segments",
     "description": "Segment count shown after loading the transcript."
-  },
-  "debug_transcript_showing": {
-    "message": "Showing $1 of $2",
-    "description": "Footer text showing how many transcript rows are displayed."
   }
 }

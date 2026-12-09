@@ -279,6 +279,10 @@
     }
   }
 
+  Kupas.getCachedTranscript = function getCachedTranscript(videoId) {
+    return (videoId && cache.get(videoId)) || null;
+  };
+
   Kupas.readTranscript = function readTranscript(videoId) {
     if (!videoId || currentPageVideoId() !== videoId) {
       return Promise.resolve({ ok: false, reason: "video_changed" });

@@ -3,8 +3,23 @@
 
   const Kupas = (globalThis.Kupas = globalThis.Kupas || {});
   const HOST_ID = "kupas-root";
+  const TRANSCRIPT_PAGE_SIZE = 200;
+
+  const SOURCE_KEYS = {
+    chapter: "source_chapter",
+    auto_chapter: "source_auto_chapter",
+    description: "source_description",
+    comment_pinned: "source_pinned_comment",
+    comment_creator: "source_creator_comment",
+    comment_viewer: "source_viewer_comment",
+    transcript: "source_transcript"
+  };
 
   let host = null;
+  let videoBarEl = null;
+  let videoTitleEl = null;
+  let videoChannelEl = null;
+  let tabsEl = null;
   let bodyEl = null;
   let statusEl = null;
   let refreshBtn = null;
@@ -12,6 +27,8 @@
   let previousFocus = null;
   let themeObserver = null;
   let currentOnRefresh = null;
+  let activeTabId = "overview";
+  let lastVideoId = null;
 
   function t(key, subs) {
     try {
@@ -71,6 +88,67 @@
     host.dataset.theme = document.documentElement.hasAttribute("dark") ? "dark" : "light";
   }
 
+  function seekTo(seconds) {
+    const v = document.querySelector("#movie_player video") || document.querySelector("video");
+    if (!v) {
+      if (statusEl) statusEl.textContent = t("panel_no_player");
+      return;
+    }
+    v.currentTime = seconds;
+    if (statusEl) statusEl.textContent = t("panel_jumped_to", [Kupas.formatTime(seconds)]);
+  }
+
+  function makeTimeBtn(seconds) {
+    const timeText = Kupas.formatTime(seconds);
+    const btn = makeEl("button", "kupas-time-btn", timeText);
+    btn.type = "button";
+    btn.setAttribute("aria-label", t("panel_jump_to", [timeText]));
+    btn.addEventListener("click", () => seekTo(seconds));
+    return btn;
+  }
+
+  function sourceChipText(item) {
+    const key = SOURCE_KEYS[item.source] || "source_description";
+    const base = t(key);
+    const likes = formatLikes(item.detail && item.detail.likes);
+    return likes ? `${base} \u00B7 ${likes}` : base;
+  }
+
+  function makeCollapseToggle(targetEl, collapsedClass) {
+    targetEl.classList.add(collapsedClass);
+    const btn = makeEl("button", "kupas-link-btn", t("panel_show_more"));
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => {
+      const collapsed = targetEl.classList.toggle(collapsedClass);
+      btn.setAttribute("aria-expanded", String(!collapsed));
+      btn.textContent = collapsed ? t("panel_show_more") : t("panel_show_less");
+    });
+    return btn;
+  }
+
+  function makeItemRow(item, lengthSeconds, options) {
+    const li = makeEl("li", "kupas-row");
+    if (Kupas.isSeekable(item.t, lengthSeconds)) {
+      li.appendChild(makeTimeBtn(item.t));
+    }
+
+    const body = makeEl("div", "kupas-row-body");
+    const textEl = makeEl("span", "kupas-row-text", item.text || "");
+    body.appendChild(textEl);
+
+    const collapseLines = options && options.collapseLines;
+    if (collapseLines && item.text) {
+      const lines = item.text.split(/\r?\n/);
+      if (lines.length > collapseLines || item.text.length > collapseLines * 55) {
+        body.appendChild(makeCollapseToggle(textEl, "is-collapsed-note"));
+      }
+    }
+    li.appendChild(body);
+    li.appendChild(makeEl("span", "kupas-chip", sourceChipText(item)));
+    return li;
+  }
+
   function ensureHost() {
     if (host && host.isConnected) return;
     host = document.createElement("div");
@@ -105,13 +183,24 @@
     actions.append(refreshBtn, closeBtn);
     header.append(title, actions);
 
+    videoBarEl = makeEl("div", "kupas-video-bar");
+    videoBarEl.hidden = true;
+    videoTitleEl = makeEl("p", "kupas-video-bar-title");
+    videoChannelEl = makeEl("p", "kupas-video-bar-channel");
+    videoBarEl.append(videoTitleEl, videoChannelEl);
+
+    tabsEl = makeEl("div", "kupas-tabs");
+    tabsEl.setAttribute("role", "tablist");
+    tabsEl.setAttribute("aria-label", t("panel_tabs_label"));
+    tabsEl.hidden = true;
+
     statusEl = makeEl("p", "kupas-status");
     statusEl.setAttribute("role", "status");
     statusEl.setAttribute("aria-live", "polite");
 
     bodyEl = makeEl("div", "kupas-body");
 
-    drawer.append(header, statusEl, bodyEl);
+    drawer.append(header, videoBarEl, tabsEl, statusEl, bodyEl);
     shadow.append(style, drawer);
     document.body.appendChild(host);
 
@@ -136,8 +225,185 @@
     return Boolean(host && host.dataset.open === "true");
   }
 
-  function renderData(watch, comments, onLoadTranscript) {
-    bodyEl.appendChild(makeEl("p", "kupas-banner", t("debug_banner")));
+  function renderOverviewTab(container, state) {
+    const watch = state.watch;
+    const len = watch.lengthSeconds;
+    const overview = Kupas.buildOverview({
+      watch,
+      comments: state.comments,
+      transcript: state.transcript || null
+    });
+
+    if (overview.warnings.includes("description_only_links")) {
+      container.appendChild(makeEl("p", "kupas-notice", t("overview_warn_links_only")));
+    }
+
+    if (overview.nav.length > 0) {
+      const heading =
+        overview.nav[0].source === "description"
+          ? t("overview_section_timestamps")
+          : t("overview_section_chapters");
+      const navSec = makeSection(`${heading} (${overview.nav.length})`);
+      const ul = makeEl("ul", "kupas-list");
+      for (const item of overview.nav) {
+        ul.appendChild(makeItemRow(item, len));
+      }
+      navSec.appendChild(ul);
+      container.appendChild(navSec);
+    }
+
+    if (overview.notes.length > 0) {
+      const notesSec = makeSection(t("overview_section_notes"));
+      const ul = makeEl("ul", "kupas-list");
+      for (const note of overview.notes) {
+        ul.appendChild(makeItemRow(note, len, { collapseLines: 6 }));
+      }
+      notesSec.appendChild(ul);
+      container.appendChild(notesSec);
+    }
+
+    const kept = overview.description.kept;
+    const removed = overview.description.removed;
+    if (kept.length > 0 || removed.length > 0) {
+      const descSec = makeSection(t("overview_section_description"));
+      if (kept.length > 0) {
+        const linesBox = makeEl("div", "kupas-desc-lines");
+        let estLines = 0;
+        for (const line of kept) {
+          if (line.text === "") {
+            linesBox.appendChild(makeEl("div", "kupas-desc-gap"));
+            estLines += 1;
+            continue;
+          }
+          if (line.text === "-") {
+            const sep = makeEl("div", "kupas-desc-gap kupas-desc-sep");
+            sep.setAttribute("aria-hidden", "true");
+            linesBox.appendChild(sep);
+            estLines += 1;
+            continue;
+          }
+          const row = makeEl("div", "kupas-desc-line");
+          if (Kupas.isSeekable(line.t, len)) {
+            row.appendChild(makeTimeBtn(line.t));
+          }
+          row.appendChild(makeEl("span", "kupas-desc-text", line.text));
+          linesBox.appendChild(row);
+          estLines += Math.max(1, Math.ceil(line.text.length / 44));
+        }
+        descSec.appendChild(linesBox);
+        if (estLines > 12) {
+          descSec.appendChild(makeCollapseToggle(linesBox, "is-collapsed"));
+        }
+      }
+
+      if (removed.length > 0) {
+        const countStr = String(removed.length);
+        const remBtn = makeEl("button", "kupas-link-btn", t("overview_show_removed", [countStr]));
+        remBtn.type = "button";
+        remBtn.setAttribute("aria-expanded", "false");
+        const remList = makeEl("ul", "kupas-list kupas-removed-list");
+        remList.hidden = true;
+        for (const r of removed) {
+          const li = makeEl("li", "kupas-row");
+          const body = makeEl("div", "kupas-row-body");
+          body.appendChild(makeEl("span", "kupas-row-text", r.text));
+          li.appendChild(body);
+          li.appendChild(makeEl("span", "kupas-chip", r.why));
+          remList.appendChild(li);
+        }
+        remBtn.addEventListener("click", () => {
+          const expanded = !remList.hidden;
+          remList.hidden = expanded;
+          remBtn.setAttribute("aria-expanded", String(!expanded));
+          remBtn.textContent = expanded
+            ? t("overview_show_removed", [countStr])
+            : t("overview_hide_removed", [countStr]);
+        });
+        descSec.append(remBtn, remList);
+      }
+
+      container.appendChild(descSec);
+    }
+
+    if (typeof state.onLoadTranscript === "function") {
+      const trSec = makeSection(t("debug_section_transcript"));
+      trSec.appendChild(makeEl("p", "kupas-meta", t("debug_transcript_note")));
+      const loadBtn = makeEl("button", "kupas-btn", t("debug_transcript_load"));
+      loadBtn.type = "button";
+      const trStatus = makeEl("p", "kupas-meta", "");
+      trStatus.setAttribute("role", "status");
+      trStatus.setAttribute("aria-live", "polite");
+      const outBox = makeEl("div");
+
+      function renderSegments(segments) {
+        outBox.replaceChildren();
+        trStatus.textContent = t("debug_transcript_count", [String(segments.length)]);
+        const ul = makeEl("ul", "kupas-list");
+        const initial = segments.slice(0, TRANSCRIPT_PAGE_SIZE);
+        for (const seg of initial) {
+          ul.appendChild(
+            makeItemRow({ text: seg.text, t: seg.t, source: "transcript", detail: null }, len)
+          );
+        }
+        outBox.appendChild(ul);
+
+        if (segments.length > TRANSCRIPT_PAGE_SIZE) {
+          const showAllBtn = makeEl(
+            "button",
+            "kupas-btn",
+            t("overview_transcript_show_all", [String(segments.length)])
+          );
+          showAllBtn.type = "button";
+          showAllBtn.addEventListener("click", () => {
+            for (const seg of segments.slice(TRANSCRIPT_PAGE_SIZE)) {
+              ul.appendChild(
+                makeItemRow({ text: seg.text, t: seg.t, source: "transcript", detail: null }, len)
+              );
+            }
+            showAllBtn.remove();
+          });
+          outBox.appendChild(showAllBtn);
+        }
+      }
+
+      if (state.transcript && state.transcript.ok && Array.isArray(state.transcript.segments)) {
+        renderSegments(state.transcript.segments);
+      }
+
+      loadBtn.addEventListener("click", async () => {
+        loadBtn.disabled = true;
+        trStatus.textContent = t("debug_transcript_loading");
+        outBox.replaceChildren();
+        try {
+          const res = await state.onLoadTranscript();
+          if (!trSec.isConnected) return;
+          if (!res) {
+            trStatus.textContent = "";
+            return;
+          }
+          if (!res.ok) {
+            trStatus.textContent = errorMessage(res.reason);
+            return;
+          }
+          state.transcript = res;
+          renderSegments(res.segments);
+        } catch {
+          if (trSec.isConnected) trStatus.textContent = t("error_generic");
+        } finally {
+          if (trSec.isConnected) loadBtn.disabled = false;
+        }
+      });
+
+      trSec.append(loadBtn, trStatus, outBox);
+      container.appendChild(trSec);
+    }
+  }
+
+  function renderDataTab(container, state) {
+    const watch = state.watch;
+    const comments = state.comments;
+
+    container.appendChild(makeEl("p", "kupas-banner", t("debug_banner")));
 
     const videoSec = makeSection(t("debug_section_video"));
     videoSec.appendChild(makeEl("p", "kupas-video-title", watch.title || t("debug_unknown")));
@@ -151,30 +417,21 @@
         makeEl("p", "kupas-meta", `${t("debug_label_playability")}: ${watch.playability}`)
       );
     }
-    bodyEl.appendChild(videoSec);
+    container.appendChild(videoSec);
 
     const descSec = makeSection(t("debug_section_description"));
     if (watch.description) {
       const descEl = makeEl("p", "kupas-desc", watch.description);
       const isLong = watch.description.split("\n").length > 12 || watch.description.length > 500;
       if (isLong) {
-        descEl.classList.add("is-collapsed");
-        const toggleBtn = makeEl("button", "kupas-link-btn", t("panel_show_more"));
-        toggleBtn.type = "button";
-        toggleBtn.setAttribute("aria-expanded", "false");
-        toggleBtn.addEventListener("click", () => {
-          const collapsed = descEl.classList.toggle("is-collapsed");
-          toggleBtn.setAttribute("aria-expanded", String(!collapsed));
-          toggleBtn.textContent = collapsed ? t("panel_show_more") : t("panel_show_less");
-        });
-        descSec.append(descEl, toggleBtn);
+        descSec.append(descEl, makeCollapseToggle(descEl, "is-collapsed"));
       } else {
         descSec.appendChild(descEl);
       }
     } else {
       descSec.appendChild(makeEl("p", "kupas-meta", t("debug_none")));
     }
-    bodyEl.appendChild(descSec);
+    container.appendChild(descSec);
 
     const chapters = Array.isArray(watch.chapters) ? watch.chapters : [];
     const chapSec = makeSection(`${t("debug_section_chapters")} (${chapters.length})`);
@@ -192,7 +449,7 @@
       }
       chapSec.appendChild(ul);
     }
-    bodyEl.appendChild(chapSec);
+    container.appendChild(chapSec);
 
     const captions = Array.isArray(watch.captionTracks) ? watch.captionTracks : [];
     const capSec = makeSection(`${t("debug_section_captions")} (${captions.length})`);
@@ -206,7 +463,7 @@
       }
       capSec.appendChild(ul);
     }
-    bodyEl.appendChild(capSec);
+    container.appendChild(capSec);
 
     const list = comments && comments.ok && Array.isArray(comments.comments) ? comments.comments : [];
     const comSec = makeSection(`${t("debug_section_comments")} (${list.length})`);
@@ -231,57 +488,67 @@
       }
       comSec.appendChild(ul);
     }
-    bodyEl.appendChild(comSec);
+    container.appendChild(comSec);
+  }
 
-    if (typeof onLoadTranscript === "function") {
-      const trSec = makeSection(t("debug_section_transcript"));
-      trSec.appendChild(makeEl("p", "kupas-meta", t("debug_transcript_note")));
-      const loadBtn = makeEl("button", "kupas-btn", t("debug_transcript_load"));
-      loadBtn.type = "button";
-      const trStatus = makeEl("p", "kupas-meta", "");
-      trStatus.setAttribute("role", "status");
-      trStatus.setAttribute("aria-live", "polite");
-      const outBox = makeEl("div");
+  const TABS = [
+    { id: "overview", labelKey: "panel_tab_overview", render: renderOverviewTab },
+    { id: "data", labelKey: "panel_tab_data", render: renderDataTab }
+  ];
 
-      loadBtn.addEventListener("click", async () => {
-        loadBtn.disabled = true;
-        trStatus.textContent = t("debug_transcript_loading");
-        outBox.replaceChildren();
-        try {
-          const res = await onLoadTranscript();
-          if (!trSec.isConnected) return;
-          if (!res) {
-            trStatus.textContent = "";
-            return;
-          }
-          if (!res.ok) {
-            trStatus.textContent = errorMessage(res.reason);
-            return;
-          }
-          const total = res.segments.length;
-          const shown = res.segments.slice(0, 20);
-          trStatus.textContent = t("debug_transcript_count", [String(total)]);
-          const ul = makeEl("ul", "kupas-list");
-          for (const seg of shown) {
-            const li = makeEl("li", "kupas-chapter-row");
-            li.appendChild(makeEl("span", "kupas-time", Kupas.formatTime(seg.t)));
-            li.appendChild(makeEl("span", "kupas-chapter-title", seg.text));
-            li.appendChild(makeEl("span", "kupas-chip", t("source_transcript")));
-            ul.appendChild(li);
-          }
-          outBox.appendChild(ul);
-          outBox.appendChild(
-            makeEl("p", "kupas-meta", t("debug_transcript_showing", [String(shown.length), String(total)]))
-          );
-        } catch {
-          if (trSec.isConnected) trStatus.textContent = t("error_generic");
-        } finally {
-          if (trSec.isConnected) loadBtn.disabled = false;
+  function renderTabs(state) {
+    tabsEl.replaceChildren();
+    bodyEl.replaceChildren();
+
+    const tabBtns = [];
+    const tabPanels = [];
+
+    function selectTab(nextId, moveFocus) {
+      activeTabId = nextId;
+      for (let i = 0; i < TABS.length; i += 1) {
+        const selected = TABS[i].id === nextId;
+        tabBtns[i].setAttribute("aria-selected", String(selected));
+        tabBtns[i].tabIndex = selected ? 0 : -1;
+        tabPanels[i].hidden = !selected;
+        if (selected && moveFocus) tabBtns[i].focus();
+      }
+    }
+
+    for (let i = 0; i < TABS.length; i += 1) {
+      const def = TABS[i];
+      const selected = def.id === activeTabId;
+
+      const btn = makeEl("button", "kupas-tab", t(def.labelKey));
+      btn.type = "button";
+      btn.id = `kupas-tab-${def.id}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(selected));
+      btn.setAttribute("aria-controls", `kupas-panel-${def.id}`);
+      btn.tabIndex = selected ? 0 : -1;
+      btn.addEventListener("click", () => selectTab(def.id, false));
+      btn.addEventListener("keydown", (e) => {
+        let nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (i + 1) % TABS.length;
+        else if (e.key === "ArrowLeft") nextIdx = (i - 1 + TABS.length) % TABS.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = TABS.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          selectTab(TABS[nextIdx].id, true);
         }
       });
+      tabBtns.push(btn);
+      tabsEl.appendChild(btn);
 
-      trSec.append(loadBtn, trStatus, outBox);
-      bodyEl.appendChild(trSec);
+      const panel = makeEl("div", "kupas-tabpanel");
+      panel.id = `kupas-panel-${def.id}`;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", btn.id);
+      panel.tabIndex = 0;
+      panel.hidden = !selected;
+      def.render(panel, state);
+      tabPanels.push(panel);
+      bodyEl.appendChild(panel);
     }
   }
 
@@ -290,7 +557,16 @@
       ensureHost();
       syncTheme();
       bodyEl.replaceChildren();
+      tabsEl.replaceChildren();
+      tabsEl.hidden = true;
+      videoBarEl.hidden = true;
       currentOnRefresh = state && typeof state.onRefresh === "function" ? state.onRefresh : null;
+
+      const nextVideoId = (state && state.videoId) || null;
+      if (nextVideoId !== lastVideoId) {
+        activeTabId = "overview";
+        lastVideoId = nextVideoId;
+      }
 
       const status = state && state.status ? state.status : state && state.error ? "error" : "empty";
       refreshBtn.disabled = status === "loading" || !state || !state.videoId;
@@ -321,7 +597,15 @@
 
       if (status === "data" && state && state.watch) {
         statusEl.textContent = t("panel_loaded");
-        renderData(state.watch, state.comments, state.onLoadTranscript);
+        const titleText = state.watch.title || t("debug_unknown");
+        const channelText = state.watch.channel || t("debug_unknown");
+        videoTitleEl.textContent = titleText;
+        videoTitleEl.title = titleText;
+        videoChannelEl.textContent = channelText;
+        videoChannelEl.title = channelText;
+        videoBarEl.hidden = false;
+        tabsEl.hidden = false;
+        renderTabs(state);
         return;
       }
 

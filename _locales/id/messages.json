@@ -47,6 +47,70 @@
     "message": "Buka video YouTube terlebih dahulu untuk menggunakan Kupas.",
     "description": "Message shown when the drawer is opened on a non-watch YouTube page."
   },
+  "panel_tabs_label": {
+    "message": "Tampilan Kupas",
+    "description": "Accessible label for the drawer tab list."
+  },
+  "panel_tab_overview": {
+    "message": "Ringkasan",
+    "description": "Label for the Overview tab."
+  },
+  "panel_tab_data": {
+    "message": "Data",
+    "description": "Label for the raw Data tab."
+  },
+  "panel_jump_to": {
+    "message": "Lompat ke $1",
+    "description": "Accessible label for a timestamp jump button."
+  },
+  "panel_jumped_to": {
+    "message": "Melompat ke $1",
+    "description": "Status announcement after seeking the video."
+  },
+  "panel_no_player": {
+    "message": "Pemutar video tidak ditemukan",
+    "description": "Status message when no video element is found for seeking."
+  },
+  "source_description": {
+    "message": "deskripsi",
+    "description": "Source chip for items from the video description."
+  },
+  "source_viewer_comment": {
+    "message": "penonton",
+    "description": "Source chip for items from a viewer comment."
+  },
+  "overview_warn_links_only": {
+    "message": "Deskripsi hanya berisi tautan.",
+    "description": "Notice shown when all description lines were filtered out as links/noise."
+  },
+  "overview_section_chapters": {
+    "message": "Bab",
+    "description": "Heading for chapters in the Overview tab."
+  },
+  "overview_section_timestamps": {
+    "message": "Stempel waktu dari deskripsi",
+    "description": "Heading for description timestamps when no chapters exist."
+  },
+  "overview_section_notes": {
+    "message": "Catatan kreator",
+    "description": "Heading for pinned and creator comments in the Overview tab."
+  },
+  "overview_section_description": {
+    "message": "Deskripsi",
+    "description": "Heading for the cleaned description in the Overview tab."
+  },
+  "overview_show_removed": {
+    "message": "Tampilkan $1 baris yang dihapus",
+    "description": "Toggle button to show filtered description lines."
+  },
+  "overview_hide_removed": {
+    "message": "Sembunyikan $1 baris yang dihapus",
+    "description": "Toggle button to hide filtered description lines."
+  },
+  "overview_transcript_show_all": {
+    "message": "Tampilkan semua $1",
+    "description": "Button to render all remaining transcript segments."
+  },
   "source_chapter": {
     "message": "bab",
     "description": "Source chip for creator chapters."
@@ -178,9 +242,5 @@
   "debug_transcript_count": {
     "message": "$1 segmen",
     "description": "Segment count shown after loading the transcript."
-  },
-  "debug_transcript_showing": {
-    "message": "Menampilkan $1 dari $2",
-    "description": "Footer text showing how many transcript rows are displayed."
   }
 }
