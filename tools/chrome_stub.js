@@ -6,6 +6,7 @@
   const initialVideoId = params.get("v") || "0QqQwvTf1vY";
   const delayMs = Math.max(0, Number(params.get("delay")) || 0);
   const failMode = params.get("fail") || "";
+  const transcriptMode = params.get("transcript") || "";
   let failWatchUsed = false;
   let failCommentsUsed = false;
   let fakeUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(initialVideoId)}`;
@@ -74,6 +75,42 @@
     ].join("\n");
   }
 
+  const SAMPLE_TIMEDTEXT = {
+    events: [
+      { tStartMs: 0, segs: [{ utf8: "Sample intro\nline" }] },
+      { tStartMs: 12000, segs: [{ utf8: "Second sample segment" }] },
+      { tStartMs: 25000, segs: [{ utf8: "Third sample segment" }] },
+      { tStartMs: 41000, segs: [{ utf8: "Fourth sample segment" }] }
+    ]
+  };
+
+  const SAMPLE_TRANSCRIPT_PANEL = {
+    actions: [
+      {
+        updateEngagementPanelAction: {
+          content: {
+            transcriptRenderer: {
+              content: {
+                transcriptSearchPanelRenderer: {
+                  body: {
+                    transcriptSegmentListRenderer: {
+                      initialSegments: [
+                        { transcriptSegmentRenderer: { startMs: "0", snippet: { runs: [{ text: "Panel sample one" }] } } },
+                        { transcriptSegmentRenderer: { startMs: "15000", snippet: { runs: [{ text: "Panel sample two" }] } } },
+                        { transcriptSegmentRenderer: { startMs: "30000", snippet: { runs: [{ text: "Panel sample three" }] } } },
+                        { transcriptSegmentRenderer: { startMs: "45000", snippet: { runs: [{ text: "Panel sample four" }] } } }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  };
+
   globalThis.fetch = async function stubFetch(input, init) {
     const urlStr = typeof input === "string" ? input : input && input.url ? input.url : "";
     if (urlStr.startsWith("https://www.youtube.com/watch")) {
@@ -113,6 +150,33 @@
       if (!res.ok) return new Response("{}", { status: res.status });
       const text = await res.text();
       return new Response(text, {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8" }
+      });
+    }
+
+    if (
+      urlStr.startsWith("https://www.youtube.com/api/timedtext") ||
+      urlStr.startsWith("https://www.youtube.com/youtubei/v1/get_transcript")
+    ) {
+      await waitDelay(init && init.signal);
+      if (transcriptMode === "timeout") {
+        const err = new Error("Aborted");
+        err.name = "AbortError";
+        throw err;
+      }
+      if (transcriptMode === "http403") {
+        return new Response("", { status: 403 });
+      }
+      const isTimedText = urlStr.startsWith("https://www.youtube.com/api/timedtext");
+      if (transcriptMode === "empty") {
+        return new Response(isTimedText ? "" : "{}", {
+          status: 200,
+          headers: { "Content-Type": "application/json; charset=utf-8" }
+        });
+      }
+      const payload = isTimedText ? SAMPLE_TIMEDTEXT : SAMPLE_TRANSCRIPT_PANEL;
+      return new Response(JSON.stringify(payload), {
         status: 200,
         headers: { "Content-Type": "application/json; charset=utf-8" }
       });
