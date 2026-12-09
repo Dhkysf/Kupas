@@ -3,6 +3,7 @@
 
   const Kupas = globalThis.Kupas;
   let currentVideoId = null;
+  let requestSeq = 0;
 
   function alive() {
     return typeof chrome !== "undefined" && Boolean(chrome.runtime && chrome.runtime.id);
@@ -16,10 +17,64 @@
   function safeRenderError() {
     try {
       if (Kupas.panel && Kupas.panel.isOpen()) {
-        Kupas.panel.render({ error: true });
+        Kupas.panel.render({ status: "error", reason: "generic", onRefresh: handleRefresh });
       }
     } catch {
       // Never break YouTube.
+    }
+  }
+
+  function loadCurrent(options) {
+    if (!Kupas.panel) return;
+    if (!currentVideoId) {
+      Kupas.panel.render({ status: "empty" });
+      return;
+    }
+
+    const videoId = currentVideoId;
+    const seq = ++requestSeq;
+    Kupas.panel.render({ status: "loading", videoId, onRefresh: handleRefresh });
+
+    Kupas.loadVideo(videoId, options).then(
+      (res) => {
+        try {
+          if (!alive() || seq !== requestSeq || videoId !== currentVideoId) return;
+          if (!Kupas.panel || !Kupas.panel.isOpen()) return;
+          if (!res || !res.ok) {
+            Kupas.panel.render({
+              status: "error",
+              videoId,
+              reason: (res && res.reason) || "generic",
+              onRefresh: handleRefresh
+            });
+            return;
+          }
+          Kupas.panel.render({
+            status: "data",
+            videoId,
+            watch: res.watch,
+            comments: res.comments,
+            onRefresh: handleRefresh
+          });
+        } catch {
+          safeRenderError();
+        }
+      },
+      () => {
+        if (alive() && seq === requestSeq && videoId === currentVideoId) {
+          safeRenderError();
+        }
+      }
+    );
+  }
+
+  function handleRefresh() {
+    try {
+      if (!alive() || !Kupas.panel || !Kupas.panel.isOpen()) return;
+      currentVideoId = readVideoId();
+      loadCurrent({ refresh: true });
+    } catch {
+      safeRenderError();
     }
   }
 
@@ -29,8 +84,9 @@
       const nextId = readVideoId();
       if (nextId === currentVideoId) return;
       currentVideoId = nextId;
+      requestSeq += 1;
       if (Kupas.panel && Kupas.panel.isOpen()) {
-        Kupas.panel.render({ videoId: currentVideoId });
+        loadCurrent({ refresh: false });
       }
     } catch {
       safeRenderError();
@@ -41,10 +97,22 @@
     try {
       if (!alive()) return;
       if (!msg || msg.type !== "kupas:toggle") return;
-      currentVideoId = readVideoId();
-      if (Kupas.panel) {
-        Kupas.panel.toggle({ videoId: currentVideoId });
+      if (!Kupas.panel) return;
+
+      if (Kupas.panel.isOpen()) {
+        requestSeq += 1;
+        Kupas.panel.close();
+        return;
       }
+
+      currentVideoId = readVideoId();
+      if (!currentVideoId) {
+        Kupas.panel.toggle({ status: "empty" });
+        return;
+      }
+
+      Kupas.panel.toggle({ status: "loading", videoId: currentVideoId, onRefresh: handleRefresh });
+      loadCurrent({ refresh: false });
     } catch {
       safeRenderError();
     }

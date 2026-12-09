@@ -28,12 +28,16 @@ module.exports = (test, assert) => {
     assert.ok(srcFiles.length > 0, "Expected files in src/");
 
     const forbidden = /\b(innerHTML|outerHTML|insertAdjacentHTML|eval)\b|\bnew\s+Function\b/;
+    const fetchRe = /\bfetch\s*\(/;
     const urlRe = /https?:\/\/([^\s"'`<>)]+)/g;
 
     for (const file of srcFiles) {
-      const rel = path.relative(ROOT, file);
+      const rel = path.relative(ROOT, file).replace(/\\/g, "/");
       const text = fs.readFileSync(file, "utf8");
       assert.ok(!forbidden.test(text), `Forbidden API found in ${rel}`);
+      if (rel !== "src/content/fetch.js") {
+        assert.ok(!fetchRe.test(text), `fetch() is only allowed in src/content/fetch.js, found in ${rel}`);
+      }
 
       for (const m of text.matchAll(urlRe)) {
         const host = m[1].split("/")[0];

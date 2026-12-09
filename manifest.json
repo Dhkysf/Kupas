@@ -28,9 +28,11 @@
       "js": [
         "src/core/ns.js",
         "src/core/numbers.js",
+        "src/core/text.js",
         "src/core/pagedata.js",
         "src/core/youtube.js",
         "src/core/comments.js",
+        "src/content/fetch.js",
         "src/content/main.js",
         "src/panel/panel.css.js",
         "src/panel/panel.js"
