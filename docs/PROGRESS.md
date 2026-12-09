@@ -8,6 +8,7 @@
 
 ## Done
 
+- Docs: centered `README.md` header with shields.io badges, download button, and nav links; moved `## How it works` above Install; clarified commenter data wording in `PRIVACY.md`.
 - P10 (Release v0.1.0 prep): added `icons/icon-{16,32,48,128}.png` + `docs/assets/icon-1024.png`, bumped `manifest.json` to `0.1.0` with `icons` and `action.default_icon`, added `PRIVACY.md`, `CHANGELOG.md`, `docs/STORE.md`, updated `README.md` with release install guide, added zero-dependency deterministic `tools/pack.js` + `tests/unit/pack_test.js`, and added SemVer/icon/privacy/changelog checks to `tests/unit/repo_check_test.js`.
 
 - P09 audit fixes (A1–A6): `347d290` (A1: zero/live `lengthSeconds` as unknown), `c8a0640` + `43beb46` (A2: transcript cleanup navigation guard, `truncated` flag), `6904169` + `3350f1a` (A3: cache cap at 30, `main_test.js`), `2347909` (A4: muted tab contrast, focus, `dir="auto"`), `4fcf400` + `ec9d064` (A5: `why_*` i18n, labels, restricted notice), `06c3dc5` (A6: single loading render, status line).

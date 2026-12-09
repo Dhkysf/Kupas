@@ -1,12 +1,45 @@
-<img src="icons/icon-128.png" alt="Kupas icon" width="64" height="64">
+<p align="center">
+  <img src="icons/icon-128.png" alt="Kupas icon" width="96">
+</p>
 
-# Kupas
+<h1 align="center">Kupas</h1>
 
-> **Status:** `v0.1.0` — Release-ready. Extraction modes (Recipe, List, Review, Overview), auto tab selection, and Settings are complete.
+<p align="center">
+  Turn YouTube recipes, top lists, and reviews into tidy notes — using only what is already on the page. No AI, no API key, no account.
+</p>
 
-Kupas is a Chrome and Edge extension that turns a YouTube video into tidy notes (recipes, top lists, review navigation) using **only data already on the page**.
+<p align="center">
+  <a href="https://github.com/Dhkysf/Kupas/releases/latest"><img src="https://img.shields.io/github/v/release/Dhkysf/Kupas?style=flat-square&label=release&color=E8590C" alt="Latest release"></a>
+  <a href="https://github.com/Dhkysf/Kupas/releases"><img src="https://img.shields.io/github/downloads/Dhkysf/Kupas/total?style=flat-square&color=10b981" alt="Downloads"></a>
+  <a href="#install-github-release"><img src="https://img.shields.io/badge/browser-Chrome%20%7C%20Edge-4285F4?style=flat-square" alt="Chrome and Edge"></a>
+  <a href="#development"><img src="https://img.shields.io/badge/Manifest-V3-6366f1?style=flat-square" alt="Manifest V3"></a>
+  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/AI-none-94a3b8?style=flat-square" alt="No AI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Dhkysf/Kupas?style=flat-square&color=94a3b8" alt="MIT License"></a>
+</p>
 
-- **What it does NOT do:** no AI, no API key, no account, no own server, no background scraping.
+<p align="center">
+  <a href="https://github.com/Dhkysf/Kupas/releases/latest"><img src="https://img.shields.io/badge/Download_v0.1.0-E8590C?style=for-the-badge" alt="Download Kupas v0.1.0"></a>
+</p>
+
+<p align="center">
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#install-github-release">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#privacy">Privacy</a>
+</p>
+
+**What Kupas does NOT do:** no AI, no API key, no account, no own server, no background scraping.
+
+## How it works
+
+Kupas opens on the best-matching tab automatically:
+- **Recipe** — ingredients (grouped) + steps.
+- **List** — ranked/numbered items with jump-to-time buttons.
+- **Review** — jump to verdict, pros, and cons, plus transcript keyword hits.
+- **Overview** — chapters, creator notes, and cleaned description.
+
+Click the **Settings** gear in the drawer header to choose a fixed default tab or show the raw `Data` tab.
 
 ## Install (GitHub Release)
 
@@ -21,16 +54,6 @@ Kupas is a Chrome and Edge extension that turns a YouTube video into tidy notes 
 1. Clone this repository.
 2. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the `Kupas` folder.
-
-## How it works
-
-Kupas opens on the best-matching tab automatically:
-- **Recipe** — ingredients (grouped) + steps.
-- **List** — ranked/numbered items with jump-to-time buttons.
-- **Review** — jump to verdict, pros, and cons, plus transcript keyword hits.
-- **Overview** — chapters, creator notes, and cleaned description.
-
-Click the **Settings** gear in the drawer header to choose a fixed default tab or show the raw `Data` tab.
 
 ## Usage
 
