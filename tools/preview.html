@@ -273,6 +273,15 @@
             rendered += batch;
           }
         });
+      } else if (panelMode === "huge") {
+        let rendered = 500;
+        fillRows(500, "view_model", 0);
+        list.addEventListener("scroll", () => {
+          if (list.scrollTop + list.clientHeight >= list.scrollHeight - 4) {
+            fillRows(500, "view_model", rendered);
+            rendered += 500;
+          }
+        });
       } else if (panelMode === "legacy") {
         fillRows(25, "legacy");
       } else if (panelMode !== "slow") {

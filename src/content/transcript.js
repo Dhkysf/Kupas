@@ -222,6 +222,7 @@
 
       openedPanel = found.rows[0]?.closest(SELECTORS.engagementPanel) || null;
 
+      let truncated = false;
       const scroller = findScrollableAncestor(found.rows[0], openedPanel);
       if (scroller) {
         if (!openedByUs) {
@@ -245,6 +246,9 @@
             prevCount = found.rows.length;
           }
         }
+        if (stable < STABLE_CHECKS) {
+          truncated = true;
+        }
       }
 
       if (currentPageVideoId() !== videoId) return { ok: false, reason: "video_changed" };
@@ -253,7 +257,7 @@
       const segments = Kupas.normalizeTranscript(rawRows);
       if (segments.length === 0) return { ok: false, reason: "no_rows" };
 
-      const result = { ok: true, segments, layout: found.layout };
+      const result = { ok: true, segments, layout: found.layout, truncated };
       cache.set(videoId, result);
       return result;
     } finally {

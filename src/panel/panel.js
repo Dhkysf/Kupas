@@ -483,6 +483,7 @@
             makeItemRow({ text: seg.text, t: seg.t, source: "transcript", detail: null }, len)
           );
         }
+        appendTruncatedNote(outBox, state.transcript);
         outBox.appendChild(ul);
 
         if (segments.length > TRANSCRIPT_PAGE_SIZE) {
@@ -628,6 +629,14 @@
     container.appendChild(comSec);
   }
 
+  function appendTruncatedNote(parent, transcript) {
+    if (transcript && transcript.ok && transcript.truncated && Array.isArray(transcript.segments)) {
+      parent.appendChild(
+        makeEl("p", "kupas-meta", t("transcript_truncated", [String(transcript.segments.length)]))
+      );
+    }
+  }
+
   function appendTranscriptLoader(parent, state, btnLabel) {
     parent.appendChild(makeEl("p", "kupas-meta", t("debug_transcript_note")));
     const loadBtn = makeEl("button", "kupas-btn", btnLabel || t("debug_transcript_load"));
@@ -671,6 +680,7 @@
       if (state.transcript && recipe.steps.items.length > 0) {
         const stepsSec = makeSection(t("recipe_section_steps"), recipe.steps.source);
         stepsSec.appendChild(makeEl("p", "kupas-notice", t("recipe_warn_steps_transcript")));
+        appendTruncatedNote(stepsSec, state.transcript);
         const ol = makeEl("ol", "kupas-list");
         recipe.steps.items.forEach((item, idx) => {
           ol.appendChild(makeItemRow(item, len, { hideSourceChip: true, prefixText: `${idx + 1}.` }));
@@ -679,6 +689,7 @@
         container.appendChild(stepsSec);
       } else if (state.transcript) {
         container.appendChild(makeEl("p", "kupas-meta", t("recipe_warn_steps_none")));
+        appendTruncatedNote(container, state.transcript);
       } else if (typeof state.onLoadTranscript === "function") {
         appendTranscriptLoader(container, state);
       }
@@ -709,8 +720,12 @@
             ? "recipe_warn_steps_need_transcript"
             : "recipe_warn_steps_none";
       stepsSec.appendChild(makeEl("p", "kupas-notice", t(msgKey)));
+      if (!recipe.needsTranscript) {
+        appendTruncatedNote(stepsSec, state.transcript);
+      }
     } else if (recipe.warnings.includes("steps_from_transcript")) {
       stepsSec.appendChild(makeEl("p", "kupas-notice", t("recipe_warn_steps_transcript")));
+      appendTruncatedNote(stepsSec, state.transcript);
     }
 
     if (recipe.steps.items.length > 0) {
@@ -887,6 +902,7 @@
       if (review.needsTranscript) {
         appendTranscriptLoader(trSec, state, t("review_search_transcript"));
       } else if (review.transcriptHits.length > 0) {
+        appendTruncatedNote(trSec, state.transcript);
         const ul = makeEl("ul", "kupas-list");
         for (const hit of review.transcriptHits) {
           const li = makeEl("li", "kupas-row");
@@ -908,6 +924,7 @@
         }
         trSec.appendChild(ul);
       } else {
+        appendTruncatedNote(trSec, state.transcript);
         trSec.appendChild(makeEl("p", "kupas-meta", t("review_transcript_none")));
       }
       container.appendChild(trSec);
