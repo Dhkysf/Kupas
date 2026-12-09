@@ -34,6 +34,7 @@
         "src/core/youtube.js",
         "src/core/comments.js",
         "src/core/transcript.js",
+        "src/core/overview.js",
         "src/content/fetch.js",
         "src/content/transcript.js",
         "src/content/main.js",
