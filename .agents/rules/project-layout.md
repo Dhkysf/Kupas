@@ -17,11 +17,11 @@ src/
   background/worker.js      toolbar + shortcut -> "kupas:toggle" message
   core/                     pure functions, Node-testable
     ns.js                   creates globalThis.Kupas
-    youtube.js              videoIdFromUrl (P01); title, channel, description, chapters, caption tracks (P02)
+    youtube.js              videoIdFromUrl, textOf, parseWatch
     lexicon.js              ID + EN keyword lists        (P04)
-    numbers.js              like-count parsing           (P02)
-    pagedata.js             find + decode ytInitialData / player response / ytcfg (P02)
-    comments.js             comment entities, pinned, creator, likes (P02)
+    numbers.js              like-count parsing
+    pagedata.js             find + decode ytInitialData / player response / ytcfg
+    comments.js             comment entities, pinned, creator, likes
     transcript.js           transcript parsing           (P03)
     text.js                 noise filter, timestamps     (P04)
     recipe.js               (P05)
@@ -37,14 +37,14 @@ src/
 tests/
   run_all.js
   helpers/harness.js
-  unit/*_test.js            youtube, agents, repo_check (P01); more per prompt
-  fixtures/videos/<id>/     watch.json, comments.json, transcript.json, expected.json (P02+)
+  unit/*_test.js            youtube, numbers, pagedata, comments, fixtures, agents, repo_check
+  fixtures/videos/<id>/     watch.json, comments.json, expected.json (transcript.json in P03)
   fixtures/raw/             git-ignored raw captures
 tools/
   serve.js                  static dev server on http://localhost:8766 (repo files only)
   preview.html              fake watch page that loads the content scripts with stubbed chrome.* APIs (fixtures from P02)
   chrome_stub.js            chrome.i18n / runtime / storage stubs for preview.html
-  capture_fixture.js        (P02) fetch + trim + anonymise a video into tests/fixtures/
+  capture_fixture.js        fetch + trim + anonymise a video into tests/fixtures/
   pack.js                   (P10) allowlisted zip for release
 docs/
   PLAN.md  PROGRESS.md  DECISIONS.md

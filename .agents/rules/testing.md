@@ -28,5 +28,9 @@ description: Unit test rules: zero-dependency runner, offline fixtures with expe
 ## Test files (`tests/unit/`)
 Keep this list current when adding a test file.
 - `agents_test.js`: `AGENTS.md` ≤ 9,000 bytes, no frontmatter, required headings, every path in "Where to find more" exists; every `.agents/rules/*.md` has a valid `trigger` frontmatter and ≤ 12,000 bytes; every committed skill has `name` + `description`.
-- `youtube_test.js`: `videoIdFromUrl` and later the watch-page parsers.
-- `repo_check_test.js`: no `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`eval`/`new Function` in `src/`; no `http(s)://` hosts other than `www.youtube.com` in `src/`; no local paths or emails in tracked text files; manifest permissions exactly `storage` + the YouTube host; every `manifest.json` script exists; every `__MSG_` key and every `getMessage("...")` key exists in both locales; both locales have the same keys.
+- `numbers_test.js`: `parseCount` on Indonesian/English counts, empty/nullish, and invalid inputs.
+- `pagedata_test.js`: `extractJsonVar` (braces/semicolons/escaped quotes, `window["..."]`, missing/truncated) and `extractYtcfg`.
+- `youtube_test.js`: `videoIdFromUrl` and `parseWatch` (creator chapters, `auto_chapter` fallback, `LOGIN_REQUIRED` fallback, bad input).
+- `comments_test.js`: `parseComments` (pinned, creator, viewer, likes/replies, order, no PII, `no_comments`, `parse_error`).
+- `fixtures_test.js`: runs `parseWatch` + `parseComments` on every folder in `tests/fixtures/videos/` against `expected.json`.
+- `repo_check_test.js`: no `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`eval`/`new Function` in `src/`; no `http(s)://` hosts other than `www.youtube.com` in `src/`; no local paths or emails in tracked text files; manifest permissions exactly `storage` + the YouTube host; every `manifest.json` script exists; every `__MSG_` key and every `getMessage("...")` key exists in both locales; both locales have the same keys; fixtures within size limits, anonymised, and `ytcfg` redacted.

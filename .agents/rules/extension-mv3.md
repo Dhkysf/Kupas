@@ -35,5 +35,5 @@ description: Manifest V3, permissions, toolbar/shortcut, YouTube SPA navigation,
 - Every entry point (`toggle`, navigation handler, fetch chain) is wrapped in `try/catch`; on error the drawer shows an error state with a "Refresh" button. Log with the prefix `[Kupas]` only when the `debug` setting is on.
 
 ## i18n
-- `chrome.i18n.getMessage(key, substitutions)`; keys are `snake_case`, grouped by prefix (`panel_`, `recipe_`, `list_`, `review_`, `source_`, `error_`).
+- `chrome.i18n.getMessage(key, substitutions)`; keys are `snake_case`, grouped by prefix (`panel_`, `recipe_`, `list_`, `review_`, `source_`, `error_`, `debug_`).
 - Every key exists in both `_locales/en/messages.json` and `_locales/id/messages.json` (checked by tests).
