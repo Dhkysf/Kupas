@@ -3,5 +3,10 @@
   "channel": "okemudin",
   "chapters": { "count": 12, "first": "Intro", "last": "Kesimpulan", "source": "chapter" },
   "has_description": true,
-  "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 }
+  "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 },
+  "overview": {
+    "timestamp_list": { "count": 12, "first": "Intro", "first_t": 0, "last": "Kesimpulan", "last_t": 821 },
+    "notes_count": 0,
+    "warnings": []
+  }
 }

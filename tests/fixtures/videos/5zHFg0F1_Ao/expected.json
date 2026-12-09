@@ -3,5 +3,10 @@
   "channel": "Willgoz Kitchen",
   "chapters": { "count": 5, "first": "Pembukaan", "last": "Icip ayam dan sambel", "source": "chapter" },
   "has_description": true,
-  "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 }
+  "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 },
+  "overview": {
+    "timestamp_list": { "count": 5, "first": "Pembukaan", "first_t": 0, "last": "Icip ayam dan sambel", "last_t": 290 },
+    "kept_includes": ["2 ekor ayam negri bagi 16", "Bumbu halus :", "Sambal rawit :"],
+    "removed_includes": ["Code : WI354YA", "Claim period : 6-8 Aug", "Checkout period : 8 Aug", "Benefit : Discount 99% up to IDR 20,000"]
+  }
 }

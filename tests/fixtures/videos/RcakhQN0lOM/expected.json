@@ -3,5 +3,11 @@
   "channel": "GTID",
   "chapters": { "count": 0, "first": null, "last": null, "source": null },
   "has_description": true,
-  "comments": { "min_count": 20, "has_pinned": true, "creator_count": 0 }
+  "comments": { "min_count": 20, "has_pinned": true, "creator_count": 0 },
+  "overview": {
+    "kept_count": 0,
+    "warnings": ["description_only_links"],
+    "notes_count": 1,
+    "notes_sources": ["comment_pinned"]
+  }
 }

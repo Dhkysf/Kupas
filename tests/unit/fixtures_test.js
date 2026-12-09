@@ -44,6 +44,64 @@ module.exports = (test, assert) => {
         expected.comments.creator_count,
         `${id}: creator count mismatch`
       );
+
+      if (expected.overview) {
+        const ov = Kupas.buildOverview({ watch: w, comments: c, transcript: null });
+        const expOv = expected.overview;
+        if (expOv.timestamp_list) {
+          assert.equal(ov.timestampList.length, expOv.timestamp_list.count, `${id}: timestampList count`);
+          assert.equal(ov.timestampList[0]?.text, expOv.timestamp_list.first, `${id}: timestampList first`);
+          assert.equal(ov.timestampList[0]?.t, expOv.timestamp_list.first_t, `${id}: timestampList first_t`);
+          assert.equal(
+            ov.timestampList[ov.timestampList.length - 1]?.text,
+            expOv.timestamp_list.last,
+            `${id}: timestampList last`
+          );
+          assert.equal(
+            ov.timestampList[ov.timestampList.length - 1]?.t,
+            expOv.timestamp_list.last_t,
+            `${id}: timestampList last_t`
+          );
+        }
+        if (typeof expOv.kept_count === "number") {
+          assert.equal(ov.description.kept.length, expOv.kept_count, `${id}: kept count`);
+        }
+        if (Array.isArray(expOv.kept_includes)) {
+          const keptLines = ov.description.kept.map((k) => k.text);
+          for (const needle of expOv.kept_includes) {
+            assert.ok(keptLines.some((l) => l.includes(needle)), `${id}: kept missing "${needle}"`);
+          }
+        }
+        if (Array.isArray(expOv.kept_excludes)) {
+          const keptLines = ov.description.kept.map((k) => k.text);
+          for (const needle of expOv.kept_excludes) {
+            assert.ok(!keptLines.some((l) => l.includes(needle)), `${id}: kept should exclude "${needle}"`);
+          }
+        }
+        if (Array.isArray(expOv.removed_includes)) {
+          const removedLines = ov.description.removed.map((r) => r.text);
+          for (const needle of expOv.removed_includes) {
+            assert.ok(removedLines.some((l) => l.includes(needle)), `${id}: removed missing "${needle}"`);
+          }
+        }
+        if (typeof expOv.notes_count === "number") {
+          assert.equal(ov.notes.length, expOv.notes_count, `${id}: notes count`);
+        }
+        if (Array.isArray(expOv.notes_sources)) {
+          assert.deepEqual(
+            JSON.parse(JSON.stringify(ov.notes.map((n) => n.source))),
+            expOv.notes_sources,
+            `${id}: notes sources`
+          );
+        }
+        if (Array.isArray(expOv.warnings)) {
+          assert.deepEqual(
+            JSON.parse(JSON.stringify(ov.warnings)),
+            expOv.warnings,
+            `${id}: overview warnings`
+          );
+        }
+      }
     });
   }
 };
