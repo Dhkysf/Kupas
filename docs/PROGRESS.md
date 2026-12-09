@@ -2,10 +2,12 @@
 
 ## Current state
 
-- **Phase:** P06 complete — List mode (`src/core/list.js`, List tab, warnings, viewer candidates, Copy switch).
-- **Next:** P07 — Review mode (`src/core/review.js`, Review tab).
+- **Phase:** P07 complete — Review mode (`src/core/review.js`, Review tab, transcript keyword search, Copy switch).
+- **Next:** P08 — Classifier + polish (default tab, empty states, settings, keyboard shortcut).
 
 ## Done
+
+- P07 (Review mode): split `Kupas.LEXICON.reviewKeywords` into `reviewVerdict`, `reviewCons`, and `reviewPros` with optional `-nya`/`nya` suffix matching in `compileWordList` (`src/core/lexicon.js`), added `Kupas.extractReview` + `Kupas.reviewToText` (`src/core/review.js`), added `Review` tab + kind chips + transcript search with context + collapsed all-chapters + Copy switch (`src/panel/panel.js`, `panel.css.js`, EN/ID locales), `tools/preview.html` review transcript sample lines, `review_test.js`, and `review` expectations in `fixtures_test.js` + all 10 `expected.json` files.
 
 - P06 (List mode): added `Kupas.LEXICON.listTitleWords` (`src/core/lexicon.js`), `Kupas.extractList` + `Kupas.listToText` (`src/core/list.js`), `List` tab + warnings + collapsed viewer candidates + Copy switch (`src/panel/panel.js`, `panel.css.js`, EN/ID locales), `list_test.js`, and `list` expectations in `fixtures_test.js` + all 10 `expected.json` files.
 
@@ -32,12 +34,14 @@
 - [x] P04b Panel framework (tabs, Overview rendering, click-to-seek, Copy)
 - [x] P05 Recipe mode
 - [x] P06 List mode
-- [ ] P07 Review mode
+- [x] P07 Review mode
 - [ ] P08 Classifier + polish
 - [ ] P09 Audit + fixes
 - [ ] P10 Release v0.1.0
 
 ## Open manual checks (owner)
+
+- P07 (Chrome, then Edge): Reload → refresh YouTube → Review tab on `8FE9HxKxeWY` (`Kesimpulan`, `Kekurangan ARM`, `Minus` at the top; click `Minus` → jumps to `12:55`), `oPZY7nKtUTc` (`Kesimpulan`; then Search transcript), `RcakhQN0lOM` (pinned note; Search transcript → lines with context, click one → jumps) → Copy on okemudin → paste into Notepad.
 
 - P06 (Chrome, then Edge): Reload → refresh YouTube → List tab on `n1j8vqOqcYg` (20 games + Intro/Bonus apart), `0QqQwvTf1vY` (ranks without names, rank 6 missing, disagreement warning, open the viewer list), `xYnJFR-GE0w` (42 games from a viewer comment, click `0:14` → jumps), `QxUnueSg1Rs` (price chapters + viewer phone list), and one recipe video ("No list found") → Copy on Cnext → paste into Notepad.
 

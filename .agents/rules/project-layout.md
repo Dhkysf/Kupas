@@ -27,7 +27,7 @@ src/
     overview.js             isSeekable, buildOverview, overviewToText
     recipe.js               extractRecipe, recipeToText
     list.js                 extractList, listToText
-    review.js               (P07)
+    review.js               extractReview, reviewToText
     classify.js             (P08)
   content/
     fetch.js                watch page + comments requests + per-video cache

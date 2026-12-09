@@ -48,9 +48,11 @@ Keep the remaining lines in order with `t` = first timestamp on the line (or `nu
 - **`hasList`:** `(titleCount !== null || LEXICON.listTitleWords in title)` AND `primary.items.length >= 3`. `Kupas.listToText(list, labels)` formats warnings, primary, non-ranked, notes, and candidates for Copy.
 
 ## Review
-- **Navigation:** all chapters, with the ones matching review keywords pinned on top and highlighted: kesimpulan, minus, kekurangan, kelebihan, plus, nilai, worth it, sayangnya, verdict, conclusion, pros, cons, final thoughts, should you buy.
-- **Transcript hits:** segments containing those keywords, with one segment of context before and after, max 15, sorted by time.
-- Show the pinned/creator comment when present. Never build a pros/cons list from viewer comments.
+- **Three keyword groups (`src/core/lexicon.js`):** `reviewVerdict`, `reviewCons`, `reviewPros` (plus combined `reviewKeywords` for compatibility). Compiled with `{ indonesianNya: true }` so Indonesian `-nya` / `nya` suffixes (`minusnya`, `kekurangannya`, `kelebihannya`, `kesimpulannya`) match while `plus` never matches `A300+` or `chip+`.
+- **Highlights:** chapters matching a group (`detail.kind` = `verdict` | `cons` | `pros`), skipping `t === 0` when `chapters.length > 1`; ordered `verdict` → `cons` → `pros`, sorted by `t` within each group.
+- **Chapters & notes:** `chapters` keeps all chapters for full navigation; `notes` keeps only `comment_pinned` / `comment_creator` (with `detail.likes`). Viewer comments are never used.
+- **Transcript hits:** when transcript is loaded, segments matching any group with `detail.context: { before, after }` (as written, `null` at boundaries); overlapping hits (`i <= prev.lastIdx + 2`) merge into one span; capped at 15 (keep `verdict` first, then `cons`, then `pros`, then sort kept by `t`).
+- **Status & Copy:** `needsTranscript` = no transcript loaded; `hasReview = highlights.length >= 1 || transcriptHits.length >= 3`; warning `no_written_review` when `highlights.length === 0`. `Kupas.reviewToText(review, labels)` formats highlights, transcript hits, and notes. Never build pros/cons lists from viewer comments or invent text.
 
 ## Classifier
 - Score each type from the title, description, and chapters: recipe (resep, recipe, cara membuat, how to make, + ingredient lines), list (`^\d+ ` / `top \d+` / `\d+ (game|film|hp|...)` in the title, ranked chapters, rekomendasi), review (review, ulasan, unboxing, vs, worth it, kesimpulan chapter).
