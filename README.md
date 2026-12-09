@@ -31,6 +31,11 @@
 
 **What Kupas does NOT do:** no AI, no API key, no account, no own server, no background scraping.
 
+<p align="center">
+  <img src="docs/screenshots/recipe.png" alt="Kupas Recipe tab on a cooking video" width="49%">
+  <img src="docs/screenshots/list.png" alt="Kupas List tab with a missing-rank warning" width="49%">
+</p>
+
 ## How it works
 
 Kupas opens on the best-matching tab automatically:
