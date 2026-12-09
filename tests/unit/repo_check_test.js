@@ -172,4 +172,46 @@ module.exports = (test, assert) => {
       "Expected [hidden] { display: none !important } in src/panel/panel.css.js"
     );
   });
+
+  test("repo: manifest version is SemVer and declared icons exist with matching PNG dimensions", () => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
+    assert.match(manifest.version, /^\d+\.\d+\.\d+$/, "manifest.version must be SemVer x.y.z");
+    assert.ok(manifest.icons && typeof manifest.icons === "object", "manifest.icons missing");
+    assert.deepEqual(Object.keys(manifest.icons).sort((a, b) => Number(a) - Number(b)), [
+      "16",
+      "32",
+      "48",
+      "128"
+    ]);
+    assert.ok(
+      manifest.action && manifest.action.default_icon && typeof manifest.action.default_icon === "object",
+      "manifest.action.default_icon missing"
+    );
+    assert.deepEqual(
+      Object.keys(manifest.action.default_icon).sort((a, b) => Number(a) - Number(b)),
+      ["16", "32"]
+    );
+
+    const declared = [
+      ...Object.entries(manifest.icons),
+      ...Object.entries(manifest.action.default_icon)
+    ];
+    for (const [sizeStr, relPath] of declared) {
+      const full = path.join(ROOT, relPath);
+      assert.ok(fs.existsSync(full), `Missing icon file: ${relPath}`);
+      const buf = Buffer.alloc(24);
+      const fd = fs.openSync(full, "r");
+      try {
+        const bytesRead = fs.readSync(fd, buf, 0, 24, 0);
+        assert.equal(bytesRead, 24, `Icon too small for PNG header: ${relPath}`);
+      } finally {
+        fs.closeSync(fd);
+      }
+      assert.equal(buf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `Invalid PNG signature: ${relPath}`);
+      assert.equal(buf.subarray(12, 16).toString("ascii"), "IHDR", `Missing IHDR chunk: ${relPath}`);
+      const size = Number(sizeStr);
+      assert.equal(buf.readUInt32BE(16), size, `${relPath} width != ${size}`);
+      assert.equal(buf.readUInt32BE(20), size, `${relPath} height != ${size}`);
+    }
+  });
 };
