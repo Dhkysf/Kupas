@@ -118,6 +118,9 @@ module.exports = (test, assert) => {
       for (const m of text.matchAll(/__MSG_([a-z0-9_]+)__/g)) {
         usedKeys.add(m[1]);
       }
+      for (const m of text.matchAll(/["'](why_[a-z0-9_]+)["']/g)) {
+        usedKeys.add(m[1]);
+      }
     }
 
     for (const key of usedKeys) {

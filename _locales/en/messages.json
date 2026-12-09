@@ -28,7 +28,7 @@
     "description": "Button label to copy the overview as plain text."
   },
   "panel_copy_label": {
-    "message": "Copy overview as plain text",
+    "message": "Copy this tab as plain text",
     "description": "Accessible label for the copy button."
   },
   "panel_copied": {
@@ -208,8 +208,8 @@
     "description": "Error message when the user navigates to another video while reading the transcript."
   },
   "debug_banner": {
-    "message": "Temporary debug view — raw data extracted from YouTube.",
-    "description": "Banner explaining that the current panel is a temporary debug view."
+    "message": "Raw data extracted from YouTube (debug).",
+    "description": "Banner explaining that the current panel is a debug view."
   },
   "debug_section_video": {
     "message": "Video",
@@ -426,5 +426,37 @@
   "settings_about_shortcut": {
     "message": "Change shortcut at chrome://extensions/shortcuts",
     "description": "Hint telling the user where to change the extension keyboard shortcut."
+  },
+  "why_url": {
+    "message": "link",
+    "description": "Reason chip for a removed description line."
+  },
+  "why_promo": {
+    "message": "promo",
+    "description": "Reason chip for a removed description line."
+  },
+  "why_social": {
+    "message": "social",
+    "description": "Reason chip for a removed description line."
+  },
+  "why_hashtag": {
+    "message": "hashtag",
+    "description": "Reason chip for a removed description line."
+  },
+  "why_separator": {
+    "message": "separator",
+    "description": "Reason chip for a removed description line."
+  },
+  "why_emoji": {
+    "message": "emoji",
+    "description": "Reason chip for a removed description line."
+  },
+  "why_orphan_header": {
+    "message": "empty heading",
+    "description": "Reason chip for a removed description line."
+  },
+  "why_email": {
+    "message": "email",
+    "description": "Reason chip for a removed description line."
   }
 }

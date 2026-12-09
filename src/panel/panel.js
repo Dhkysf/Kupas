@@ -44,6 +44,17 @@
     }
   }
 
+  const REMOVED_REASON_KEYS = [
+    "why_url",
+    "why_promo",
+    "why_social",
+    "why_hashtag",
+    "why_separator",
+    "why_emoji",
+    "why_orphan_header",
+    "why_email"
+  ];
+
   function errorMessage(reason) {
     switch (reason) {
       case "network":
@@ -452,7 +463,9 @@
           textEl.title = r.text;
           body.appendChild(textEl);
           li.appendChild(body);
-          li.appendChild(makeEl("span", "kupas-chip", r.why));
+          const whyKey = `why_${r.why}`;
+          const whyLabel = REMOVED_REASON_KEYS.includes(whyKey) ? t(whyKey) : r.why;
+          li.appendChild(makeEl("span", "kupas-chip", whyLabel));
           remList.appendChild(li);
         }
         remBtn.addEventListener("click", () => {
