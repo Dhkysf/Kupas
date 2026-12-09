@@ -1,14 +1,41 @@
 {
   "title_includes": "ASUS Pro Art P16",
   "channel": "okemudin",
-  "chapters": { "count": 12, "first": "Intro", "last": "Kesimpulan", "source": "chapter" },
+  "chapters": {
+    "count": 12,
+    "first": "Intro",
+    "last": "Kesimpulan",
+    "source": "chapter"
+  },
   "has_description": true,
-  "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 },
+  "comments": {
+    "min_count": 20,
+    "has_pinned": false,
+    "creator_count": 0
+  },
   "overview": {
-    "nav": { "count": 12, "source": "chapter", "first_t": 0, "last_t": 821 },
+    "nav": {
+      "count": 12,
+      "source": "chapter",
+      "first_t": 0,
+      "last_t": 821
+    },
     "navDuplicates": true,
-    "timestamp_list": { "count": 12, "first": "Intro", "first_t": 0, "last": "Kesimpulan", "last_t": 821 },
+    "timestamp_list": {
+      "count": 12,
+      "first": "Intro",
+      "first_t": 0,
+      "last": "Kesimpulan",
+      "last_t": 821
+    },
     "notes_count": 0,
+    "warnings": []
+  },
+  "recipe": {
+    "hasRecipe": false,
+    "ingredients_count": 0,
+    "groups": [],
+    "steps_count": 0,
     "warnings": []
   }
 }

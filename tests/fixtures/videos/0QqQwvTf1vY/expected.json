@@ -15,5 +15,12 @@
     ],
     "notes_count": 1,
     "notes_sources": ["comment_pinned"]
+  },
+  "recipe": {
+    "hasRecipe": false,
+    "ingredients_count": 0,
+    "groups": [],
+    "steps_count": 0,
+    "warnings": []
   }
 }

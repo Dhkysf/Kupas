@@ -115,6 +115,73 @@ module.exports = (test, assert) => {
           assert.equal(ov.navDuplicates, expOv.navDuplicates, `${id}: navDuplicates`);
         }
       }
+
+      if (expected.recipe) {
+        const rec = Kupas.extractRecipe({ watch: w, comments: c, transcript: null });
+        const expRec = expected.recipe;
+        assert.equal(rec.hasRecipe, expRec.hasRecipe, `${id}: recipe hasRecipe`);
+        if (expRec.ingredients_source !== undefined) {
+          assert.equal(rec.ingredients.source, expRec.ingredients_source, `${id}: recipe ingredients source`);
+        }
+        if (typeof expRec.ingredients_count === "number") {
+          const totalIng = rec.ingredients.groups.reduce((sum, g) => sum + g.items.length, 0);
+          assert.equal(totalIng, expRec.ingredients_count, `${id}: recipe ingredients count`);
+        }
+        if (Array.isArray(expRec.groups)) {
+          assert.equal(rec.ingredients.groups.length, expRec.groups.length, `${id}: recipe groups count`);
+          for (let i = 0; i < expRec.groups.length; i += 1) {
+            const g = rec.ingredients.groups[i];
+            const eg = expRec.groups[i];
+            assert.equal(g.title, eg.title, `${id}: recipe group[${i}] title`);
+            assert.equal(g.items.length, eg.count, `${id}: recipe group[${i}] count`);
+            if (eg.first !== undefined) assert.equal(g.items[0]?.text, eg.first, `${id}: recipe group[${i}] first`);
+            if (eg.first_raw !== undefined) {
+              assert.equal(g.items[0]?.detail?.raw, eg.first_raw, `${id}: recipe group[${i}] first_raw`);
+            }
+            if (eg.last !== undefined) {
+              assert.equal(g.items[g.items.length - 1]?.text, eg.last, `${id}: recipe group[${i}] last`);
+            }
+            if (Array.isArray(eg.includes)) {
+              const texts = g.items.map((it) => it.text);
+              for (const needle of eg.includes) {
+                assert.ok(texts.includes(needle), `${id}: recipe group[${i}] missing "${needle}"`);
+              }
+            }
+          }
+        }
+        if (typeof expRec.steps_count === "number") {
+          assert.equal(rec.steps.items.length, expRec.steps_count, `${id}: recipe steps count`);
+        }
+        if (expRec.steps_source !== undefined) {
+          assert.equal(rec.steps.source, expRec.steps_source, `${id}: recipe steps source`);
+        }
+        if (expRec.steps_first !== undefined) {
+          assert.equal(rec.steps.items[0]?.text, expRec.steps_first, `${id}: recipe steps first`);
+        }
+        if (expRec.steps_first_t !== undefined) {
+          assert.equal(rec.steps.items[0]?.t, expRec.steps_first_t, `${id}: recipe steps first_t`);
+        }
+        if (expRec.steps_last !== undefined) {
+          assert.equal(
+            rec.steps.items[rec.steps.items.length - 1]?.text,
+            expRec.steps_last,
+            `${id}: recipe steps last`
+          );
+        }
+        if (expRec.steps_last_t !== undefined) {
+          assert.equal(
+            rec.steps.items[rec.steps.items.length - 1]?.t,
+            expRec.steps_last_t,
+            `${id}: recipe steps last_t`
+          );
+        }
+        if (Array.isArray(expRec.warnings)) {
+          assert.deepEqual(JSON.parse(JSON.stringify(rec.warnings)), expRec.warnings, `${id}: recipe warnings`);
+        }
+        if (typeof expRec.needsTranscript === "boolean") {
+          assert.equal(rec.needsTranscript, expRec.needsTranscript, `${id}: recipe needsTranscript`);
+        }
+      }
     });
   }
 };

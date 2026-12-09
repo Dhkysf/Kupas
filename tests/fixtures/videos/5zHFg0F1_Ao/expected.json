@@ -10,5 +10,27 @@
     "timestamp_list": { "count": 5, "first": "Pembukaan", "first_t": 0, "last": "Icip ayam dan sambel", "last_t": 290 },
     "kept_includes": ["2 ekor ayam negri bagi 16", "Bumbu halus :", "Sambal rawit :"],
     "removed_includes": ["Code : WI354YA", "Claim period : 6-8 Aug", "Checkout period : 8 Aug", "Benefit : Discount 99% up to IDR 20,000"]
+  },
+  "recipe": {
+    "hasRecipe": true,
+    "ingredients_source": "description",
+    "groups": [
+      { "title": "Resepnyaa:", "count": 3 },
+      {
+        "title": "Bumbu halus :",
+        "count": 11,
+        "first": "4 sdm biji ketumbar keprek kasar",
+        "last": "5 sdm minyak"
+      },
+      { "title": "Sambal rawit :", "count": 10, "last": "5 sdm minyak" }
+    ],
+    "steps_count": 5,
+    "steps_source": "chapter",
+    "steps_first": "Pembukaan",
+    "steps_first_t": 0,
+    "steps_last": "Icip ayam dan sambel",
+    "steps_last_t": 290,
+    "warnings": ["steps_not_written"],
+    "needsTranscript": false
   }
 }

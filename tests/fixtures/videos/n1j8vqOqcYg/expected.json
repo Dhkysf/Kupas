@@ -1,14 +1,41 @@
 {
   "title_includes": "20 Scariest Horror Games",
   "channel": "gameranx",
-  "chapters": { "count": 22, "first": "Intro", "last": "Bonus", "source": "chapter" },
+  "chapters": {
+    "count": 22,
+    "first": "Intro",
+    "last": "Bonus",
+    "source": "chapter"
+  },
   "has_description": true,
-  "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 },
+  "comments": {
+    "min_count": 20,
+    "has_pinned": false,
+    "creator_count": 0
+  },
   "overview": {
-    "nav": { "count": 22, "source": "chapter", "first_t": 0, "last_t": 2072 },
+    "nav": {
+      "count": 22,
+      "source": "chapter",
+      "first_t": 0,
+      "last_t": 2072
+    },
     "navDuplicates": true,
-    "timestamp_list": { "count": 22, "first": "Intro", "first_t": 0, "last": "Bonus", "last_t": 2072 },
+    "timestamp_list": {
+      "count": 22,
+      "first": "Intro",
+      "first_t": 0,
+      "last": "Bonus",
+      "last_t": 2072
+    },
     "notes_count": 0,
+    "warnings": []
+  },
+  "recipe": {
+    "hasRecipe": false,
+    "ingredients_count": 0,
+    "groups": [],
+    "steps_count": 0,
     "warnings": []
   }
 }

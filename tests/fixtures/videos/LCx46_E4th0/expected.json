@@ -9,5 +9,25 @@
     "navDuplicates": false,
     "kept_includes": ["BAHAN 1 : Campur jadi 1", "Cara Membuat :", "7. Sajikan segera"],
     "removed_includes": ["PERALATAN MASAK", "PIRING SAJI", "👇👇👇"]
+  },
+  "recipe": {
+    "hasRecipe": true,
+    "ingredients_source": "description",
+    "groups": [
+      { "title": "BAHAN 1 : Campur jadi 1", "count": 5 },
+      { "title": "BAHAN 2 :", "count": 3 },
+      {
+        "title": "BAHAN 3 : Saus santan",
+        "count": 8,
+        "includes": ["1/8 vanili", "1 lembar daun pandan sobek dan diikat"]
+      },
+      { "title": "BAHAN 4 :", "count": 4 }
+    ],
+    "steps_count": 7,
+    "steps_source": "description",
+    "steps_first": "1. Campur rata bahan 1, masukkan perlahan bahan 2 yang sudah tercampur, sedikit-sedikit sambil diaduk terus hingga menjadi adonan sedikit cair",
+    "steps_last": "7. Sajikan segera",
+    "warnings": [],
+    "needsTranscript": false
   }
 }

@@ -11,5 +11,22 @@
     "kept_excludes": ["http", "@", "[email]", "Music", "Thank you"],
     "notes_count": 1,
     "notes_sources": ["comment_creator"]
+  },
+  "recipe": {
+    "hasRecipe": true,
+    "ingredients_source": "description",
+    "groups": [
+      {
+        "title": "RESEP:",
+        "count": 9,
+        "first": "135 ml Ultra Milk full cream",
+        "first_raw": "-135 ml Ultra Milk full cream",
+        "last": "75 Gr Gula pasir"
+      }
+    ],
+    "steps_count": 0,
+    "steps_source": null,
+    "warnings": ["steps_not_written"],
+    "needsTranscript": true
   }
 }
