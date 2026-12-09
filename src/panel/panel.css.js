@@ -300,14 +300,20 @@
 }
 
 .kupas-link-btn {
-  margin-top: 6px;
-  padding: 2px 0;
-  border: 0;
-  background: transparent;
-  color: var(--focus);
+  display: block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--fg);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.kupas-link-btn:hover {
+  background: var(--btn-hover);
 }
 
 .kupas-list {
@@ -423,6 +429,11 @@
   background: var(--btn-hover);
 }
 
+.kupas-time-inline {
+  padding: 0 4px;
+  vertical-align: baseline;
+}
+
 .kupas-desc-lines {
   display: flex;
   flex-direction: column;
@@ -462,6 +473,12 @@
 .kupas-removed-list {
   margin-top: 8px;
   color: var(--muted);
+}
+
+.kupas-removed-list .kupas-row-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 `;
 })();

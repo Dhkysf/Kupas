@@ -100,13 +100,31 @@
     if (statusEl) statusEl.textContent = t("panel_jumped_to", [Kupas.formatTime(seconds)]);
   }
 
-  function makeTimeBtn(seconds) {
+  function makeTimeBtn(seconds, labelText) {
     const timeText = Kupas.formatTime(seconds);
-    const btn = makeEl("button", "kupas-time-btn", timeText);
+    const btn = makeEl("button", "kupas-time-btn", labelText || timeText);
     btn.type = "button";
     btn.setAttribute("aria-label", t("panel_jump_to", [timeText]));
     btn.addEventListener("click", () => seekTo(seconds));
     return btn;
+  }
+
+  function appendTextWithTimestamps(el, text, lengthSeconds) {
+    const hits = Kupas.findTimestamps(text);
+    let pos = 0;
+    for (const hit of hits) {
+      if (!Kupas.isSeekable(hit.t, lengthSeconds)) continue;
+      if (hit.index > pos) {
+        el.appendChild(document.createTextNode(text.slice(pos, hit.index)));
+      }
+      const btn = makeTimeBtn(hit.t, hit.raw);
+      btn.classList.add("kupas-time-inline");
+      el.appendChild(btn);
+      pos = hit.index + hit.raw.length;
+    }
+    if (pos < text.length) {
+      el.appendChild(document.createTextNode(text.slice(pos)));
+    }
   }
 
   function sourceChipText(item) {
@@ -159,7 +177,15 @@
         comments: currentState.comments,
         transcript: currentState.transcript || null
       });
-      const labels = {};
+      const labels = {
+        sections: {
+          chapters: t("overview_section_chapters"),
+          timestamps: t("overview_section_timestamps"),
+          description: t("overview_section_description"),
+          notes: t("overview_section_notes"),
+          transcript: t("debug_section_transcript")
+        }
+      };
       for (const [src, key] of Object.entries(SOURCE_KEYS)) {
         labels[src] = t(key);
       }
@@ -318,10 +344,9 @@
             continue;
           }
           const row = makeEl("div", "kupas-desc-line");
-          if (Kupas.isSeekable(line.t, len)) {
-            row.appendChild(makeTimeBtn(line.t));
-          }
-          row.appendChild(makeEl("span", "kupas-desc-text", line.text));
+          const textEl = makeEl("span", "kupas-desc-text");
+          appendTextWithTimestamps(textEl, line.text, len);
+          row.appendChild(textEl);
           linesBox.appendChild(row);
           estLines += Math.max(1, Math.ceil(line.text.length / 44));
         }
@@ -341,7 +366,9 @@
         for (const r of removed) {
           const li = makeEl("li", "kupas-row");
           const body = makeEl("div", "kupas-row-body");
-          body.appendChild(makeEl("span", "kupas-row-text", r.text));
+          const textEl = makeEl("span", "kupas-row-text", r.text);
+          textEl.title = r.text;
+          body.appendChild(textEl);
           li.appendChild(body);
           li.appendChild(makeEl("span", "kupas-chip", r.why));
           remList.appendChild(li);
