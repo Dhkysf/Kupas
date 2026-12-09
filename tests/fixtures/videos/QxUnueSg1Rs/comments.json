@@ -1,0 +1,576 @@
+{
+  "onResponseReceivedEndpoints": [
+    {
+      "reloadContinuationItemsCommand": {
+        "continuationItems": [
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwKoKzlbZ7SdKu0VZV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw0N6GFJMkvA7XvStV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwUG14X113JmAGtwF94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyU5fx2hM2QqKXKkjF4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw3y8MhCFJssr5yudl4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzBkUiVcgFW7O7iqjx4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxnpN2BgR9DuIhPffJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzHw1Zj4sNV2eS007R4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyqF44Q9oogDcaPk8t4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugx3vM3-9rPr7eMAzcp4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwI-5A1IIOQp8oFTnJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwvgc7nC1_j-yYxUzN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwrJIdE2UXRAmYlkGh4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz6k9Mrrkc14XJPm-F4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugymtw3h6HyWm3W3tWp4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzIuCrltGTMqSvvmyB4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwdqoheMFOJc95UQUl4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxVYb21w-r6hwWxMw94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwSNws4rzgDSPBgY994AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxoCRbU62JzWNacVhR4AaABAg"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwKoKzlbZ7SdKu0VZV4AaABAg",
+                "content": {
+                  "content": "Isi hati : ayolah bro ganti HP\nIsi otak : kayaknya hp itu bagus juga\nIsi dompet : DARIMANA DUITNYA 😭🤣"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2800",
+                "replyCount": "57"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw0N6GFJMkvA7XvStV4AaABAg",
+                "content": {
+                  "content": "jujur ENGAP bgt sih, liat HARGA HP sekarang, mana HP gua udah kayak MINTA di GANTI lagi"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "930",
+                "replyCount": "33"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwUG14X113JmAGtwF94AaABAg",
+                "content": {
+                  "content": "Rekomendasi HP Baru Oktober 2026 :\n# 1 Jutaan : Poco C81 Pro + Villaon Hyper 100 + Advan X1 Neo + Infinix Smart 20\n# 2 Jutaan : Infinix Note 50X / 50S 5G 8/256GB + Advan Matcha 8/256 + Samsung A07 4G 4/128GB + Infinix Hot 70 6/128GB\n# 3 Jutaan : Tecno Pova Curved 5G 8/256GB dapet Android 17 jadi 2x Update OS + Tecno Pova 7 5G + Motorola G57 5G kalo masih nemu yang Jual di Harga Lama 3,5 Juta + Infinix Note Edge + Tecno Camon 50 4G\n# 4 Jutaan : Infinix Note 60 + Tecno Pova 7 Ultra 12/256GB + Infinix GT30 5G / GT30 Pro + Iqoo Z11X + Vivo T5 Pro\n# 5 Jutaan : Tecno Camon 50 Pro + Tecno Pova 8 Pro 5G + Infinix Note 60 Pro\n# 6 Jutaan : Poco X8 Pro + Infinix GT50 Pro RAM 12\n# 7 Jutaan : Poco X8 ProMax \n# 8 Jutaan : Iqoo 15R\n\nIntinya jangan beli HP Brand Besar Oppo + Vivo + Samsung + Realme kalo bukan Kelas terAtas FlagShip karena 99% HP Murah nya Spek Pelit"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2800",
+                "replyCount": "229"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyU5fx2hM2QqKXKkjF4AaABAg",
+                "content": {
+                  "content": "jujur kurang happy sekarang nonton review' hp, soalnya harganya itu lohh ga sesuai sama spek nya, emng paling the best taun kemaren murah ga murahan"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "255",
+                "replyCount": "8"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw3y8MhCFJssr5yudl4AaABAg",
+                "content": {
+                  "content": "Harga hp 4 juta serasa hp 2 juta jika kembali ke tahun lalu🤣"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1000",
+                "replyCount": "43"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzBkUiVcgFW7O7iqjx4AaABAg",
+                "content": {
+                  "content": "Semoga yg baca komen ini tahun depan bisa beli HP idaman. Aamiin."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "495",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxnpN2BgR9DuIhPffJ4AaABAg",
+                "content": {
+                  "content": "Penyebab harga HP naik :\n\n1. Booming AI Global: Permintaan komponen memori (RAM/Storage) untuk server AI melonjak, sehingga pasokan untuk smartphone berkurang dan harganya mahal.\n\n2. Kenaikan Harga Cip: Biaya produksi dari pabrikan semikonduktor (seperti TSMC) naik, yang membuat harga chipset Qualcomm dan MediaTek ikut melonjak.\n\n3. Fluktuasi Nilai Tukar: Pelemahan nilai tukar mata uang lokal (seperti Rupiah) terhadap Dolar AS meningkatkan biaya impor komponen.\n\n4. Strategi Margin Produsen: Merek HP menaikkan harga jual untuk menutupi tingginya biaya produksi demi menjaga keuntungan bisnis."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "391",
+                "replyCount": "19"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzHw1Zj4sNV2eS007R4AaABAg",
+                "content": {
+                  "content": "Asli HP range harga 3-4 jt sekarang tuh speknya kurang lebih mirip² spek hp jaman 2018-2020 dengan harga 1-2 jt an atau 2-3jt di jamannya"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "35",
+                "replyCount": "3"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyqF44Q9oogDcaPk8t4AaABAg",
+                "content": {
+                  "content": "Respect bang! Youtuber lain berlomba-lomba ngeluarin video tentang apple duo, gadgetin milih “membumi” dan “merakyat” dengan video tentang rekomendasi hp kaya gini. ❤❤❤😊😊😊"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "261",
+                "replyCount": "4"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugx3vM3-9rPr7eMAzcp4AaABAg",
+                "content": {
+                  "content": "Si david gadgeth mungkin udah mulai pusing melihat kecanggihan HP zaman sekarang spek nya sekarang menurun jadi spek jadul 🤣🤣🤣🤣"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "425",
+                "replyCount": "11"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwI-5A1IIOQp8oFTnJ4AaABAg",
+                "content": {
+                  "content": "Titik terendah,hp rusak bebarengan sama harga hp pada naik 😂😂😂.ketawain aja,krn mati gk bawa hp dan di akhirat gk kepake jg 😅😅😅"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "132",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwvgc7nC1_j-yYxUzN4AaABAg",
+                "content": {
+                  "content": "Tiap kuartal (3 bulan) aja bang :\nEdisi :\nJanuari-Maret\nApril-Juni\nJuli-September\nOktober-Desember"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "53",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwrJIdE2UXRAmYlkGh4AaABAg",
+                "content": {
+                  "content": "Itu hp yg harganya di goreng gila gilaan mending jangan di beli dulu, biar tau rasa mereka, harus kita kasih sub terapi tuh brand\" hp yang ambil kesempatan in this economi, biar nantinya mereka sendiri yg mengalah untuk nurunin kembali harganya."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "180",
+                "replyCount": "19"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz6k9Mrrkc14XJPm-F4AaABAg",
+                "content": {
+                  "content": "Bang harusnya bilang aja sangat worth it jangan bilang kemurahan, karena nanti di goreng harganya sama reseller 🥲 contoh ya kaya tahun lalu hp camon itu"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "30",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugymtw3h6HyWm3W3tWp4AaABAg",
+                "content": {
+                  "content": "sedih hape 3 juta sekarang pake chipset Kentang semua,,sebagai ganti ny baterai di besarin,, durability di bagusin sm model di bikin cakep ."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "235",
+                "replyCount": "9"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzIuCrltGTMqSvvmyB4AaABAg",
+                "content": {
+                  "content": "Minnn ayoo segera buat lagi rekomendasi hp akhir tahun secepatnya soalnya aku mau beli hp di akhir tahun ini"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "6",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwdqoheMFOJc95UQUl4AaABAg",
+                "content": {
+                  "content": "Cukup ngenes harga HP 1-1.9 jutaan sekarang susah dapat yang baru padahal dluh Channel ini sampai susah buat memilih HP terbaik di kisaran harga segitu Karena saking banyak nya sekarang tinggal kenangan doang 😢"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "31",
+                "replyCount": "3"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxVYb21w-r6hwWxMw94AaABAg",
+                "content": {
+                  "content": "semoga setelah video ini brand yang masang harga over kata david langsung turinin tipis tipis biar lebih worth it\n,😭"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "34",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwSNws4rzgDSPBgY994AaABAg",
+                "content": {
+                  "content": "5-6 jutaan versi saya, jatuh ke Redmi Note 15 Pro 5G. All rounder yg udah dapat 12/512. One and only dan no debat si buat yg cari internal jumbo. 6 Juta."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "34",
+                "replyCount": "8"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxoCRbU62JzWNacVhR4AaABAg",
+                "content": {
+                  "content": "Xiomi udah redup yah, dulu kalo ada konten edisi rekomendasi hp pasti xiomi selalu tampil dari harga murah sampe yang midrange"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "40",
+                "replyCount": "4"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "onResponseReceivedEndpoints": [
+    {
+      "reloadContinuationItemsCommand": {
+        "continuationItems": [
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxMEihBCBkNvSXqvxJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzdSZSvywG-w4NGTAh4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyBo2U2AvrF9qABFRN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxB107UgwIYovBpykF4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwa4ijY6C7QxyLTX5J4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz_L_uYTRFWZiaWNzx4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyuYsdgybAxm01mXol4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy_8n4DixthhwY-_mV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugyc8QVaBbwIq1FkbH54AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzyOhprVqOr8cVdTzN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugx3XdTJuFuQQJzl8N94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxCcS1GQYnZe3l6sIl4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwq1kyhSRBkBdh1EX94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyzejHHNfqbmkBfnZN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwIumQcFba21sgLV3J4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzKNap25FyycATsgBR4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxLPZI3SEfHmfR05vd4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy2dDwslC4oSyhJuzd4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzrVMADyRpUnwogdjR4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyPWJn1P3YHtdQizPp4AaABAg"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxMEihBCBkNvSXqvxJ4AaABAg",
+                "content": {
+                  "content": "I swear we need a The Evil Within 3. The first two games released before this recent landslide of survival horror comebacks in the AAA and indie spaces. I absolutely adore this series. Still want to know what Ruvik's up to after all this time. Maybe dual protagonists, too, with Juli and Joseph."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1500",
+                "replyCount": "153"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzdSZSvywG-w4NGTAh4AaABAg",
+                "content": {
+                  "content": "Oh yes Visage, I've played pretty much every game on the list and many more. \n\nBut Visage was the only game where I really had to force myself to keep playing because I felt so uncomfortable.\n\nI knew nothing about the game but it was immediately burned into my brain. It touched something deep down inside me."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "216",
+                "replyCount": "11"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyBo2U2AvrF9qABFRN4AaABAg",
+                "content": {
+                  "content": "Dead space makes me feel so uneasy, that I absolutely NEED to melee every vent I find just to reassure myself there's nothing behind them \n😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "285",
+                "replyCount": "11"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxB107UgwIYovBpykF4AaABAg",
+                "content": {
+                  "content": "So glad to see \"Darkwood\" on this list. That game doesn't get nearly as much love as it deserves."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "358",
+                "replyCount": "13"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwa4ijY6C7QxyLTX5J4AaABAg",
+                "content": {
+                  "content": "Condemned scared the hell out of me. The mannequin store was truly an amazing level design"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "235",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz_L_uYTRFWZiaWNzx4AaABAg",
+                "content": {
+                  "content": "The visual effects and monsters in Evil Within 2 were breathtaking.  Need an Evil Within 3! 🔥 Also need Alien Isolation 2"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "149",
+                "replyCount": "3"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyuYsdgybAxm01mXol4AaABAg",
+                "content": {
+                  "content": "YES! Alien Isolation getting its props makes me so happy. One of the best games I have ever played."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "371",
+                "replyCount": "17"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy_8n4DixthhwY-_mV4AaABAg",
+                "content": {
+                  "content": "Still Wakes The Deep deserves an honorable mention. It's not super scary but the creepy atmosphere in that game is just so well done in my opinion."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "50",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugyc8QVaBbwIq1FkbH54AaABAg",
+                "content": {
+                  "content": "Alien Isolation definitely a cult classic game, it will always be worth it to me, its the scariest game I can actually finish... Outlast I keep quitting because its to scary."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "273",
+                "replyCount": "14"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzyOhprVqOr8cVdTzN4AaABAg",
+                "content": {
+                  "content": "I've had RE7 for years and only ever gotten about 30 minutes in before shutting it off in both VR and flat. I'm a bit of a horror lightweight. But for October the past few years I have played through some really good horror games (the Dead Spaces, Soma, RE2 Remake and some others) and built up a little tolerance. This year for spooky season I've committed to getting through RE7 and man is it an experience! Might put on a diaper and tackle it on PSVR after I finish my current playthrough."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "16",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugx3XdTJuFuQQJzl8N94AaABAg",
+                "content": {
+                  "content": "First time I ever felt fear in a video game was hiding under some wooden stairs as a Big Daddy walked down it in Bioshock.\nThey even had dust falling on me. 😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "27",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxCcS1GQYnZe3l6sIl4AaABAg",
+                "content": {
+                  "content": "When I first started playing Alien Isolation I often died because I just got paralyzed with fear. The monster would be roaming around that damn medical area and I'd be hiding under a table waiting for a \"safe\" moment to crawl out and eventually it just figured out where I was and took me out. Movement is really one of the keys to survival in that game, but with the music and sound effects it really scares the bejeezus out of you."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "30",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwq1kyhSRBkBdh1EX94AaABAg",
+                "content": {
+                  "content": "Resident Evil VII definitely deserves to be up there but the Dollhouse in Village definitely deserves a mention! Phenomenal!"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "19",
+                "replyCount": "2"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyzejHHNfqbmkBfnZN4AaABAg",
+                "content": {
+                  "content": "RE7 is phenomenal. After 5&6, I think a lot of fans were done with the now-action series, and 7 was such a refreshing (and somewhat risky on the developer’s part) shot in the arm."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "26",
+                "replyCount": "4"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwIumQcFba21sgLV3J4AaABAg",
+                "content": {
+                  "content": "I’m an Outlast die hard and I don’t think you could have nailed the summary any better. Great video as always Falcon"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "166",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzKNap25FyycATsgBR4AaABAg",
+                "content": {
+                  "content": "Condemned was the first game that ever scared me. Played it at a buddy's place, and he had an awesome surround sound system. Wasn't expecting anything at all, and the first whisper that came from over my shoulder actually made me turn and look.\nDidn't get scared by another game until the original Dead Space. That game had some amazing sound design, too."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "60",
+                "replyCount": "4"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxLPZI3SEfHmfR05vd4AaABAg",
+                "content": {
+                  "content": "that jumpscare at the end of devotion section scared the crap out out of me"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "86",
+                "replyCount": "9"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy2dDwslC4oSyhJuzd4AaABAg",
+                "content": {
+                  "content": "Visage gave me nightmares as a man in my 30s, got me more than PT . Played the girl episode first and the parts using the camera are ingrained into my memory.\n\nAlso doing a first playthrough in the dark with headphones is the absolute key to any horror game. Will make a huge difference to whether you find something scary or not."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "18",
+                "replyCount": "4"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzrVMADyRpUnwogdjR4AaABAg",
+                "content": {
+                  "content": "Visage was terrifying"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "48",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyPWJn1P3YHtdQizPp4AaABAg",
+                "content": {
+                  "content": "What made Alien Isolation TRULY frightening was the impeccable sound design/music imo and the light-shadow elements. When you hear those footsteps approach trough a dimly lit corridor or that hissing while hiding... That shit was terrifying af!"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "37",
+                "replyCount": "1"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

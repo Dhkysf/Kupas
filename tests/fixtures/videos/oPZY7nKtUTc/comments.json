@@ -1,0 +1,576 @@
+{
+  "onResponseReceivedEndpoints": [
+    {
+      "reloadContinuationItemsCommand": {
+        "continuationItems": [
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw5B6hDgaLWT6jz9_14AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz9Y-6q4Bnso5jsLi94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwHaiPZymwns2GHmjJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy9_1Wwdy26V_mS6sJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwi6nbxcpd-uAeVx9R4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyxfV03scmC9aNFDEZ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwNcVTKpmXq3NgFVrZ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy_y0fWg75J5RgLJ9R4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwsvCIEdQ0Rh7p1kwF4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw94WPKjefat-c2qXt4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugxf8IfWm0KAgIpNXy94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy1Qdyb_QtQZW0JR-d4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwLj2xfTWbxWSEAEC94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyhbuJLGHIGV3x_X454AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwqO4lrHT4Hh9cQIal4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyGORUQatF_RpUNyvN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwbnUmRstc7cSMbvKB4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw8IaCzHOaMCDrG-ed4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyY9NFfaWxF2HO5yn94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwVdNJnZRUsVlw6-AN4AaABAg"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw5B6hDgaLWT6jz9_14AaABAg",
+                "content": {
+                  "content": "HP ini kalo laku banyak sih, brand lain pasti ngikut nurunin harga (semoga) 😅"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2100",
+                "replyCount": "49"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz9Y-6q4Bnso5jsLi94AaABAg",
+                "content": {
+                  "content": "Bnyk yg bilang layar smartwatch yg di pake di hp itel ini, tp gpp lah, mlh lebih bagus ini ketimbang saudaranya yg masih pake layar belakang hitam putih kyk infinix note 60 pro dan tecno pova 😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1800",
+                "replyCount": "81"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwHaiPZymwns2GHmjJ4AaABAg",
+                "content": {
+                  "content": "Itel : kita tiru idenya, kita produksi murah, gpp gak jadi pionir tapi jadi yang paling dilirik harganya"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "418",
+                "replyCount": "4"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy9_1Wwdy26V_mS6sJ4AaABAg",
+                "content": {
+                  "content": "itel mencari celah dikala semua hp harganya naik wok"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1600",
+                "replyCount": "28"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwi6nbxcpd-uAeVx9R4AaABAg",
+                "content": {
+                  "content": "Bang saran : untuk hp2 yang bagus kualitas dan harganya, harusnya bilang aja sangat worth it jangan bilang kemurahan, karena nanti di goreng harganya sama reseller 🥲 contoh ya kaya tahun lalu hp camon itu"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "68",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyxfV03scmC9aNFDEZ4AaABAg",
+                "content": {
+                  "content": "Ini hp cocok utk anak2 pelajar, yg skr ujiannya pake hp.. Bismillah semoga ada rezekinya utk kadoin anak hp ini😇"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "31",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwNcVTKpmXq3NgFVrZ4AaABAg",
+                "content": {
+                  "content": "itel seri ini tu pemburu orang yang pengen keliatan mewah kaya iphone tapi gamau beli hdc, nah seri ini pas banget buat perang sama hp hdc"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "153",
+                "replyCount": "7"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy_y0fWg75J5RgLJ9R4AaABAg",
+                "content": {
+                  "content": "Itel membuktikan bahwa layar kecil disamping kamera itu hanyalah gimik untuk hp mahal\nKarna itel sendiri ngebuktiin bahwa fitur layar kecil di samping kamera itu murah😅"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "420",
+                "replyCount": "15"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwsvCIEdQ0Rh7p1kwF4AaABAg",
+                "content": {
+                  "content": "Jujur, itel durability nya gila banget, make 2 hp, ada ip dan itel waktu itu beli bareng udah mau 3 tahun lalu, ip masih oke karena jelas udah tau kualitasnya, buat itel bener bener gila banget, gak nyangka banget hp 1jtan yg dibeli buat hp kantor karena ngejar rom 256 dengan harga murah, sampe sekarang masih awet, tes main game lancar, ngaco banget itel sih, masih bener bener lancar banget, gak kaya samsung,vivo,oppo dll yang kalau udah pemakaian lama apalagi tiap hari dipake buat olah data dll pasti sering ngefreeze, lag, fps drop, itel terbaik sih buat harga segitu bisa ngasih pengalaman yang gila"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "16",
+                "replyCount": "2"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw94WPKjefat-c2qXt4AaABAg",
+                "content": {
+                  "content": "Di awal VIRAL sampe sekarang ITEL bikin bang David CENGAR CENGIR😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "824",
+                "replyCount": "16"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugxf8IfWm0KAgIpNXy94AaABAg",
+                "content": {
+                  "content": "In this economy Itel kerasa paling masuk akal untuk sikon saat ini 😅"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "620",
+                "replyCount": "16"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy1Qdyb_QtQZW0JR-d4AaABAg",
+                "content": {
+                  "content": "12:16 entah kenapa review hp entry gini malah lebih seru ngeliat nya, mungkin karena udah terlalu sering nonton yang flagship sih, rasanya ada aja kejutannya liat hp entry."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "73",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwLj2xfTWbxWSEAEC94AaABAg",
+                "content": {
+                  "content": "Saking gila nya harga hp sampe hp ini pun terasa worth it. Padahal bulan Desember 2025 gw dapet Motorola G45 5G 8/256 di harga Rp 1,6jt 😌"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "462",
+                "replyCount": "43"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyhbuJLGHIGV3x_X454AaABAg",
+                "content": {
+                  "content": "Semakin ke sini ngerasa kalau emang harga komponen komputer/HP sebenarnya udah turun banyak dan mulai stabil dari saat RAMpocalypse, tapi produsen pada pura-pura bego dan harganya digoreng terus. Padahal ada perusahaan kayak Itel yang bisa bikin produk semurah ini dengan spek yang bisa dibilang jauh diatas harganya."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "352",
+                "replyCount": "13"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwqO4lrHT4Hh9cQIal4AaABAg",
+                "content": {
+                  "content": "Sediki Cerita Guys.. 😊\nNiat saya Cari HP yang RAM diatas 4, BATRAI Gede Dan paling utama bisa MULTITASKING karena buat KERJA (HP lama saya Samsung a50s Ram 4)\n\n\nBudget saya maximal 3jt an, Hampir 3 minggu  saya nyari HP dari merk semuanya ketemu paling OK aku VS lagi dengan merk² lain... dan benar kata bang david HP skrng RAM kecil Harga gilaaa...\nDan diakhir bulam Oktober kmrin Muncul Itel Setelah VS lewat AI dan akhirnya yap.. belilah HP ini di angka 2,4 jtan...\nDan HP ini nggak muncul IKLAN sama sekali.\n\n\nDan tambahan LAYAR BELAKANG Bisa dirubah pakai foto Kita..\n\n😊 Dan selama ini saya menikmatinya.."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyGORUQatF_RpUNyvN4AaABAg",
+                "content": {
+                  "content": "semoga saya dan kalian semua bisa sukses dunia dan akhirat, serta dapat mengapai apa yg  kita inginkan. amin 🙏"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "244",
+                "replyCount": "10"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwbnUmRstc7cSMbvKB4AaABAg",
+                "content": {
+                  "content": "Itel sangat paham di negeri ini banyak orang yg gengsi nya tinggi demi selfie kaca estetik meskipun ekonomi sulit 😂 nyasar pasar situ"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "73",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw8IaCzHOaMCDrG-ed4AaABAg",
+                "content": {
+                  "content": "HP yg sesuai dengan keadaan ekonomi sekarang, buat ortu2 kita juga cocok, buat adek kita cocok, gasss larisin"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "7",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyY9NFfaWxF2HO5yn94AaABAg",
+                "content": {
+                  "content": "Kelemahan itel emang selalu namanya aja sih, sama produknya yang terkesan meniru, sisanya selalu value, bahkan in this economy😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "108",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwVdNJnZRUsVlw6-AN4AaABAg",
+                "content": {
+                  "content": "harus lebih open-minded menilai hp sekarang, walau memang sulit."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "109",
+                "replyCount": "0"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

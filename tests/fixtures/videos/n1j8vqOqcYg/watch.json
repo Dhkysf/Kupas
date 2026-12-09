@@ -1,0 +1,300 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "n1j8vqOqcYg"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "20 Scariest Horror Games That Made Us FEEL HELPLESS"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "gameranx"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "Here are some horror games that actually manage to feel scary.\nSubscribe for more: https://www.youtube.com/gameranxTV?sub_confirmation=1\n\n0:00 Intro \n0:16 Visage\n2:41 Dead Space (remake)\n5:43 Outlast\n7:10 Amnesia: The Bunker\n8:53 Anatomy\n10:29 Devotion\n12:04 Signalis\n13:49 THE EVIL WITHIN\n14:53 Condemned: Criminal Origins\n16:32 Resident Evil 7 \n18:29 Darkwood\n20:25 Soma\n21:29 Cry of Fear\n22:41 Resident Evil REMAKE\n24:23 Silent Hill 2\n26:24 Fatal Frame\n27:51 Silent Hill 3\n29:29 Amnesia: The Dark Descent\n31:08 Siren\n33:00 Alien: Isolation\n34:32 Bonus"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SC24xajh2cU9xY1lnGAYyJSIRIgtuMWo4dnFPcWNZZzAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "playerOverlays": {
+      "playerOverlayRenderer": {
+        "decoratedPlayerBarRenderer": {
+          "decoratedPlayerBarRenderer": {
+            "playerBar": {
+              "multiMarkersPlayerBarRenderer": {
+                "markersMap": [
+                  {
+                    "key": "DESCRIPTION_CHAPTERS",
+                    "value": {
+                      "chapters": [
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Intro"
+                            },
+                            "timeRangeStartMillis": 0
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Visage"
+                            },
+                            "timeRangeStartMillis": 16000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Dead Space (remake)"
+                            },
+                            "timeRangeStartMillis": 161000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Outlast"
+                            },
+                            "timeRangeStartMillis": 343000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Amnesia: The Bunker"
+                            },
+                            "timeRangeStartMillis": 430000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Anatomy"
+                            },
+                            "timeRangeStartMillis": 533000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Devotion"
+                            },
+                            "timeRangeStartMillis": 629000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Signalis"
+                            },
+                            "timeRangeStartMillis": 724000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "THE EVIL WITHIN"
+                            },
+                            "timeRangeStartMillis": 829000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Condemned: Criminal Origins"
+                            },
+                            "timeRangeStartMillis": 893000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Resident Evil 7"
+                            },
+                            "timeRangeStartMillis": 992000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Darkwood"
+                            },
+                            "timeRangeStartMillis": 1109000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Soma"
+                            },
+                            "timeRangeStartMillis": 1225000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Cry of Fear"
+                            },
+                            "timeRangeStartMillis": 1289000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Resident Evil REMAKE"
+                            },
+                            "timeRangeStartMillis": 1361000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Silent Hill 2"
+                            },
+                            "timeRangeStartMillis": 1463000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Fatal Frame"
+                            },
+                            "timeRangeStartMillis": 1584000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Silent Hill 3"
+                            },
+                            "timeRangeStartMillis": 1671000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Amnesia: The Dark Descent"
+                            },
+                            "timeRangeStartMillis": 1769000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Siren"
+                            },
+                            "timeRangeStartMillis": 1868000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Alien: Isolation"
+                            },
+                            "timeRangeStartMillis": 1980000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Bonus"
+                            },
+                            "timeRangeStartMillis": 2072000
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "CgtuMWo4dnFPcWNZZxIOQ2dBU0FtVnVHZ0ElM0QYASozZW5nYWdlbWVudC1wYW5lbC1zZWFyY2hhYmxlLXRyYW5zY3JpcHQtc2VhcmNoLXBhbmVsMAE4AUAB"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "n1j8vqOqcYg",
+      "title": "20 Scariest Horror Games That Made Us FEEL HELPLESS",
+      "author": "gameranx",
+      "lengthSeconds": "2139",
+      "shortDescription": "Here are some horror games that actually manage to feel scary.\nSubscribe for more: https://www.youtube.com/gameranxTV?sub_confirmation=1\n\n0:00 Intro \n0:16 Visage\n2:41 Dead Space (remake)\n5:43 Outlast\n7:10 Amnesia: The Bunker\n8:53 Anatomy\n10:29 Devotion\n12:04 Signalis\n13:49 THE EVIL WITHIN\n14:53 Condemned: Criminal Origins\n16:32 Resident Evil 7 \n18:29 Darkwood\n20:25 Soma\n21:29 Cry of Fear\n22:41 Resident Evil REMAKE\n24:23 Silent Hill 2\n26:24 Fatal Frame\n27:51 Silent Hill 3\n29:29 Amnesia: The Dark Descent\n31:08 Siren\n33:00 Alien: Isolation\n34:32 Bonus"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "en",
+            "name": {
+              "simpleText": "Inggris"
+            },
+            "baseUrl": "/api/timedtext?v=n1j8vqOqcYg&lang=en"
+          },
+          {
+            "languageCode": "en",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Inggris (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=n1j8vqOqcYg&lang=en&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261206.00.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}

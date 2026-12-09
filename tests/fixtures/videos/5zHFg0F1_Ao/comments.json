@@ -1,0 +1,576 @@
+{
+  "onResponseReceivedEndpoints": [
+    {
+      "reloadContinuationItemsCommand": {
+        "continuationItems": [
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz447g9YsWfhrRhbPR4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw2pfMTnJmugTuRNVJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz1tu2YkkpwQLHs_Mt4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzwZpRVhZ5UIvJHTyl4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwrljukbci4E-UAZfN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw0Wfb6dExymmqqvyt4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzJ5kvocmt6xogIwap4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzlZ_qzKWEkRGZsz2x4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugzcz-waXucmaC0phf94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzSuhWIosCfWuioJHt4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugx-5GLGoVbHP1U0oSl4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugx-Zx8JD-QQIrdFruF4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw4WwkQgjsgm9kEbDF4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz8uJ9CUpW1mEbRkO94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwH7HxAAK5wDXGKN7J4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyhsCV0Bhbq-0vmMIB4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyiAlCqhrC--8h0zdJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgylqmO57zLGtx-s1jN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy26F947SAIpKxdQ4F4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzYB3qNAIEJMTHIc9x4AaABAg"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz447g9YsWfhrRhbPR4AaABAg",
+                "content": {
+                  "content": "dulu sy suka masak...trus nekad  kerja utk biaya kuliah anak ..akhirnya dpt tuh tawaran ketja tp bagian masak....pd az d ambil ..untung ada yg berbaik hati berbagi resep masakan ...dan tempatku kerja puas dg masakanku.....mrk ga tau itu resep mu....Makasih yah..."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "230",
+                "replyCount": "5"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw2pfMTnJmugTuRNVJ4AaABAg",
+                "content": {
+                  "content": "\"Esktra micin micin micin. Ada waktunya kita sehat, ada waktunya kita nggak usah sok-sok sehat.\" 😀😀"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "32",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz1tu2YkkpwQLHs_Mt4AaABAg",
+                "content": {
+                  "content": "Soal mecin kt chef Renata \"mecin itu harga diri \" krn kata dia, utk menciptakan rasa gurih umami alami itu ada ilmunya. Perlu efort. Sementara mecin itu cara instan nyiptain rasa guriih. Ga perlu efort\n\nKlo menurut sy (jln tengah), mecin itu hny mempertajam rasa. Asal semua bumbu ckp (sesuai menu apa yg dimasak), br mecin bs ditambahkan nah di situ mecin sdikit sj , msh bs ditolerir. Yg ga bs ditolerir (menurut sy), bumbu sangat minimalis, dicari jln pintas trus dikasik mecin byk2....yg ini no way...merusak yg kyk gt....dan yg terakhir ini srg dipake oleh 'org ga bertanggung jwb' ketika jualan kulineran utk meraih untung sebesar2nya...makanya beli makan jadi ga usah sering, krn itu byk penjual makanan ambil jln pintas"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "75",
+                "replyCount": "8"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzwZpRVhZ5UIvJHTyl4AaABAg",
+                "content": {
+                  "content": "Akhirnya inget punya dapur dan Youtube channel 😂🫶🏼😆🤏🏻"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "121",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwrljukbci4E-UAZfN4AaABAg",
+                "content": {
+                  "content": "Slama yg lain masak males dtonton ,skrg wilgoz yg mncul baru deh dtonton lg 😁"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "19",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw0Wfb6dExymmqqvyt4AaABAg",
+                "content": {
+                  "content": "Udah ngikutin resepnya, bumbunya medok dan enak. Cuman, bagi yang \"nggak\" banyak makan nasi gua saranin garamnya dikurangin, sedikit keasinan 🙏"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "25",
+                "replyCount": "8"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzJ5kvocmt6xogIwap4AaABAg",
+                "content": {
+                  "content": "Akhirnya comeback jugaa.. 😅"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "46",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzlZ_qzKWEkRGZsz2x4AaABAg",
+                "content": {
+                  "content": "Beberapa hari yg lalu sdh recook resep ini, hasilnya enaaak. Anak2ku suka semua, trs kmren aku nyoba lah bkin lagi tp pake resep chef lain, dan hasilnya sumpah beda banget sama resep koh wilgoz, enakan resep ini kemana2. Owh ya resep sambelnya juga jadi andalanku waktu covid kmren buat jualan sambel. Makasih ya."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugzcz-waXucmaC0phf94AaABAg",
+                "content": {
+                  "content": "Walaupun sering muter muter ke chanel chef a, chef b, yang bakal aku cari saat genting ya kesini dan ke chef Devina juga, 2 chef yg kalo masak bahan dan caranya g ribet,"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzSuhWIosCfWuioJHt4AaABAg",
+                "content": {
+                  "content": "menunggu sambil melamun kapan cepat kayaa..tomat hijauu..tomat merahh..kitaa goyeeng..jangan lupa...micin..micin..micin...\n..knp maizena ditaro di akhir anak2..? \n\nchef keren deh..resepnya oke2..simple..enak..trus kocak...\ncobain gaess..rasanya tidak akan membosankan disetiap suapannya..kecuali hubungan kalian yg sudah membosankan...hahaha...\nngakak...sekalian stand up dong ko..😅😅"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "47",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugx-5GLGoVbHP1U0oSl4AaABAg",
+                "content": {
+                  "content": "Akhirnya ko willgoz 😊"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "30",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugx-Zx8JD-QQIrdFruF4AaABAg",
+                "content": {
+                  "content": "Yeeeeaaaayyy.🎉🎉🎉 Akhirnya ko will comeback masak lagi. Kangen resep masakan ko will. Auto recook😍😍"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "26",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw4WwkQgjsgm9kEbDF4AaABAg",
+                "content": {
+                  "content": "Akhirnya ko wiil lagi yg konten"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "56",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz8uJ9CUpW1mEbRkO94AaABAg",
+                "content": {
+                  "content": "Duh, ayamnya warnanya cakep, sambelnya bisa dirasain dari nonton video. Nikmat dunia🤤 simpen dulu, ntar habis belanja baru recook"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "37",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwH7HxAAK5wDXGKN7J4AaABAg",
+                "content": {
+                  "content": "Kesini gegara belenek sama daging kurban, langsung recook ini mah... ayamnya lagi dimarinasi nungguin 1 jam lama ya... dah ngiler duluan 😅"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "3",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyhsCV0Bhbq-0vmMIB4AaABAg",
+                "content": {
+                  "content": "Aq IRT 4 anak. Gak pinter masak. Bahkan gak ingat bumbu apa aja yg harus dipakai. Jd stiap masak selalu buka youtube ini. Krn anakku suka sewaktu aq recoock, skrg aq catat resepnya. Terimakasih chef atas resepnya yg mantul"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "3",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyiAlCqhrC--8h0zdJ4AaABAg",
+                "content": {
+                  "content": "Ayam goreng ketumbar bawang resep dari nenek moyang 🤤 udah paling sedep daripada ayam goreng lainnya"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "16",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgylqmO57zLGtx-s1jN4AaABAg",
+                "content": {
+                  "content": "Pantesan masakan melody langsung dibuat willgoz ngetaunya emang mantap bget ya"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "7",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy26F947SAIpKxdQ4F4AaABAg",
+                "content": {
+                  "content": "muncul terus diberanda gw ni video. Okelah besok minggu kan, gw bikin ni ayam ketumbar bawang sesuai resep lu..😊"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzYB3qNAIEJMTHIc9x4AaABAg",
+                "content": {
+                  "content": "Aku suka liat org masak yg kukunya bersih & jarinya gk bnyak aksesoris.. sukses selalu Ko.."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "0"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

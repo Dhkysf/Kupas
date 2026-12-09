@@ -1,0 +1,96 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "RcakhQN0lOM"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "Market Indonesia Samp4Hnya S4mpah | Skyworth F24G41F"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "GTID"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "Belinya\nhttps://s.shopee.co.id/15hOoVDUf\nhttps://s.shopee.co.id/5L7DkeXp3C\nhttps://s.shopee.co.id/5L7DkfkCmH\nhttps://s.shopee.co.id/4qAxAELU7U\nService Center https://docs.google.com/spreadsheets/d/15IcxiFMB0efRFXIUOTAlMT2haD9xI5o764aPAe0C_pw/edit?gid=0#gid=0\nPC buat monitornya https://s.shopee.co.id/1Lb66qR6cE\n----------------------------------------------------------------------------------\nICC Profile Monitor Yang Di Review https://shorturl.at/N8lSW\nMonitor Glossary + ICC https://linktr.ee/GTIDtech\nPenjelasan Tentang Warna dan Kalibrasi https://youtu.be/217Kz8fe-18\nSoftware Test yang Dipake https://www.portrait.com/\n----------------------------------------------------------------------------------\n🥚 Topup Game Kesayangan-mu https://gtidtopup.com/\n🐣 Sosmed & Equip https://linktr.ee/GTIDtech\n🐥 Jual Barang Bekas Review https://invol.co/cl6f758\n🐤 Join Discord https://discord.gg/joingtid\n----------------------------------------------------------------------------------\nYang Mau Support Channel Ini, Bisa Belanja Pake Link Dibawah, Gratis..\n🥇 Tokopedia https://tokopedia.link/ZMGTd0R5ILb\n🥈 Shopee https://invl.io/clkehxt\n🥉 Blibli https://invle.co/clkehy2\n🏅 Lazada https://invol.co/cl4oyiy\n♥️ Jadi Member https://rb.gy/iv41y\n🏆 Nyawer https://saweria.co/gtidtech\n----------------------------------------------------------------------------------\n#Skyworth #F24G41F"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SC1JjYWtoUU4wbE9NGAYyJSIRIgtSY2FraFFOMGxPTTAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "CgtSY2FraFFOMGxPTRISQ2dOaGMzSVNBbWxrR2dBJTNEGAEqM2VuZ2FnZW1lbnQtcGFuZWwtc2VhcmNoYWJsZS10cmFuc2NyaXB0LXNlYXJjaC1wYW5lbDABOAFAAQ%3D%3D"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "RcakhQN0lOM",
+      "title": "Market Indonesia Samp4Hnya S4mpah | Skyworth F24G41F",
+      "author": "GTID",
+      "lengthSeconds": "1069",
+      "shortDescription": "Belinya\nhttps://s.shopee.co.id/15hOoVDUf\nhttps://s.shopee.co.id/5L7DkeXp3C\nhttps://s.shopee.co.id/5L7DkfkCmH\nhttps://s.shopee.co.id/4qAxAELU7U\nService Center https://docs.google.com/spreadsheets/d/15IcxiFMB0efRFXIUOTAlMT2haD9xI5o764aPAe0C_pw/edit?gid=0#gid=0\nPC buat monitornya https://s.shopee.co.id/1Lb66qR6cE\n----------------------------------------------------------------------------------\nICC Profile Monitor Yang Di Review https://shorturl.at/N8lSW\nMonitor Glossary + ICC https://linktr.ee/GTIDtech\nPenjelasan Tentang Warna dan Kalibrasi https://youtu.be/217Kz8fe-18\nSoftware Test yang Dipake https://www.portrait.com/\n----------------------------------------------------------------------------------\n🥚 Topup Game Kesayangan-mu https://gtidtopup.com/\n🐣 Sosmed & Equip https://linktr.ee/GTIDtech\n🐥 Jual Barang Bekas Review https://invol.co/cl6f758\n🐤 Join Discord https://discord.gg/joingtid\n----------------------------------------------------------------------------------\nYang Mau Support Channel Ini, Bisa Belanja Pake Link Dibawah, Gratis..\n🥇 Tokopedia https://tokopedia.link/ZMGTd0R5ILb\n🥈 Shopee https://invl.io/clkehxt\n🥉 Blibli https://invle.co/clkehy2\n🏅 Lazada https://invol.co/cl4oyiy\n♥️ Jadi Member https://rb.gy/iv41y\n🏆 Nyawer https://saweria.co/gtidtech\n----------------------------------------------------------------------------------\n#Skyworth #F24G41F"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "id",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Indonesia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=RcakhQN0lOM&lang=id&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261206.00.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}

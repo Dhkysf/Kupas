@@ -1,0 +1,576 @@
+{
+  "onResponseReceivedEndpoints": [
+    {
+      "reloadContinuationItemsCommand": {
+        "continuationItems": [
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzShZBtJcNqtaGGrJJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyBVHdbb1wwG-xmqfx4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwuUtNzznYH05cpzgZ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzBxPTuDk8-wbz0DhN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwQIaBfMifFi9gik214AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyRleUUL2fGeI2p28B4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxW_Zzoym1Z5fMbFa94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwoEI69rHCqcEtoc1B4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgySZIqDsm9mc-NG4Lp4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz9u04uaFPaSinWZYZ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwx-57HjpvmGsjyRlV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzfbpAMHyw_8KaGfVl4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyQ5g66pTAhV-PEbIJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwy-UPfeZdziaRJP7t4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwU5QfbGJknJl5tlth4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyktQOUsVARB69CcaJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugxli1LvVCyypCCZlIh4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzZaSJgkkM5ALwEUK14AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwxUwKTt2ln0nVkUSh4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzwpT-v4qOhoRGCXAN4AaABAg"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzShZBtJcNqtaGGrJJ4AaABAg",
+                "content": {
+                  "content": "Loh loh???? Ah mungkin perasaan ku saja, pastinya angin lewat. Nggak mungkin lah nggak mungkin jensen berubah jadi mudin😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "102",
+                "replyCount": "3"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyBVHdbb1wwG-xmqfx4AaABAg",
+                "content": {
+                  "content": "food vloger lagi loh yaa 🤣🤣"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "44",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwuUtNzznYH05cpzgZ4AaABAg",
+                "content": {
+                  "content": "Pas gw liat thumbnail gw kira Jensen Huang jir eh ternyata Jensen Mudin😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "20",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzBxPTuDk8-wbz0DhN4AaABAg",
+                "content": {
+                  "content": "Laptop ini cocok untuk kreator dan sutradara dracin AI"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "12",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwQIaBfMifFi9gik214AaABAg",
+                "content": {
+                  "content": "okemudin huang"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "17",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyRleUUL2fGeI2p28B4AaABAg",
+                "content": {
+                  "content": "Kena senggol lagi si food vloger 😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "11",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxW_Zzoym1Z5fMbFa94AaABAg",
+                "content": {
+                  "content": "Udin Huang is back!!!"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "5",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwoEI69rHCqcEtoc1B4AaABAg",
+                "content": {
+                  "content": "Buat yang sudah punya unit ini ada saran pribadi kalau mau fokus AI di Laptop ini sebaiknya jangan lupa setting dari ProArtnya.\nTurunin watt P0 dan P1nya biar gak kaget sama temperature suhunya (Tokens/s jadi korban 30 up to 50 tokens/s tergantung konfig).\nEntah kalau saat ini karena sudah ada beberapa pembaharuan driver termasuk pembaharuan biosnya.\nRunning AI full Qwen3.8 Flash Next dari unsloth lancar. \nDan secara keseluruhan laptop ini bantu banget kerjaan terutama pas sedang offline atau memang mesti mengerjakan task yang diharuskan private untuk alasan keamanan."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgySZIqDsm9mc-NG4Lp4AaABAg",
+                "content": {
+                  "content": "menurut orang yang suka ngerecokin hobi orang😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "3",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz9u04uaFPaSinWZYZ4AaABAg",
+                "content": {
+                  "content": "Ahhh racun apalagi ini? Menarik"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwx-57HjpvmGsjyRlV4AaABAg",
+                "content": {
+                  "content": "walau pembandingnya dengan 1 kantor, laptop ini tetep worth it sih ini untuk profesional"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzfbpAMHyw_8KaGfVl4AaABAg",
+                "content": {
+                  "content": "kalau 100 buat server ndri dah lebih oke,  banyak nampung nya pasang 2 graphic di server udh mumpuni pake llm qwen yang terbaru untuk urusan internet masak beli seharga segitu gak bisa beli internet"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyQ5g66pTAhV-PEbIJ4AaABAg",
+                "content": {
+                  "content": "Ai lokal nunggu modelnya udah ada yang ASI aja, soalnya game nya pun masih bagusan claude opus 5.5 yang harganya cuma 20$ sebulan😭"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwy-UPfeZdziaRJP7t4AaABAg",
+                "content": {
+                  "content": "ASUS ProArt P16 dengan NVIDIA RTX Spark adalah investasi khusus bagi kreator atau developer AI yang membutuhkan daya komputasi lokal besar, bukan sekadar laptop untuk penggunaan harian biasa. Dah itu aja"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwU5QfbGJknJl5tlth4AaABAg",
+                "content": {
+                  "content": "Saya juga pakai pro art tapi yang Px13 go pro edition ram 128 gb jg dari amd😂buat kerja ya bukan buat gaya gayaan,hehe udah puas bgt. Nunggu aplikasi kerjaan saya kompatible dengan arm mngkin akan beli rtx spark"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyktQOUsVARB69CcaJ4AaABAg",
+                "content": {
+                  "content": "semoga gue jadi konsultan yg gacor, biar auto buy ini barang 🙌"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugxli1LvVCyypCCZlIh4AaABAg",
+                "content": {
+                  "content": "Ini okemudin atau jensen huang jir"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzZaSJgkkM5ALwEUK14AaABAg",
+                "content": {
+                  "content": "Jacket Jensen berpindah ke Okemudin 😀😀"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwxUwKTt2ln0nVkUSh4AaABAg",
+                "content": {
+                  "content": "Moga bisa memiliki ProArt 16❤"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzwpT-v4qOhoRGCXAN4AaABAg",
+                "content": {
+                  "content": "Makasih banyak bang atas review nya, tapi emang idaman sih local ai dengan parameter tinggi. \nmenarik untuk pembahasan arm nya. untuk yang arm support ini, Apakah hanya dari sisi nvida aja atau perlu dari windows juga?\nmelihat qualcomm yang chip snapdragon on windows masih banyak batasann nya.\n\napakah memang windows on arm ini masih sulit dan lama?\nmelihat pesaing nya apple udah pakai arm di mac os sudah dari lama"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

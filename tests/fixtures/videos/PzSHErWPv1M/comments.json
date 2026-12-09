@@ -1,0 +1,576 @@
+{
+  "onResponseReceivedEndpoints": [
+    {
+      "reloadContinuationItemsCommand": {
+        "continuationItems": [
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwd40sWKczShydi_Ed4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugxwz22_mR7IO9yzah54AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxZqoaWn9Kh7u-Duzd4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugzey7y8bV-MxWwYWAV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugypy9ZSUAjxz02N-xV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxjZIB2YEHTZZ2Mro94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyqNNPJoEI8I7VpQiV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyqgDcL8u-RQcHtWhN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy4QzxPoRnddJvud5l4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxQ0vykwDnV86q-5yt4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugyz9r0EwCB7ua35J354AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxhzUT7qqsh4t8QVpB4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwk6l_GAQx33xWTxVV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwxNyB4o-kOb4xtgiJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxSZEozqg74IycIlhF4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgweD-AIGXvr8d2wMsR4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugxr36zJQJkptzn8pg54AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy7SYRbtd4n1dLsPgJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy7Ae72YSgJdo5aUaV4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwFGkQoRG7uVJEpCy14AaABAg"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwd40sWKczShydi_Ed4AaABAg",
+                "content": {
+                  "content": "saya sedang mencoba membuatnya. saya sedang meng-ovennya. ini nampak akan gagal... namun saya akan tunggu hasilnya dulu. semoga buatan saya jadi."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "6",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugxwz22_mR7IO9yzah54AaABAg",
+                "content": {
+                  "content": "mau cerita progress belajar baking dari chanel inii, nyoba resep ini kemarin malem. Nah pas awal2 lancar semua, jejeng masala pertama ternyata salah masukin tepungnya yg protein sedang hikzzzzz yaudahlah yaaaa udah kecampur lanjutin aja sambil mengharap keajaiban terus bikin meringue itu uda lumayan soft peak (menurutku hehehehe) terus pas uda mancing meringue sam adonan yg kuning telur kan dituang semua tuh ke mangkok meringue, eeehhhh jadi encerrr terus masi ada gelembung2 gituuu😭😭😭, lagi lagi menyemangati diri sendiri udaa dehhh gapapa coba baking duluuu, udah sejam diwater bath ngga mateng2, trs akhirnya loyang airnya ga aku pake, bisa si mateng cuma jadinya jadi kenyel2 kyk semi mochi gituu🥹🥹🥹, gapapa deh ttp semangat everyday is learning dayyy, aku mau update lagi ntar kl bikin ini uda berhasil, btw makasii chef resepnyaaaa❤❤❤"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "41",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxZqoaWn9Kh7u-Duzd4AaABAg",
+                "content": {
+                  "content": "Sering² ci bikin konten yang bahannya mudah dicari di toko terdekat, keep it up🔥"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "128",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugzey7y8bV-MxWwYWAV4AaABAg",
+                "content": {
+                  "content": "Ci Luvita makasih ya resepnya. Aku nemu channel ini baru2, dan langsung tertarik nyoba resep ini. Kebetulan semua bahan ada di rumah jadi bisa langsung eksekusi. Sempat deg2an buat nge-whip putih telur, takut gagal. Tapi alhamdulillah sukses. Enak banget\n\nBtw aku bikinnya pake loyang 20 cm, jadi resepnya dikali sekitar 1.3 kaya gini\n-175 ml Ultra Milk full cream\r\n- 50 Gr Mentega tawar\r\n- 170 Gr Keju cheedar, parut\r\n\r\n- 4 Butir telur (pisahkan kuning dan putihnya)\r\n- 45 Gr Tepung kue (protein rendah)\r\n- 20 Gr Pati jagung\r\n- 3/4 Sdt perasan jeruk nipis\r\n- 3/4 Sdt Vanilla extract\r\n- 100 Gr Gula pasir (aku kurang suka manis, jadi gulanya 80 gram)"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "28",
+                "replyCount": "5"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugypy9ZSUAjxz02N-xV4AaABAg",
+                "content": {
+                  "content": "Percaya ga ini kue umurnya ga ada sehari abis? Seenak itu 😢"
+                }
+              },
+              "author": {
+                "isCreator": true
+              },
+              "toolbar": {
+                "likeCountNotliked": "440",
+                "replyCount": "147"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxjZIB2YEHTZZ2Mro94AaABAg",
+                "content": {
+                  "content": "Alhamdulillah sudah 2 th jualan cheesecake banyak yg repeat order❤"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyqNNPJoEI8I7VpQiV4AaABAg",
+                "content": {
+                  "content": "Kak, kalau tanpa oven masih bisa kah kira2? Pengen bgt buat😭😭😭"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "14",
+                "replyCount": "2"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyqgDcL8u-RQcHtWhN4AaABAg",
+                "content": {
+                  "content": "Baru nemu channel ini langsung suka. Penjelasan cicinya detail bgt dan mudah dimengerti.Cocok bgt buat saya yg baru mau belajar baking. 😍😍"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "35",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy4QzxPoRnddJvud5l4AaABAg",
+                "content": {
+                  "content": "Ka.. hokkaido cheese tart ka 🙏"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "10",
+                "replyCount": "2"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxQ0vykwDnV86q-5yt4AaABAg",
+                "content": {
+                  "content": "Sumpah resepnya paling enak & paling gampang, ga harus nurun2in suhu manggangnya 😂👍"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugyz9r0EwCB7ua35J354AaABAg",
+                "content": {
+                  "content": "Cheesecake tanpa cream cheese? UWOW!"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "33",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxhzUT7qqsh4t8QVpB4AaABAg",
+                "content": {
+                  "content": "Seneng banget sama cara bicaranya plus suaranya, auto follow!"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwk6l_GAQx33xWTxVV4AaABAg",
+                "content": {
+                  "content": "Fluffy bnget cheese cakenya...need two bites more after one bites, bkin nagih kejunya 😍😍😍😍😍"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "26",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwxNyB4o-kOb4xtgiJ4AaABAg",
+                "content": {
+                  "content": "Langsung pingin praktek besok , nice chef 😘"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "3",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxSZEozqg74IycIlhF4AaABAg",
+                "content": {
+                  "content": "Ya ampun panci kacanya unyu banget sist 🤩"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "16",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgweD-AIGXvr8d2wMsR4AaABAg",
+                "content": {
+                  "content": "Baru pengen bljr bikin cheese cake, ketemu chanel ini, resep nya paling oke, simple, ga ribet, thank you chef luvita"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugxr36zJQJkptzn8pg54AaABAg",
+                "content": {
+                  "content": "Wah, baju yang dipakai kakak sama seperti divideo pertama nya konten nya juga sama dengan cheese cake ❤️❤️"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "7",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy7SYRbtd4n1dLsPgJ4AaABAg",
+                "content": {
+                  "content": "Suka liat chanel cici luvita, penjelasannya jelas &santai"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy7Ae72YSgJdo5aUaV4AaABAg",
+                "content": {
+                  "content": "KEBAYANG BANGET WANGINYAA 😭\n\nTekstur smooth and softnya, ngeju dan milkynya, huaa pgn banget buat, tapi oven ga memadai :'(((("
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "16",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwFGkQoRG7uVJEpCy14AaABAg",
+                "content": {
+                  "content": "Gemesss sama suara luvita ho, lucu kaya ga bisa buka mulut.."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

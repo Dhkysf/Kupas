@@ -1,0 +1,579 @@
+{
+  "onResponseReceivedEndpoints": [
+    {
+      "reloadContinuationItemsCommand": {
+        "continuationItems": [
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxbplUeVzAy22xaUKF4AaABAg",
+                  "pinnedText": {
+                    "simpleText": "Pinned"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugx8HK96rJtMjzAzUhZ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwGfV3_T2Wuv1HuSxF4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy001p4SCLx8ZQ9HPJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyKoWNckHAur_ghR_14AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzG4BNqHuicZPBSUJ14AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyJ4po_q_MqqloPABB4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzL84CDrBBTYdHX9_N4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyCcwiZk7YuBr6fErd4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgywjWngU3ykZ4hBLz54AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwB2oL9DsdnRPi-oz54AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzWvjXk2NW9PfaH3Yd4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzZ_XGbapJQuKvRBVl4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxNqoYN9qPKEiNrMPx4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyusgjprnHXktPHD_J4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzkNHQCLusGnlW4EDh4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxgNnhIZckVixKSzU54AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxOzvYVRO1TbPY3LC94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwuEtd99WH5FLeLt2B4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugx7IFsz8VDG3VV3ZPt4AaABAg"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxbplUeVzAy22xaUKF4AaABAg",
+                "content": {
+                  "content": "Subscribe or game #43 is going outside and making friends 💀"
+                }
+              },
+              "author": {
+                "isCreator": true
+              },
+              "toolbar": {
+                "likeCountNotliked": "81",
+                "replyCount": "10"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugx8HK96rJtMjzAzUhZ4AaABAg",
+                "content": {
+                  "content": "Timestamps for anyone who needs it\n1. 0:14 - Neon nights \n2. 0:31 - Stars align\n3. 0:46 - Project MX\n4. 1:06 - Subterra\n5. 1:24 - Pizza game\n6. 1:42 - Block tales\n7. 1:57 - Tiny islands\n8. 2:15 - Hotline blox\n9. 2:32 - Armless detective\n10. 2:50 - Oakland\n11. 3:04 - Superflash\n12. 3:21 - Glass\n13. 3:39 - Hunting season\n14. 3:54 - The battle bricks\n15. 4:12 - Nexus\n16. 4:25 - Quest for the lost TV remote\n17. 4:42 - Hours\n18. 4:56 - Find everything\n19. 5:20 - High tower\n20. 5:38 - A niche barista game\n21. 5:54 - Far from land\n22. 6:13 - Noobfighter's symphony\n23. 6:28 - Parry\n24. 6:44 - Let's go golfing\n25. 6:56 - Here we stay\n26. 7:11 - A normal train\n27. 7:27 - Nocturner\n28. 7:41 - Wedge head\n29. 7:57 - Friends forever\n30. 8:13 - Rewind time obby\n31. 8:26 - Attempt on delivery\n32. 8:40 - Traumatic descent\n33. 9:05 - Rotology\n34. 9:17 - Outbreak\n35. 9:34 - Examination\n36. 9:50 - Burrowed fears\n37. 10:02 - Hotel 9\n38. 10:14 - Door\n39. 10:29 - Cliffside station\n40. 10:45 - Expedition\n41. 10:54 - Hero of the grand soul\n42. 11:12 - Minor inconvenience\n\nWhat's y'alls favorite games out of the 42? Mine are block tales, expedition, and pizza game 😋!!"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "73",
+                "replyCount": "2"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwGfV3_T2Wuv1HuSxF4AaABAg",
+                "content": {
+                  "content": "My recommendation: Pilgrammed\nA sort of goofy rpg game with an open world with different biomes and challenges. You can craft weapons, guns, potions, and defeat unique bosses and enemies. I got addicted immediately when I played it the first time."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy001p4SCLx8ZQ9HPJ4AaABAg",
+                "content": {
+                  "content": "First youtuber that ACTUALLY finds what we like"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "139",
+                "replyCount": "10"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyKoWNckHAur_ghR_14AaABAg",
+                "content": {
+                  "content": "Stars align\nSubterra\nBlock tales\nHotline blox\nGlass\nHours\nNoobfighter's symphony\nWedge head\nDoor\nExpedition\nMinor inconvenience"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "226",
+                "replyCount": "18"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzG4BNqHuicZPBSUJ14AaABAg",
+                "content": {
+                  "content": "Ill leave my personal pick: Prank your mom.\nStart of as any \"get an ending and restart\" game such as get a snack at 4 am but get deeper and deeper the more you play with character development/growth. At the time writing this the game isn't complete with the final section being worked on.\nGreat game if you like getting invested into story game."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "68",
+                "replyCount": "2"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyJ4po_q_MqqloPABB4AaABAg",
+                "content": {
+                  "content": "11:44 \"and don't stay alone make sure to make friends too\""
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "55",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzL84CDrBBTYdHX9_N4AaABAg",
+                "content": {
+                  "content": "If your into cozy management games, a recent game I've found fitting this would be Tavern Town. \nYou manage a tavern serving drinks, you can expand what you serve in your tavern with a skill tree where you can serve food, hire various workers, have the option to add a hotel service. Money is really not that difficult to get as managing your tavern is not the only option, you can go outside to hunt animals for coins, mine for gems, as well as fish. There are various server events that happen such as gems falling, or server competitions for gems, and tons of achievements for money. \nAlso everything seems to be personally modelled by the creator (apparently a solo dev) not in the typical roblox look. Technically there is gacha but its only for decorations and either way you can even buy these in packs both in gems (the gacha tends to be cheaper tho)."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "3",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyCcwiZk7YuBr6fErd4AaABAg",
+                "content": {
+                  "content": "2:52 everyone saying oaklands is \"a copy\" of lt2, but it is different, first the things to do, there are million of them, second is the building which is way easier than lt2. And way more"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "10",
+                "replyCount": "2"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgywjWngU3ykZ4hBLz54AaABAg",
+                "content": {
+                  "content": "Other VERY underrated high quality passionate roblox games:\n\n1. SWAT: Realistic testing - high quality graphics that match TTK Testings but more focused on missions. Still in very early phase and everything is subject to change. \n\n2. Territories - A strategy game where the end goal is to conquer other players capitals and getting the most camps. Very similar feel to Tower Defence Simulator \n\n3. Wacky games - Here u compete against other players in multiple fun mini games as a wax figure. \n\n4. Climb the creepypasta - A fun tower climbing game with multiple creepy monsters such as verity, slender man, Freddy and more! You can hit other players and either knock them off a section or push them so they get killed by the monsters. After completing the tower you get to play as one of the monsters for a limited time.\n\n5. Octane - A racing game with both an open world and queue system with very high quality graphics and physics. You race in the world of La vista and earn credits for it. Also apart of the Roblox incubator program."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwB2oL9DsdnRPi-oz54AaABAg",
+                "content": {
+                  "content": "Thanks you are best YouTuber"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "27",
+                "replyCount": "4"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzWvjXk2NW9PfaH3Yd4AaABAg",
+                "content": {
+                  "content": "1:43  Am i deaf or Did he just say Single Player RPG game"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "11",
+                "replyCount": "3"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzZ_XGbapJQuKvRBVl4AaABAg",
+                "content": {
+                  "content": "One game I really recommend is renpō which is basically block tales and d&d combined and it's super fun"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "0",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxNqoYN9qPKEiNrMPx4AaABAg",
+                "content": {
+                  "content": "theres so many underrated games here\n\nalso hours my goat"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "5",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyusgjprnHXktPHD_J4AaABAg",
+                "content": {
+                  "content": "you have to mention pilgrammed next time! its a great open world rpg with great exploration about 20-50 hours playtime of content it also has very great and deep lore and lastly if you have no friends pilgrammed is great for making friends the community is also very cool and friendly and if you need help someone will most likely help you. W video btw"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "4",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzkNHQCLusGnlW4EDh4AaABAg",
+                "content": {
+                  "content": "I also Recommend playing Lunch Rush, it's a pretty underrated cooking game"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "5",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxgNnhIZckVixKSzU54AaABAg",
+                "content": {
+                  "content": "i higly recommend CHAIN the community is pretty friendly and the game is almost perfect"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "8",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxOzvYVRO1TbPY3LC94AaABAg",
+                "content": {
+                  "content": "genuinly W video and i hope you know how helpful this was \nhope to see more videos of yours like this soon\nsubscribed"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "3",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwuEtd99WH5FLeLt2B4AaABAg",
+                "content": {
+                  "content": "3:58 AYYY WE GOT MY GOAT HERE"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugx7IFsz8VDG3VV3ZPt4AaABAg",
+                "content": {
+                  "content": "0:15 Ik it's mostly due to the fact Neon Knights have such a small player count, but it could be played up to 4 players."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "1",
+                "replyCount": "0"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

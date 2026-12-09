@@ -1,0 +1,260 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "oPZY7nKtUTc"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "Berasa kolab iPhone & Xiaomi... Tapi harga 2 jutaan aja 🤨"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "GadgetIn"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "Kenapa bisa murah...\n\n00:00 Itel x iPhone x Xiaomi\n01:16 Burgundy lagi burgundy lagi\n02:35 Fitur\" andalan Itel A300+\n05:20 Isi kotak\n07:40 Fitur\" di sekitar bodi\n09:45 Desain HPnya cantik!\n10:40 Bobotnya ternyata lumayan...\n11:55 Sticker yang menipu....\n13:15 Spek layar + sensor yang hilang\n15:30 Cobain LAYAR BELAKANG!\n18:18 Hebat banget ini...\n20:25 Benchmark chip+ Storage\n22:03 Tes gaming\n23:35 Tes Genshin (Crash)\n25:00 Tes speaker\n25:50 Tes kamera\n29:20 Kesimpulan buat Itel A300+\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tk.tokopedia.com/ZSm6JbLNA/\nhttps://tk.tokopedia.com/ZSuGvtqR9/\n\nInstagram GadgetIn: https://www.instagram.com/gadgetins/ \nTwitter GadgetIn: https://twitter.com/DGadgetIn \nFacebook GadgetIn: https://www.facebook.com/DgadgetIn"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SC29QWlk3bkt0VVRjGAYyJSIRIgtvUFpZN25LdFVUYzAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "playerOverlays": {
+      "playerOverlayRenderer": {
+        "decoratedPlayerBarRenderer": {
+          "decoratedPlayerBarRenderer": {
+            "playerBar": {
+              "multiMarkersPlayerBarRenderer": {
+                "markersMap": [
+                  {
+                    "key": "DESCRIPTION_CHAPTERS",
+                    "value": {
+                      "chapters": [
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Itel x iPhone x Xiaomi"
+                            },
+                            "timeRangeStartMillis": 0
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Burgundy lagi burgundy lagi"
+                            },
+                            "timeRangeStartMillis": 76000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Fitur\" andalan Itel A300"
+                            },
+                            "timeRangeStartMillis": 155000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Isi kotak"
+                            },
+                            "timeRangeStartMillis": 320000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Fitur\" di sekitar bodi"
+                            },
+                            "timeRangeStartMillis": 460000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Desain HPnya cantik!"
+                            },
+                            "timeRangeStartMillis": 585000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Bobotnya ternyata lumayan..."
+                            },
+                            "timeRangeStartMillis": 640000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Sticker yang menipu...."
+                            },
+                            "timeRangeStartMillis": 715000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Spek layar + sensor yang hilang"
+                            },
+                            "timeRangeStartMillis": 795000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Cobain LAYAR BELAKANG!"
+                            },
+                            "timeRangeStartMillis": 930000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Hebat banget ini..."
+                            },
+                            "timeRangeStartMillis": 1098000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Benchmark chip+ Storage"
+                            },
+                            "timeRangeStartMillis": 1225000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Tes gaming"
+                            },
+                            "timeRangeStartMillis": 1323000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Tes Genshin (Crash)"
+                            },
+                            "timeRangeStartMillis": 1415000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Tes speaker"
+                            },
+                            "timeRangeStartMillis": 1500000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Tes kamera"
+                            },
+                            "timeRangeStartMillis": 1550000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Kesimpulan buat Itel A300"
+                            },
+                            "timeRangeStartMillis": 1760000
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "CgtvUFpZN25LdFVUYxIOQ2dBU0FtbGtHZ0ElM0QYASozZW5nYWdlbWVudC1wYW5lbC1zZWFyY2hhYmxlLXRyYW5zY3JpcHQtc2VhcmNoLXBhbmVsMAE4AUAB"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "oPZY7nKtUTc",
+      "title": "Berasa kolab iPhone & Xiaomi... Tapi harga 2 jutaan aja 🤨",
+      "author": "GadgetIn",
+      "lengthSeconds": "1910",
+      "shortDescription": "Kenapa bisa murah...\n\n00:00 Itel x iPhone x Xiaomi\n01:16 Burgundy lagi burgundy lagi\n02:35 Fitur\" andalan Itel A300+\n05:20 Isi kotak\n07:40 Fitur\" di sekitar bodi\n09:45 Desain HPnya cantik!\n10:40 Bobotnya ternyata lumayan...\n11:55 Sticker yang menipu....\n13:15 Spek layar + sensor yang hilang\n15:30 Cobain LAYAR BELAKANG!\n18:18 Hebat banget ini...\n20:25 Benchmark chip+ Storage\n22:03 Tes gaming\n23:35 Tes Genshin (Crash)\n25:00 Tes speaker\n25:50 Tes kamera\n29:20 Kesimpulan buat Itel A300+\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tk.tokopedia.com/ZSm6JbLNA/\nhttps://tk.tokopedia.com/ZSuGvtqR9/\n\nInstagram GadgetIn: https://www.instagram.com/gadgetins/ \nTwitter GadgetIn: https://twitter.com/DGadgetIn \nFacebook GadgetIn: https://www.facebook.com/DgadgetIn"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "id",
+            "name": {
+              "simpleText": "Indonesia"
+            },
+            "baseUrl": "/api/timedtext?v=oPZY7nKtUTc&lang=id"
+          },
+          {
+            "languageCode": "id",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Indonesia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=oPZY7nKtUTc&lang=id&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261206.00.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}

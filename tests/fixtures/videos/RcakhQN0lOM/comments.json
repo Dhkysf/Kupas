@@ -1,0 +1,579 @@
+{
+  "onResponseReceivedEndpoints": [
+    {
+      "reloadContinuationItemsCommand": {
+        "continuationItems": [
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw7-L5pFHgGNAjZw_14AaABAg",
+                  "pinnedText": {
+                    "simpleText": "Pinned"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugzo0UkTyXJCSB9hJRd4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwELIsv3jzVxgboesJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz8Cz_DJr7vC2C2J9l4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxYcn5Rs48B2EfIgZJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxS5ryLcIFuWTy424R4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzPjr8xqy3bVyMBZaB4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugz-dz2Z2yVrlMXaMgN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwXUFepCIS7ADxmyFx4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugxq-q0zl_x9BOKdoJR4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzwLIlAN3MvyABTgmd4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgxUIw0dT1dW2TbAPoN4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugx4N9iHvHVDKfTB9Ip4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwdC-a9eyLX_jrLXHt4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgyYcZrf2sQiJDRJMux4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugwn6NtjBZRx_lGjBdx4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugw_7uZQIj1ht6vVEiJ4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgzoLKfMgRZL9ghHKwB4AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "Ugy5Tq4UdJ4T0liGCR94AaABAg"
+                }
+              }
+            }
+          },
+          {
+            "commentThreadRenderer": {
+              "commentViewModel": {
+                "commentViewModel": {
+                  "commentId": "UgwLpMlrGqbxCAZApmR4AaABAg"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw7-L5pFHgGNAjZw_14AaABAg",
+                "content": {
+                  "content": "di indo ngerusak market, di china top 20 aja enggak cukkkkkkkk"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "450",
+                "replyCount": "32"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugzo0UkTyXJCSB9hJRd4AaABAg",
+                "content": {
+                  "content": "Kalau di Indo, sampah2 itu diemut sama techtuber yang diendors 😂"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "399",
+                "replyCount": "11"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwELIsv3jzVxgboesJ4AaABAg",
+                "content": {
+                  "content": "Brand yang sepakat jaga harga bukan konspirasi Bang tapi namanya KARTEL."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "193",
+                "replyCount": "3"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz8Cz_DJr7vC2C2J9l4AaABAg",
+                "content": {
+                  "content": "Akhirnya konten Monitor, moga bakal banyak kedepannya\ndan ya.... PENGGAL SEMUA Anjirrrr"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "380",
+                "replyCount": "5"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxYcn5Rs48B2EfIgZJ4AaABAg",
+                "content": {
+                  "content": "Harga PC makin mahal tapi harga monitor makin murah. Malah kebalikan dari 2-3 tahun lalu aduhai 😅😅"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "175",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxS5ryLcIFuWTy424R4AaABAg",
+                "content": {
+                  "content": "di indo yg bikin mahal itu punglinya, dari ujung ke ujung, dr atas sampe bawah, mau minta jatah semua"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "28",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzPjr8xqy3bVyMBZaB4AaABAg",
+                "content": {
+                  "content": "gua bolak balik cek channel GTID kok gak upload\" sedangkan market monitor pada keras\" pilihannya sekarang\neh gak taunya koh kutang lagi ngumpulin data buat video ini wkwkw"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "74",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugz-dz2Z2yVrlMXaMgN4AaABAg",
+                "content": {
+                  "content": "Di FB Marketplace monitor 24 inc 120hz ke bawah masih dikasih harga 1-1,2jt, jir.\nApalagi ada yg jual 75hz 800rb. Padahal barang second dan udah ketinggalan pula. Ketahuan gk mau rugi banget krn emang barangnya udah jadi sampah"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "74",
+                "replyCount": "7"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwXUFepCIS7ADxmyFx4AaABAg",
+                "content": {
+                  "content": "Akhirnya review monitor lagi, semoga konsisten walaupun gw GK punya pc atau cuma punya laptop spek jaman purba"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "45",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugxq-q0zl_x9BOKdoJR4AaABAg",
+                "content": {
+                  "content": "indonesia butuh orang2 kaya lw di bidangnya masing, biar indonesia standarnya tinggi dan harganya lebih worth it :face-blue-smiling:\nkaya otomotif sepeda motor, laptop, mobil dll"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "6",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzwLIlAN3MvyABTgmd4AaABAg",
+                "content": {
+                  "content": "Sekelas Xiaomi aja yg dulu berkuasa dan cuma bisa diimbangi Rival abadinya si Huawei, 3 tahun terakhir udah mulai ngap2an. Apalagi brand internasional lain."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "137",
+                "replyCount": "4"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgxUIw0dT1dW2TbAPoN4AaABAg",
+                "content": {
+                  "content": "Benar, karena disini.\nMaunya untung gede, tapi modal dikit. Cari spek rendah dijual mahal dan diagung²kan."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "40",
+                "replyCount": "2"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugx4N9iHvHVDKfTB9Ip4AaABAg",
+                "content": {
+                  "content": "Nah Konten Signature Muncul lagi, next versi OLED Bang🗿🙏🏻🔥"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "11",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwdC-a9eyLX_jrLXHt4AaABAg",
+                "content": {
+                  "content": "gara gara lu jadi 1,7 tailah"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "26",
+                "replyCount": "6"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgyYcZrf2sQiJDRJMux4AaABAg",
+                "content": {
+                  "content": "Market  indo itu minim pengetahuan dikira mahal itu bagus😂😂 terutam laptop monitor"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "58",
+                "replyCount": "5"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugwn6NtjBZRx_lGjBdx4AaABAg",
+                "content": {
+                  "content": "Ilmunya dapet, humornya dapet. 😂👌"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "6",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugw_7uZQIj1ht6vVEiJ4AaABAg",
+                "content": {
+                  "content": "samsung jual monitor FHD masih 120hz di 2026? 🤡 itu NUBIA & ITEL jual 120hz fhd 1750k dan itu SMARTPHONE"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "45",
+                "replyCount": "4"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgzoLKfMgRZL9ghHKwB4AaABAg",
+                "content": {
+                  "content": "semenjak saya sering mengikuti konten abang.saya jadi mengerti produk produk sampah."
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "1"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "Ugy5Tq4UdJ4T0liGCR94AaABAg",
+                "content": {
+                  "content": "10:40 wanjayy tiba2 rambut lo jadi rapih bang.. emejing sekali..!!"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "4",
+                "replyCount": "0"
+              }
+            }
+          }
+        },
+        {
+          "payload": {
+            "commentEntityPayload": {
+              "properties": {
+                "commentId": "UgwLpMlrGqbxCAZApmR4AaABAg",
+                "content": {
+                  "content": "Thx bet bang gw jadi tau sampah² monitor di indonesia, emang paling oke dah nih channel kalo bahas monitor"
+                }
+              },
+              "author": {
+                "isCreator": false
+              },
+              "toolbar": {
+                "likeCountNotliked": "2",
+                "replyCount": "0"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

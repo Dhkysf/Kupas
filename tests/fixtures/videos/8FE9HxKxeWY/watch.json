@@ -1,0 +1,221 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "8FE9HxKxeWY"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "Laptop Rp 113 Juta Bisa Bikin Game Nasi Padang Simulator - ASUS Pro Art P16 | RTX Spark"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "okemudin"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "Laptop 113 juta ini bisa bikin game sendiri, tanpa internet.\n\nStudio Okemudin bikin dua game, game ala Minecraft dan Nasi Padang Simulator, cuma dari prompt. Semuanya dikerjain AI lokal di ASUS ProArt P16 dengan NVIDIA RTX Spark dan unified memory 128GB. Tanpa cloud, tanpa langganan.\n\nBanyak yang bilang laptop ini overprice. Di video ini gue bahas buat siapa sebenarnya laptop ini, kenapa NVIDIA tetap pilih Windows padahal udah punya OS sendiri, apa aja yang belum jalan di chip ARM, dan apakah 113 juta itu buang duit atau investasi.\n\nASUS ProArt P16 (H7607BA) tersedia eksklusif di ASUS Online Store\n\n0:00 Intro\n1:17 Spesifikasi & desain\n2:42 Layar & speaker\n4:06 Port, baterai & suhu\n5:24 Buat siapa?\n7:24 AI lokal & kreator\n9:06 Kenapa Windows?\n10:03 Kekurangan ARM\n11:14 Gaming\n12:24 Garansi\n12:55 Minus\n13:41 Kesimpulan\n\n#asus #proart"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SCzhGRTlIeEt4ZVdZGAYyJSIRIgs4RkU5SHhLeGVXWTAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "playerOverlays": {
+      "playerOverlayRenderer": {
+        "decoratedPlayerBarRenderer": {
+          "decoratedPlayerBarRenderer": {
+            "playerBar": {
+              "multiMarkersPlayerBarRenderer": {
+                "markersMap": [
+                  {
+                    "key": "DESCRIPTION_CHAPTERS",
+                    "value": {
+                      "chapters": [
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Intro"
+                            },
+                            "timeRangeStartMillis": 0
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Spesifikasi & desain"
+                            },
+                            "timeRangeStartMillis": 77000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Layar & speaker"
+                            },
+                            "timeRangeStartMillis": 162000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Port, baterai & suhu"
+                            },
+                            "timeRangeStartMillis": 246000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Buat siapa?"
+                            },
+                            "timeRangeStartMillis": 324000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "AI lokal & kreator"
+                            },
+                            "timeRangeStartMillis": 444000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Kenapa Windows?"
+                            },
+                            "timeRangeStartMillis": 546000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Kekurangan ARM"
+                            },
+                            "timeRangeStartMillis": 603000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Gaming"
+                            },
+                            "timeRangeStartMillis": 674000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Garansi"
+                            },
+                            "timeRangeStartMillis": 744000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Minus"
+                            },
+                            "timeRangeStartMillis": 775000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Kesimpulan"
+                            },
+                            "timeRangeStartMillis": 821000
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "Cgs4RkU5SHhLeGVXWRISQ2dOaGMzSVNBbWxrR2dBJTNEGAEqM2VuZ2FnZW1lbnQtcGFuZWwtc2VhcmNoYWJsZS10cmFuc2NyaXB0LXNlYXJjaC1wYW5lbDABOAFAAQ%3D%3D"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "8FE9HxKxeWY",
+      "title": "Laptop Rp 113 Juta Bisa Bikin Game Nasi Padang Simulator - ASUS Pro Art P16 | RTX Spark",
+      "author": "okemudin",
+      "lengthSeconds": "970",
+      "shortDescription": "Laptop 113 juta ini bisa bikin game sendiri, tanpa internet.\n\nStudio Okemudin bikin dua game, game ala Minecraft dan Nasi Padang Simulator, cuma dari prompt. Semuanya dikerjain AI lokal di ASUS ProArt P16 dengan NVIDIA RTX Spark dan unified memory 128GB. Tanpa cloud, tanpa langganan.\n\nBanyak yang bilang laptop ini overprice. Di video ini gue bahas buat siapa sebenarnya laptop ini, kenapa NVIDIA tetap pilih Windows padahal udah punya OS sendiri, apa aja yang belum jalan di chip ARM, dan apakah 113 juta itu buang duit atau investasi.\n\nASUS ProArt P16 (H7607BA) tersedia eksklusif di ASUS Online Store\n\n0:00 Intro\n1:17 Spesifikasi & desain\n2:42 Layar & speaker\n4:06 Port, baterai & suhu\n5:24 Buat siapa?\n7:24 AI lokal & kreator\n9:06 Kenapa Windows?\n10:03 Kekurangan ARM\n11:14 Gaming\n12:24 Garansi\n12:55 Minus\n13:41 Kesimpulan\n\n#asus #proart"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "id",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Indonesia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=8FE9HxKxeWY&lang=id&kind=asr"
+          },
+          {
+            "languageCode": "en",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Inggris (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=8FE9HxKxeWY&lang=en&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261206.00.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}

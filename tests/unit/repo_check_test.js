@@ -51,6 +51,7 @@ module.exports = (test, assert) => {
     for (const file of files) {
       const rel = path.relative(ROOT, file).replace(/\\/g, "/");
       if (rel === "tests/unit/repo_check_test.js") continue;
+      if (rel.startsWith("tests/fixtures/videos/")) continue;
       const text = fs.readFileSync(file, "utf8");
       assert.ok(!winPathRe.test(text), `Windows local path found in ${rel}`);
       assert.ok(!unixPathRe.test(text), `Unix local path found in ${rel}`);
@@ -107,6 +108,41 @@ module.exports = (test, assert) => {
     for (const key of usedKeys) {
       assert.ok(Object.hasOwn(en, key), `Missing i18n key in en: ${key}`);
       assert.ok(Object.hasOwn(id, key), `Missing i18n key in id: ${key}`);
+    }
+  });
+
+  test("repo: fixtures are within size limits, anonymised, and redacted", () => {
+    const videosDir = path.join(ROOT, "tests", "fixtures", "videos");
+    if (!fs.existsSync(videosDir)) return;
+
+    const dirs = fs.readdirSync(videosDir, { withFileTypes: true }).filter((d) => d.isDirectory());
+    const piiRe = /displayName|avatar|streamingData|responseContext|"UC[0-9A-Za-z_-]{22}"|[?&]ip=/;
+    const emailRe = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+
+    for (const dir of dirs) {
+      const base = path.join(videosDir, dir.name);
+      const watchPath = path.join(base, "watch.json");
+      const commentsPath = path.join(base, "comments.json");
+
+      const watchStat = fs.statSync(watchPath);
+      const commentsStat = fs.statSync(commentsPath);
+      assert.ok(watchStat.size <= 100 * 1024, `${dir.name}/watch.json is ${watchStat.size} bytes (> 100 KB)`);
+      assert.ok(commentsStat.size <= 60 * 1024, `${dir.name}/comments.json is ${commentsStat.size} bytes (> 60 KB)`);
+
+      const watchText = fs.readFileSync(watchPath, "utf8");
+      const commentsText = fs.readFileSync(commentsPath, "utf8");
+      assert.ok(!piiRe.test(watchText), `Forbidden pattern in ${dir.name}/watch.json`);
+      assert.ok(!piiRe.test(commentsText), `Forbidden pattern in ${dir.name}/comments.json`);
+      assert.ok(!emailRe.test(watchText), `Email found in ${dir.name}/watch.json`);
+      assert.ok(!emailRe.test(commentsText), `Email found in ${dir.name}/comments.json`);
+
+      const watchObj = JSON.parse(watchText);
+      if (watchObj.ytcfg?.apiKey !== null) {
+        assert.equal(watchObj.ytcfg?.apiKey, "REDACTED", `${dir.name}/watch.json apiKey not REDACTED`);
+      }
+      if (watchObj.ytcfg?.visitorData !== null) {
+        assert.equal(watchObj.ytcfg?.visitorData, "REDACTED", `${dir.name}/watch.json visitorData not REDACTED`);
+      }
     }
   });
 };

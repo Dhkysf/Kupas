@@ -1,0 +1,96 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "PzSHErWPv1M"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "TANPA CREAM CHEESE! CHEDDAR CHEESECAKE SUPER NGEJU"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "Luvita Ho"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "Fluffy, legit, super ngeju + ga pake CREAM CHEESE!\n\n\nRESEP:  \n-135 ml Ultra Milk full cream\n- 40 Gr Mentega tawar\n- 130 Gr Keju cheedar, parut\n\n- 3 Butir telur (pisahkan kuning dan putihnya)\n- 35 Gr Tepung kue (protein rendah)\n- 15 Gr Pati jagung\n- 1/2 Sdt perasan jeruk nipis\n- 1/2 Sdt Vanilla extract\n- 75 Gr Gula pasir\n\nUntuk pembelian produk Ultra Milk dapat melalui Ultrajaya Official Store :\nTokopedia https://tokopedia.link/J16aUeHXCcb \nBlibli https://www.blibli.com/merchant/ultrajaya-official-store/ULO-60022\nShopee https://shopee.co.id/ultrajayaofficialstore?tab=3\nJangan lupa follow Instagram @MYMILK_ID Instagram: https://instagram.com/mymilk_id/ \nWebsite: https://mymilk.com\n\nFind me on Social Media!\nTwitter & Instagram : @Luvitaho\n[email]\n\nMusic : Marshmallow Prod. Lukrembo\n\nThank you!"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SC1B6U0hFcldQdjFNGAYyJSIRIgtQelNIRXJXUHYxTTAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "CgtQelNIRXJXUHYxTRISQ2dOaGMzSVNBbWxrR2dBJTNEGAEqM2VuZ2FnZW1lbnQtcGFuZWwtc2VhcmNoYWJsZS10cmFuc2NyaXB0LXNlYXJjaC1wYW5lbDAAOAFAAQ%3D%3D"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "PzSHErWPv1M",
+      "title": "TANPA CREAM CHEESE! CHEDDAR CHEESECAKE SUPER NGEJU",
+      "author": "Luvita Ho",
+      "lengthSeconds": "545",
+      "shortDescription": "Fluffy, legit, super ngeju + ga pake CREAM CHEESE!\n\n\nRESEP:  \n-135 ml Ultra Milk full cream\n- 40 Gr Mentega tawar\n- 130 Gr Keju cheedar, parut\n\n- 3 Butir telur (pisahkan kuning dan putihnya)\n- 35 Gr Tepung kue (protein rendah)\n- 15 Gr Pati jagung\n- 1/2 Sdt perasan jeruk nipis\n- 1/2 Sdt Vanilla extract\n- 75 Gr Gula pasir\n\nUntuk pembelian produk Ultra Milk dapat melalui Ultrajaya Official Store :\nTokopedia https://tokopedia.link/J16aUeHXCcb \nBlibli https://www.blibli.com/merchant/ultrajaya-official-store/ULO-60022\nShopee https://shopee.co.id/ultrajayaofficialstore?tab=3\nJangan lupa follow Instagram @MYMILK_ID Instagram: https://instagram.com/mymilk_id/ \nWebsite: https://mymilk.com\n\nFind me on Social Media!\nTwitter & Instagram : @Luvitaho\n[email]\n\nMusic : Marshmallow Prod. Lukrembo\n\nThank you!"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "id",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Indonesia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=PzSHErWPv1M&lang=id&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261206.00.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}

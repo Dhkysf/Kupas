@@ -1,0 +1,157 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "5zHFg0F1_Ao"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "1 LAUK CUKUP ! RESEP AYAM GORENG KETUMBAR BAWANG !"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "Willgoz Kitchen"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "Yang mau belanja bisa langsung klik productsnya dannn pake vouchernya juga yak !\n\nCode : WI354YA \nClaim period : 6-8 Aug \nCheckout period : 8 Aug \nBenefit : Discount 99% up to IDR 20,000\n\n\nLumayan kannn, daripada gak lumayan...\n\n=================================\nResepnyaa:\n2 ekor ayam negri bagi 16\n20 bawang putih keprek\n10 sdm maizena\n-\nBumbu halus :\n4 sdm biji ketumbar keprek kasar\n10 bawang putih\n10 bawang merah\n6 daun jeruk\n1 ruas kunyit\n1 ruas jahe\n10 kemiri bakar\n2 sdt totole (kaldu jamur)\n2,5 sdm garam\n50 ml air\n5 sdm minyak\n-\nSambal rawit :\n30 rawit hijau\n15 rawit merah\n2 tomat hijau\n1 tomat merah\n1 sdt terasi\n1 sdt totole\n1 sdt garam\n1 sdm gula\n1 jeruk limo\n5 sdm minyak\n\n=========================\nBiar gampang:\n00:00 Pembukaan\n00:36 Ayam dan marinasinya\n02:33 Nyambel\n03:46 Proses goreng ayam\n04:50 Icip ayam dan sambel"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SCzV6SEZnMEYxX0FvGAYyJSIRIgs1ekhGZzBGMV9BbzAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "playerOverlays": {
+      "playerOverlayRenderer": {
+        "decoratedPlayerBarRenderer": {
+          "decoratedPlayerBarRenderer": {
+            "playerBar": {
+              "multiMarkersPlayerBarRenderer": {
+                "markersMap": [
+                  {
+                    "key": "DESCRIPTION_CHAPTERS",
+                    "value": {
+                      "chapters": [
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Pembukaan"
+                            },
+                            "timeRangeStartMillis": 0
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Ayam dan marinasinya"
+                            },
+                            "timeRangeStartMillis": 36000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Nyambel"
+                            },
+                            "timeRangeStartMillis": 153000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Proses goreng ayam"
+                            },
+                            "timeRangeStartMillis": 226000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Icip ayam dan sambel"
+                            },
+                            "timeRangeStartMillis": 290000
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "Cgs1ekhGZzBGMV9BbxISQ2dOaGMzSVNBbWxrR2dBJTNEGAEqM2VuZ2FnZW1lbnQtcGFuZWwtc2VhcmNoYWJsZS10cmFuc2NyaXB0LXNlYXJjaC1wYW5lbDAAOAFAAQ%3D%3D"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "5zHFg0F1_Ao",
+      "title": "1 LAUK CUKUP ! RESEP AYAM GORENG KETUMBAR BAWANG !",
+      "author": "Willgoz Kitchen",
+      "lengthSeconds": "420",
+      "shortDescription": "Yang mau belanja bisa langsung klik productsnya dannn pake vouchernya juga yak !\n\nCode : WI354YA \nClaim period : 6-8 Aug \nCheckout period : 8 Aug \nBenefit : Discount 99% up to IDR 20,000\n\n\nLumayan kannn, daripada gak lumayan...\n\n=================================\nResepnyaa:\n2 ekor ayam negri bagi 16\n20 bawang putih keprek\n10 sdm maizena\n-\nBumbu halus :\n4 sdm biji ketumbar keprek kasar\n10 bawang putih\n10 bawang merah\n6 daun jeruk\n1 ruas kunyit\n1 ruas jahe\n10 kemiri bakar\n2 sdt totole (kaldu jamur)\n2,5 sdm garam\n50 ml air\n5 sdm minyak\n-\nSambal rawit :\n30 rawit hijau\n15 rawit merah\n2 tomat hijau\n1 tomat merah\n1 sdt terasi\n1 sdt totole\n1 sdt garam\n1 sdm gula\n1 jeruk limo\n5 sdm minyak\n\n=========================\nBiar gampang:\n00:00 Pembukaan\n00:36 Ayam dan marinasinya\n02:33 Nyambel\n03:46 Proses goreng ayam\n04:50 Icip ayam dan sambel"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "id",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Indonesia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=5zHFg0F1_Ao&lang=id&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261206.00.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "LCx46_E4th0"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "RUDY CHOIRUDIN | PAS BANGET UNTUK MENU BUKA PUASA! ES PISANG IJO"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "Galeri Rasa Channel"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "RESEP SILAHKAN CEK DESKRIPSI YA!\n====================================\nPERALATAN YANG DIPAKAI DALAM VIDEO INI \nPERALATAN MASAK \n👇👇👇\nhttps://www.tokovicenza.com/product?search=V709\nhttps://continentalkitchenware.id/product/wok-steamer-continental-cwi236/\n=====================================\nPIRING SAJI \n👇👇👇\nhttps://www.tokovicenza.com/product?search=Lily\n=====================================\n\n\nES PISANG HIJAU\nRecipe by Rudy Choirudin\n\nBAHAN 1 : Campur jadi 1\n120 g tepung terigu\n120 g tepung beras\n1 sdm tepung tapioka\n3 sdm gula pasir\n1/4 sdt garam\n\nBAHAN 2 :\n65 ml (1 saset) santan instant\n500 ml air\n1 sdt pasta pandan\n\nBAHAN 3 : Saus santan\n700 ml air \n2 saset santan instant\n1 sdm susu kental manis \n90 g tepung beras\n1 sdm tepung tapioka\n1/2 sdt garam \n1/8 vanili\n1 lembar daun pandan sobek dan diikat\n\nBAHAN 4 :\n10 buah pisang raja/kepok yang matang dan sudah dikukus\n500 g es kepruk \n100 ml susu kental manis \n150 ml sirup pisang ambon\n\nCara Membuat :\n1. Campur rata bahan 1, masukkan perlahan bahan 2 yang sudah tercampur, sedikit-sedikit sambil diaduk terus hingga menjadi adonan sedikit cair\n2. Masak di atas wok/penggorengan hingga mengental padat, aduk terus hingga tidak lengket. Angkat \n3. Setelah hangat, letakkan 70-75 g adonan pandan di atas plastik yang sudah dioles minyak sedikit saja, lipat plastik kemudian pipihkan dengan punggung sendok atau rolling pin hingga setebal 1/2 cm\n4. Letakkan pisang lalu gulung yang rapih, buang ujung yang jauh dari pisang, letakkan di atas loyang yang sudah diberi plastik dan dioles minyak, lakukan hingga selesai, kukus dengan kukusan mendidih dengan api kecil juga tutup kukusan terbuka hingga matang selama 15/20 menit, angkat\n5. Sambil menunggu hangat, buat saus santannya: campur semua bahan 3 hingga larut, beri pandan dan vanilli, panaskan hingga menjadi saus yang matang dan mengkilat (seperti bubur sumsum)\n6. Setelah dingin, potong-potong pisang ijo, letakkan di atas piring saji, beri saus santan dan es kepruk, serta sirup pisang ambon \n7. Sajikan segera"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SC0xDeDQ2X0U0dGgwGAYyJSIRIgtMQ3g0Nl9FNHRoMDAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "CgtMQ3g0Nl9FNHRoMBISQ2dOaGMzSVNBbWxrR2dBJTNEGAEqM2VuZ2FnZW1lbnQtcGFuZWwtc2VhcmNoYWJsZS10cmFuc2NyaXB0LXNlYXJjaC1wYW5lbDAAOAFAAQ%3D%3D"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "LCx46_E4th0",
+      "title": "RUDY CHOIRUDIN | PAS BANGET UNTUK MENU BUKA PUASA! ES PISANG IJO",
+      "author": "Galeri Rasa Channel",
+      "lengthSeconds": "896",
+      "shortDescription": "RESEP SILAHKAN CEK DESKRIPSI YA!\n====================================\nPERALATAN YANG DIPAKAI DALAM VIDEO INI \nPERALATAN MASAK \n👇👇👇\nhttps://www.tokovicenza.com/product?search=V709\nhttps://continentalkitchenware.id/product/wok-steamer-continental-cwi236/\n=====================================\nPIRING SAJI \n👇👇👇\nhttps://www.tokovicenza.com/product?search=Lily\n=====================================\n\n\nES PISANG HIJAU\nRecipe by Rudy Choirudin\n\nBAHAN 1 : Campur jadi 1\n120 g tepung terigu\n120 g tepung beras\n1 sdm tepung tapioka\n3 sdm gula pasir\n1/4 sdt garam\n\nBAHAN 2 :\n65 ml (1 saset) santan instant\n500 ml air\n1 sdt pasta pandan\n\nBAHAN 3 : Saus santan\n700 ml air \n2 saset santan instant\n1 sdm susu kental manis \n90 g tepung beras\n1 sdm tepung tapioka\n1/2 sdt garam \n1/8 vanili\n1 lembar daun pandan sobek dan diikat\n\nBAHAN 4 :\n10 buah pisang raja/kepok yang matang dan sudah dikukus\n500 g es kepruk \n100 ml susu kental manis \n150 ml sirup pisang ambon\n\nCara Membuat :\n1. Campur rata bahan 1, masukkan perlahan bahan 2 yang sudah tercampur, sedikit-sedikit sambil diaduk terus hingga menjadi adonan sedikit cair\n2. Masak di atas wok/penggorengan hingga mengental padat, aduk terus hingga tidak lengket. Angkat \n3. Setelah hangat, letakkan 70-75 g adonan pandan di atas plastik yang sudah dioles minyak sedikit saja, lipat plastik kemudian pipihkan dengan punggung sendok atau rolling pin hingga setebal 1/2 cm\n4. Letakkan pisang lalu gulung yang rapih, buang ujung yang jauh dari pisang, letakkan di atas loyang yang sudah diberi plastik dan dioles minyak, lakukan hingga selesai, kukus dengan kukusan mendidih dengan api kecil juga tutup kukusan terbuka hingga matang selama 15/20 menit, angkat\n5. Sambil menunggu hangat, buat saus santannya: campur semua bahan 3 hingga larut, beri pandan dan vanilli, panaskan hingga menjadi saus yang matang dan mengkilat (seperti bubur sumsum)\n6. Setelah dingin, potong-potong pisang ijo, letakkan di atas piring saji, beri saus santan dan es kepruk, serta sirup pisang ambon \n7. Sajikan segera"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "id",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Indonesia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=LCx46_E4th0&lang=id&kind=asr"
+          },
+          {
+            "languageCode": "en-US",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Inggris (Amerika Serikat) (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=LCx46_E4th0&lang=en-US&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261206.00.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}

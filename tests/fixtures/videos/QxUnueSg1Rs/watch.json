@@ -1,0 +1,228 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "QxUnueSg1Rs"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "Rekomendasi HP TERBAIK buat OKTOBER 2026!"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "GadgetIn"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "Di tengah pasar yang stabil... Stabil naik terus.\n\nIni adalah video reupload. Tadi audionya agak patah.\n\n00:00 Rekomendasi Oktober 2026!\n01:40 1 - 1.5 Juta\n03:00 1.5 - 2 Juta\n04:45 2 - 1.5 Juta\n07:00 2.5 - 3 Juta\n08:35 3 - 4 Juta\n10:40 4 - 5 Juta\n12:45 5 - 6 Juta\n14:05 6 - 8 Juta\n15:35 8 - 10 Juta\n17:20 10 - 15 Juta\n19:40 15 - 20 Juta\n21:10 20 Juta++\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tk.tokopedia.com/ZSm6JbLNA/\nhttps://tk.tokopedia.com/ZSuGvtqR9/\n\nInstagram GadgetIn: https://www.instagram.com/gadgetins/ \nTwitter GadgetIn: https://twitter.com/DGadgetIn \nFacebook GadgetIn: https://www.facebook.com/DgadgetIn"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SC1F4VW51ZVNnMVJzGAYyJSIRIgtReFVudWVTZzFSczAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "playerOverlays": {
+      "playerOverlayRenderer": {
+        "decoratedPlayerBarRenderer": {
+          "decoratedPlayerBarRenderer": {
+            "playerBar": {
+              "multiMarkersPlayerBarRenderer": {
+                "markersMap": [
+                  {
+                    "key": "DESCRIPTION_CHAPTERS",
+                    "value": {
+                      "chapters": [
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Rekomendasi Oktober 2026!"
+                            },
+                            "timeRangeStartMillis": 0
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "1 - 1.5 Juta"
+                            },
+                            "timeRangeStartMillis": 100000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "1.5 - 2 Juta"
+                            },
+                            "timeRangeStartMillis": 180000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "2 - 1.5 Juta"
+                            },
+                            "timeRangeStartMillis": 285000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "2.5 - 3 Juta"
+                            },
+                            "timeRangeStartMillis": 420000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "3 - 4 Juta"
+                            },
+                            "timeRangeStartMillis": 515000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "4 - 5 Juta"
+                            },
+                            "timeRangeStartMillis": 640000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "5 - 6 Juta"
+                            },
+                            "timeRangeStartMillis": 765000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "6 - 8 Juta"
+                            },
+                            "timeRangeStartMillis": 845000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "8 - 10 Juta"
+                            },
+                            "timeRangeStartMillis": 935000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "10 - 15 Juta"
+                            },
+                            "timeRangeStartMillis": 1040000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "15 - 20 Juta"
+                            },
+                            "timeRangeStartMillis": 1180000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "20 Juta"
+                            },
+                            "timeRangeStartMillis": 1270000
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "CgtReFVudWVTZzFScxIOQ2dBU0FtbGtHZ0ElM0QYASozZW5nYWdlbWVudC1wYW5lbC1zZWFyY2hhYmxlLXRyYW5zY3JpcHQtc2VhcmNoLXBhbmVsMAE4AUAB"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "QxUnueSg1Rs",
+      "title": "Rekomendasi HP TERBAIK buat OKTOBER 2026!",
+      "author": "GadgetIn",
+      "lengthSeconds": "1349",
+      "shortDescription": "Di tengah pasar yang stabil... Stabil naik terus.\n\nIni adalah video reupload. Tadi audionya agak patah.\n\n00:00 Rekomendasi Oktober 2026!\n01:40 1 - 1.5 Juta\n03:00 1.5 - 2 Juta\n04:45 2 - 1.5 Juta\n07:00 2.5 - 3 Juta\n08:35 3 - 4 Juta\n10:40 4 - 5 Juta\n12:45 5 - 6 Juta\n14:05 6 - 8 Juta\n15:35 8 - 10 Juta\n17:20 10 - 15 Juta\n19:40 15 - 20 Juta\n21:10 20 Juta++\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tk.tokopedia.com/ZSm6JbLNA/\nhttps://tk.tokopedia.com/ZSuGvtqR9/\n\nInstagram GadgetIn: https://www.instagram.com/gadgetins/ \nTwitter GadgetIn: https://twitter.com/DGadgetIn \nFacebook GadgetIn: https://www.facebook.com/DgadgetIn"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "id",
+            "name": {
+              "simpleText": "Indonesia"
+            },
+            "baseUrl": "/api/timedtext?v=QxUnueSg1Rs&lang=id"
+          },
+          {
+            "languageCode": "id",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Indonesia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=QxUnueSg1Rs&lang=id&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261206.00.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}
