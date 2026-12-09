@@ -172,6 +172,7 @@
 
 .kupas-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 6px 16px 0;
   border-bottom: 1px solid var(--border);
@@ -200,13 +201,11 @@
 
 .kupas-tab.is-muted {
   font-weight: 400;
-  opacity: 0.78;
 }
 
 .kupas-tab.is-muted:hover,
 .kupas-tab.is-muted[aria-selected="true"] {
   font-weight: 600;
-  opacity: 1;
 }
 
 .kupas-sr-only {

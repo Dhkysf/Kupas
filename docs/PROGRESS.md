@@ -7,6 +7,7 @@
 
 ## Done
 
+- P09 audit findings #3, #8, #16: removed `opacity: 0.78` from `.kupas-tab.is-muted` and added `flex-wrap: wrap` to `.kupas-tabs` (`src/panel/panel.css.js`); moved focus to the first newly added transcript row before removing "Show all" and documented duplicate `keydown` listener behaviour (`src/panel/panel.js`); set `dir = "auto"` on creator/viewer text elements (`src/panel/panel.js`); added an Arabic sample line to `tools/preview.html`.
 - P09 audit findings #2, #4, #11, #14: `src/content/transcript.js` now skips UI/scroll/focus/collapse/last-panel cleanup when `currentPageVideoId() !== videoId` in `finally`, uses `findVisible(SELECTORS.panelCloseBtn, panel)` (removing unused `descriptionCollapse`), and sets `truncated: true` when lazy-scroll hits `MAX_ROWS` or `LAZY_TIMEOUT_MS` while rows are still growing; `src/panel/panel.js` + EN/ID locales show the `transcript_truncated` note in Overview/Recipe/Review; `tools/preview.html` adds `?panel=huge`; `src/content/fetch.js` and `src/content/transcript.js` cap per-video caches at 30 (LRU, never evicting in-flight Promises) with 3 fail-first tests in `fetch_test.js`.
 - P09 audit finding #1: `Kupas.parseWatch` (`src/core/youtube.js`) now treats `lengthSeconds` <= 0, non-numeric, `isLive: true`, or `isUpcoming: true` as `null` (unknown) and exposes `isLive` (boolean); added unit tests in `youtube_test.js` and `overview_test.js`, and updated `.agents/rules/youtube-data.md`.
 

@@ -169,6 +169,7 @@
 
     const body = makeEl("div", "kupas-row-body");
     const textEl = makeEl("span", "kupas-row-text", item.text || "");
+    textEl.dir = "auto";
     body.appendChild(textEl);
 
     const collapseLines = options && options.collapseLines;
@@ -293,7 +294,9 @@
     videoBarEl = makeEl("div", "kupas-video-bar");
     videoBarEl.hidden = true;
     videoTitleEl = makeEl("p", "kupas-video-bar-title");
+    videoTitleEl.dir = "auto";
     videoChannelEl = makeEl("p", "kupas-video-bar-channel");
+    videoChannelEl.dir = "auto";
     videoBarEl.append(videoTitleEl, videoChannelEl);
 
     tabsEl = makeEl("div", "kupas-tabs");
@@ -319,6 +322,7 @@
         attributeFilter: ["dark"]
       });
     }
+    // Browser ignores duplicate addEventListener calls with the same function reference and options.
     document.addEventListener("keydown", onKeyDown);
   }
 
@@ -421,6 +425,7 @@
           }
           const row = makeEl("div", "kupas-desc-line");
           const textEl = makeEl("span", "kupas-desc-text");
+          textEl.dir = "auto";
           appendTextWithTimestamps(textEl, line.text, len);
           row.appendChild(textEl);
           linesBox.appendChild(row);
@@ -443,6 +448,7 @@
           const li = makeEl("li", "kupas-row");
           const body = makeEl("div", "kupas-row-body");
           const textEl = makeEl("span", "kupas-row-text", r.text);
+          textEl.dir = "auto";
           textEl.title = r.text;
           body.appendChild(textEl);
           li.appendChild(body);
@@ -494,10 +500,18 @@
           );
           showAllBtn.type = "button";
           showAllBtn.addEventListener("click", () => {
+            let firstNewRow = null;
             for (const seg of segments.slice(TRANSCRIPT_PAGE_SIZE)) {
-              ul.appendChild(
-                makeItemRow({ text: seg.text, t: seg.t, source: "transcript", detail: null }, len)
-              );
+              const row = makeItemRow({ text: seg.text, t: seg.t, source: "transcript", detail: null }, len);
+              if (!firstNewRow) firstNewRow = row;
+              ul.appendChild(row);
+            }
+            if (firstNewRow) {
+              const target = firstNewRow.querySelector(".kupas-time-btn") || firstNewRow.querySelector(".kupas-row-text");
+              if (target) {
+                if (target.tagName !== "BUTTON") target.tabIndex = -1;
+                target.focus({ preventScroll: false });
+              }
             }
             showAllBtn.remove();
           });
@@ -544,7 +558,9 @@
     container.appendChild(makeEl("p", "kupas-banner", t("debug_banner")));
 
     const videoSec = makeSection(t("debug_section_video"));
-    videoSec.appendChild(makeEl("p", "kupas-video-title", watch.title || t("debug_unknown")));
+    const dataTitleEl = makeEl("p", "kupas-video-title", watch.title || t("debug_unknown"));
+    dataTitleEl.dir = "auto";
+    videoSec.appendChild(dataTitleEl);
     videoSec.appendChild(
       makeEl("p", "kupas-meta", `${t("debug_label_channel")}: ${watch.channel || t("debug_unknown")}`)
     );
@@ -560,6 +576,7 @@
     const descSec = makeSection(t("debug_section_description"));
     if (watch.description) {
       const descEl = makeEl("p", "kupas-desc", watch.description);
+      descEl.dir = "auto";
       const isLong = watch.description.split("\n").length > 12 || watch.description.length > 500;
       if (isLong) {
         descSec.append(descEl, makeCollapseToggle(descEl, "is-collapsed"));
@@ -580,7 +597,9 @@
       for (const ch of chapters) {
         const li = makeEl("li", "kupas-chapter-row");
         li.appendChild(makeEl("span", "kupas-time", Kupas.formatTime(ch.t)));
-        li.appendChild(makeEl("span", "kupas-chapter-title", ch.title));
+        const chTitleEl = makeEl("span", "kupas-chapter-title", ch.title);
+        chTitleEl.dir = "auto";
+        li.appendChild(chTitleEl);
         const chipKey = ch.source === "auto_chapter" ? "source_auto_chapter" : "source_chapter";
         li.appendChild(makeEl("span", "kupas-chip", t(chipKey)));
         ul.appendChild(li);
@@ -621,7 +640,9 @@
         const likesLabel = formatLikes(c.likes);
         if (likesLabel) chips.appendChild(makeEl("span", "kupas-chip", likesLabel));
         if (chips.childElementCount > 0) li.appendChild(chips);
-        li.appendChild(makeEl("p", "kupas-comment-text", c.text || ""));
+        const commentEl = makeEl("p", "kupas-comment-text", c.text || "");
+        commentEl.dir = "auto";
+        li.appendChild(commentEl);
         ul.appendChild(li);
       }
       comSec.appendChild(ul);
@@ -700,7 +721,9 @@
       const ingSec = makeSection(t("recipe_section_ingredients"), recipe.ingredients.source);
       for (const group of recipe.ingredients.groups) {
         if (group.title) {
-          ingSec.appendChild(makeEl("h4", "kupas-group-title", group.title));
+          const groupTitleEl = makeEl("h4", "kupas-group-title", group.title);
+          groupTitleEl.dir = "auto";
+          ingSec.appendChild(groupTitleEl);
         }
         const ul = makeEl("ul", "kupas-list");
         for (const item of group.items) {
@@ -792,6 +815,7 @@
       li.appendChild(makeTimeBtn(item.t));
     }
     const textEl = makeEl("span", "kupas-row-text");
+    textEl.dir = "auto";
     if (hasInlineTs) {
       appendTextWithTimestamps(textEl, item.text, lengthSeconds);
     } else {
@@ -912,11 +936,17 @@
           const body = makeEl("div", "kupas-row-body");
           const ctx = hit.detail?.context;
           if (ctx && ctx.before) {
-            body.appendChild(makeEl("span", "kupas-context-line", ctx.before));
+            const beforeEl = makeEl("span", "kupas-context-line", ctx.before);
+            beforeEl.dir = "auto";
+            body.appendChild(beforeEl);
           }
-          body.appendChild(makeEl("span", "kupas-row-text", hit.text || ""));
+          const hitTextEl = makeEl("span", "kupas-row-text", hit.text || "");
+          hitTextEl.dir = "auto";
+          body.appendChild(hitTextEl);
           if (ctx && ctx.after) {
-            body.appendChild(makeEl("span", "kupas-context-line", ctx.after));
+            const afterEl = makeEl("span", "kupas-context-line", ctx.after);
+            afterEl.dir = "auto";
+            body.appendChild(afterEl);
           }
           li.appendChild(body);
           li.appendChild(makeKindChip(hit.detail?.kind || "pros"));
