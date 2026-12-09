@@ -22,7 +22,7 @@ src/
     numbers.js              like-count parsing
     pagedata.js             find + decode ytInitialData / player response / ytcfg
     comments.js             comment entities, pinned, creator, likes
-    transcript.js           transcript parsing           (P03)
+    transcript.js           transcript parsing
     text.js                 formatTime (noise filter, timestamps in P04)
     recipe.js               (P05)
     list.js                 (P06)

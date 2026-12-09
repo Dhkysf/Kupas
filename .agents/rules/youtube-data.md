@@ -29,7 +29,8 @@ Facts below were measured on 10 real videos on 2026-12-08. YouTube changes these
 - Like counts are localised strings: `"2,8 rb"`, `"1,5 rb"`, `"1.5K"`, `"12"`, `""`. Parse them in `src/core/numbers.js` (rb/K = thousand, jt/M = million, comma or dot decimal); empty = 0.
 - Do not keep author names: the panel shows "creator", "pinned", or "viewer", never the commenter's name.
 
-## Transcript (NOT verified yet — P03 decides)
+## Transcript (NOT verified yet — P03 spike landed; P03b decides)
+P03 added a temporary "Run transcript test" button (`Kupas.testTranscript`) in the debug drawer that probes `timedtext`, `get_transcript`, and `get_transcript_omit` in order. Results from the owner's browser will be recorded in an ADR in `docs/DECISIONS.md` in P03b.
 Candidates, to be tried in the owner's browser in this order:
 1. `captionTracks[].baseUrl` + `&fmt=json3` → `events[].segs[].utf8`, `tStartMs`.
 2. `POST /youtubei/v1/get_transcript` with `{ context, params }` → `transcriptSegmentRenderer` (`startMs`, `snippet`).
