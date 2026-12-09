@@ -5,8 +5,10 @@
 
   const SELECTORS = {
     showTranscriptBtn: "ytd-video-description-transcript-section-renderer button",
-    descriptionExpand: "#description #expand",
-    descriptionCollapse: "#description #collapse",
+    descriptionExpand: "#description ytd-text-inline-expander > tp-yt-paper-button#expand",
+    descriptionCollapse: "#description ytd-text-inline-expander > tp-yt-paper-button#collapse",
+    descriptionExpander: "ytd-text-inline-expander",
+    expanderCollapse: ":scope > tp-yt-paper-button#collapse",
     engagementPanel: "ytd-engagement-panel-section-list-renderer",
     panelCloseBtn: "#visibility-button button, button[aria-label='Close'], button[aria-label='Tutup']",
     transcriptChip: "yt-chip-cloud-chip-renderer, chip-view-model button, [role='tab']",
@@ -30,9 +32,9 @@
   const cache = new Map();
   const inFlight = new Map();
 
-  function findShowTranscriptBtn() {
-    const btns = [...document.querySelectorAll(SELECTORS.showTranscriptBtn)];
-    return btns.find((b) => b.getClientRects().length > 0) || null;
+  function findVisible(selector, root) {
+    const els = [...(root || document).querySelectorAll(selector)];
+    return els.find((el) => el.getClientRects().length > 0) || null;
   }
 
   function currentPageVideoId() {
@@ -103,7 +105,7 @@
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["visibility", "hidden", "style"]
+        attributeFilter: ["visibility", "hidden", "style", "class", "is-expanded"]
       });
       document.addEventListener("yt-navigate-finish", check);
       window.addEventListener("popstate", check);
@@ -168,7 +170,7 @@
     const savedScrollY = window.scrollY;
     const savedFocus = document.activeElement;
     let openedByUs = false;
-    let expandedDescByUs = false;
+    let expandedExpander = null;
     let touchedUi = false;
     let openedPanel = null;
     let savedScroller = null;
@@ -177,20 +179,20 @@
     try {
       let found = findVisibleRows();
       if (!found) {
-        let btn = findShowTranscriptBtn();
+        let btn = findVisible(SELECTORS.showTranscriptBtn);
         if (!btn) {
-          const expand = document.querySelector(SELECTORS.descriptionExpand);
-          if (expand && expand.getClientRects().length > 0) {
-            expandedDescByUs = true;
+          const expand = findVisible(SELECTORS.descriptionExpand);
+          if (expand) {
+            expandedExpander = expand.closest(SELECTORS.descriptionExpander);
             touchedUi = true;
             expand.click();
             const expRes = await waitWithNavigation(videoId, EXPAND_WAIT_MS, () =>
-              findShowTranscriptBtn() || undefined
+              findVisible(SELECTORS.showTranscriptBtn) || undefined
             );
             if (expRes.status === "video_changed") {
               return { ok: false, reason: "video_changed" };
             }
-            btn = expRes.status === "ok" ? expRes.value : findShowTranscriptBtn();
+            btn = expRes.status === "ok" ? expRes.value : findVisible(SELECTORS.showTranscriptBtn);
           }
         }
         if (!btn) return { ok: false, reason: "no_transcript_button" };
@@ -266,9 +268,14 @@
       } else if (savedScroller && savedScroller.isConnected) {
         savedScroller.scrollTop = savedScrollerTop;
       }
-      if (expandedDescByUs) {
-        const collapse = document.querySelector(SELECTORS.descriptionCollapse);
-        if (collapse && collapse.getClientRects().length > 0) collapse.click();
+      if (expandedExpander && expandedExpander.isConnected) {
+        const colRes = await waitWithNavigation(videoId, EXPAND_WAIT_MS, () => {
+          if (!expandedExpander.isConnected) return null;
+          return findVisible(SELECTORS.expanderCollapse, expandedExpander) || undefined;
+        });
+        if (colRes.status === "ok" && colRes.value) {
+          colRes.value.click();
+        }
       }
       if (touchedUi) {
         window.scrollTo(0, savedScrollY);

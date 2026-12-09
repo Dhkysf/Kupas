@@ -53,6 +53,23 @@
       overflow-y: auto;
       margin-top: 8px;
     }
+    [hidden] {
+      display: none !important;
+    }
+    tp-yt-paper-button {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1px solid #555;
+      border-radius: 6px;
+      background: #303030;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    #fake-desc-decoy > #expand {
+      width: 1px;
+      height: 1px;
+    }
   </style>
 </head>
 <body>
@@ -79,12 +96,26 @@
       <video controls width="640" height="360"></video>
     </div>
     <p id="preview-seek-log">Last seek: none</p>
+    <ytd-text-inline-expander hidden>
+      <tp-yt-paper-button id="expand" role="button" tabindex="0">...more</tp-yt-paper-button>
+      <tp-yt-paper-button id="collapse" role="button" tabindex="0">Show less</tp-yt-paper-button>
+    </ytd-text-inline-expander>
     <div id="description">
-      <button id="expand" type="button">Show more</button>
-      <div id="fake-desc-expanded" hidden>
-        <button id="collapse" type="button">Show less</button>
-        <div id="fake-transcript-slot"></div>
-      </div>
+      <ytd-text-inline-expander id="fake-desc-expander">
+        <tp-yt-paper-button id="expand" role="button" tabindex="0">...more</tp-yt-paper-button>
+        <div id="fake-desc-decoy">
+          <div id="expand"></div>
+          <div id="collapse" hidden></div>
+        </div>
+        <div id="fake-desc-expanded" hidden>
+          <div id="fake-transcript-slot"></div>
+        </div>
+        <tp-yt-paper-button id="collapse" role="button" tabindex="0" hidden>Show less</tp-yt-paper-button>
+      </ytd-text-inline-expander>
+    </div>
+    <div hidden>
+      <div id="expand"></div>
+      <div id="collapse"></div>
     </div>
     <div id="fake-panel-slot"></div>
   </main>
@@ -107,13 +138,14 @@
   <script>
     const panelMode = new URLSearchParams(location.search).get("panel") || "view_model";
     const fakePanelSlot = document.getElementById("fake-panel-slot");
-    const descExpandBtn = document.getElementById("expand");
-    const descCollapseBtn = document.getElementById("collapse");
+    const descExpandBtn = document.querySelector("#description ytd-text-inline-expander > tp-yt-paper-button#expand");
+    const descCollapseBtn = document.querySelector("#description ytd-text-inline-expander > tp-yt-paper-button#collapse");
     const descExpandedBox = document.getElementById("fake-desc-expanded");
     const fakeTranscriptSlot = document.getElementById("fake-transcript-slot");
 
     function expandFakeDescription() {
       descExpandBtn.hidden = true;
+      descCollapseBtn.hidden = false;
       descExpandedBox.hidden = false;
       fakeTranscriptSlot.replaceChildren();
       if (panelMode !== "none") {
@@ -132,6 +164,7 @@
     function collapseFakeDescription() {
       fakeTranscriptSlot.replaceChildren();
       descExpandedBox.hidden = true;
+      descCollapseBtn.hidden = true;
       descExpandBtn.hidden = false;
     }
 
