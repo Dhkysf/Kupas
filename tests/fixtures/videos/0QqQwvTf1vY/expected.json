@@ -102,5 +102,13 @@
         }
       }
     ]
+  },
+  "review": {
+    "hasReview": false,
+    "highlights": [],
+    "needsTranscript": true,
+    "warnings": [
+      "no_written_review"
+    ]
   }
 }

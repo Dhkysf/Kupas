@@ -50,5 +50,13 @@
     "notes_count": 0,
     "candidates": [],
     "warnings": []
+  },
+  "review": {
+    "hasReview": false,
+    "highlights": [],
+    "needsTranscript": true,
+    "warnings": [
+      "no_written_review"
+    ]
   }
 }

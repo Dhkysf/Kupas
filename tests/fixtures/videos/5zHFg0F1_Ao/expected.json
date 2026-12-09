@@ -73,5 +73,13 @@
   },
   "list": {
     "hasList": false
+  },
+  "review": {
+    "hasReview": false,
+    "highlights": [],
+    "needsTranscript": true,
+    "warnings": [
+      "no_written_review"
+    ]
   }
 }

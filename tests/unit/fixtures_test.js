@@ -282,6 +282,45 @@ module.exports = (test, assert) => {
           );
         }
       }
+
+      if (expected.review) {
+        const rev = Kupas.extractReview({ watch: w, comments: c, transcript: null });
+        const expRev = expected.review;
+        assert.equal(rev.hasReview, expRev.hasReview, `${id}: review hasReview`);
+        if (Array.isArray(expRev.highlights)) {
+          assert.deepEqual(
+            JSON.parse(
+              JSON.stringify(
+                rev.highlights.map((h) => ({ text: h.text, t: h.t, kind: h.detail?.kind }))
+              )
+            ),
+            expRev.highlights,
+            `${id}: review highlights`
+          );
+        }
+        if (typeof expRev.chapters_count === "number") {
+          assert.equal(rev.chapters.length, expRev.chapters_count, `${id}: review chapters count`);
+        }
+        if (typeof expRev.notes_count === "number") {
+          assert.equal(rev.notes.length, expRev.notes_count, `${id}: review notes count`);
+        }
+        if (expRev.notes_first_source !== undefined) {
+          assert.equal(rev.notes[0]?.source, expRev.notes_first_source, `${id}: review notes first source`);
+        }
+        if (expRev.notes_first_likes !== undefined) {
+          assert.equal(rev.notes[0]?.detail?.likes, expRev.notes_first_likes, `${id}: review notes first likes`);
+        }
+        if (typeof expRev.needsTranscript === "boolean") {
+          assert.equal(rev.needsTranscript, expRev.needsTranscript, `${id}: review needsTranscript`);
+        }
+        if (Array.isArray(expRev.warnings)) {
+          assert.deepEqual(
+            JSON.parse(JSON.stringify(rev.warnings)),
+            expRev.warnings,
+            `${id}: review warnings`
+          );
+        }
+      }
     });
   }
 };

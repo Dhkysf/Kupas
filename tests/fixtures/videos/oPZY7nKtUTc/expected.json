@@ -40,5 +40,19 @@
   },
   "list": {
     "hasList": false
+  },
+  "review": {
+    "hasReview": true,
+    "highlights": [
+      {
+        "text": "Kesimpulan buat Itel A300",
+        "t": 1760,
+        "kind": "verdict"
+      }
+    ],
+    "chapters_count": 17,
+    "notes_count": 0,
+    "needsTranscript": true,
+    "warnings": []
   }
 }
