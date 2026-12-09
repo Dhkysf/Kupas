@@ -2,10 +2,12 @@
 
 ## Current state
 
-- **Phase:** P05 complete — Recipe mode (`src/core/recipe.js`, Recipe tab, transcript fallback, Copy switch).
-- **Next:** P06 — List mode (`src/core/list.js`, List tab).
+- **Phase:** P06 complete — List mode (`src/core/list.js`, List tab, warnings, viewer candidates, Copy switch).
+- **Next:** P07 — Review mode (`src/core/review.js`, Review tab).
 
 ## Done
+
+- P06 (List mode): added `Kupas.LEXICON.listTitleWords` (`src/core/lexicon.js`), `Kupas.extractList` + `Kupas.listToText` (`src/core/list.js`), `List` tab + warnings + collapsed viewer candidates + Copy switch (`src/panel/panel.js`, `panel.css.js`, EN/ID locales), `list_test.js`, and `list` expectations in `fixtures_test.js` + all 10 `expected.json` files.
 
 - P05 (Recipe mode): added `Kupas.LEXICON.ingredientHeaders` (`src/core/lexicon.js`), `Kupas.extractRecipe` + `Kupas.recipeToText` (`src/core/recipe.js`), `Recipe` tab + transcript fallback + Copy switch (`src/panel/panel.js`, `panel.css.js`, EN/ID locales), `tools/preview.html` cooking transcript sample lines, `recipe_test.js`, and `recipe` expectations in `fixtures_test.js` + all 10 `expected.json` files.
 
@@ -29,13 +31,15 @@
 - [x] P04 Overview core logic + transcript reader fixes
 - [x] P04b Panel framework (tabs, Overview rendering, click-to-seek, Copy)
 - [x] P05 Recipe mode
-- [ ] P06 List mode
+- [x] P06 List mode
 - [ ] P07 Review mode
 - [ ] P08 Classifier + polish
 - [ ] P09 Audit + fixes
 - [ ] P10 Release v0.1.0
 
 ## Open manual checks (owner)
+
+- P06 (Chrome, then Edge): Reload → refresh YouTube → List tab on `n1j8vqOqcYg` (20 games + Intro/Bonus apart), `0QqQwvTf1vY` (ranks without names, rank 6 missing, disagreement warning, open the viewer list), `xYnJFR-GE0w` (42 games from a viewer comment, click `0:14` → jumps), `QxUnueSg1Rs` (price chapters + viewer phone list), and one recipe video ("No list found") → Copy on Cnext → paste into Notepad.
 
 - P05 (Chrome, then Edge): Reload → refresh YouTube → Recipe tab on `LCx46_E4th0` (4 groups + 7 steps), `5zHFg0F1_Ao` (3 groups + chapter outline, click a step time → jumps), `PzSHErWPv1M` (9 ingredients, then "Load transcript" → spoken steps appear), and one non-recipe video (honest "no recipe" line) → Copy on Rudy → paste into Notepad.
 - P04b (Chrome, then Edge): Reload → refresh YouTube → `5zHFg0F1_Ao` (5 chapters once, inline clickable timestamps in Description, separate-row toggles, single-line ellipsis on removed lines, Copy → Notepad) → `RcakhQN0lOM` (links-only notice, removed lines toggle, Load transcript + seek) → `0QqQwvTf1vY` (pinned creator note + Data tab).

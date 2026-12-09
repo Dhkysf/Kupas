@@ -39,10 +39,13 @@ Keep the remaining lines in order with `t` = first timestamp on the line (or `nu
 - **Fallbacks & warnings:** when no written steps: (a) chapters (`steps_not_written`); (b) loaded transcript segments matching a unit or `LEXICON.cookingVerbs`, max 20, sorted by time (`steps_from_transcript`); (c) nothing → `steps_not_written` + `needsTranscript: true`. Ingredients may fall back to `comment_pinned` / `comment_creator` when the description has none. `hasRecipe = totalIngredients >= 3 || writtenSteps.length > 0`. `Kupas.recipeToText(recipe, labels)` formats Ingredients + Steps for Copy.
 
 ## List
-- **Priority:** creator chapters with names → description timestamp list → pinned/creator comment list → viewer comment with the most likes that has a timestamp list or a numbered list of ≥ 5 → chapters without names.
-- **Rank without name:** chapter titles like `Nomor 10`, `Number 10`, `No. 10`, `#10`, `Top 10` → item `{ rank: 10, text: null }`, shown as "name not written" + jump button.
-- Non-ranked chapters (`Intro`, `Pendahuluan`, `Bonus`, `Honorable mentions`, `Sebutan terhormat`, `Outro`, `Kesimpulan`) stay in the list but are not numbered.
-- **Warnings:** a rank gap (10…1 without 6) → `rank_missing`; the number in the title (`10 Film`, `42 Game`, `20 Scariest`) differs from the items found → `count_mismatch`; two sources give different names for the same rank → `sources_disagree`, show both. Never merge sources silently.
+- **Creator-first priority → `primary`:** (a) creator/auto chapters with names; (b) description timestamp list when `!overview.navDuplicates`; (c) pinned/creator comment list (≥ 3 lines with rank prefix or seekable timestamp); (d) rank-only chapters (`Nomor 10`, `Number 10`, `No. 10`, `#10`, `Top 10` → `{ text: null, detail: { rank, raw } }`, UI shows "name not written").
+- **Viewer lists** (non-pinned, non-creator comments): ≥ 5 lines each with a seekable timestamp or written number prefix (`1.`, `1)`, `#1`, `# 1`); header/footer lines skipped; highest `likes` (`parseCount`) wins. Becomes `primary` only when no creator source exists; otherwise goes to `candidates` (never mixed into creator data). `detail.likes` is always set.
+- **Non-ranked chapters** (`LEXICON.nonRankedChapters`: `Intro`, `Pendahuluan`, `Bonus`, `Honorable Mentions`, `Sebutan terhormat`, `Outro`, `Kesimpulan`) go to `nonRanked` in time order, never numbered.
+- **Notes:** pinned/creator comments not used as `primary` that mention ranks (`🎬 number 6: ...`) go to `notes` with their written rank.
+- **No invented ranks:** `detail.rank` is set only when the creator/commenter wrote a rank; otherwise `null`.
+- **Warnings:** `rank_missing` when written ranks have a gap; `count_mismatch` when `titleCount` (number ≥ 3 at title start or after `top`) differs from `primary.items.length` AND no `rank_missing` explains it; `sources_disagree` when a note or candidate gives a non-containing name for the same written rank.
+- **`hasList`:** `(titleCount !== null || LEXICON.listTitleWords in title)` AND `primary.items.length >= 3`. `Kupas.listToText(list, labels)` formats warnings, primary, non-ranked, notes, and candidates for Copy.
 
 ## Review
 - **Navigation:** all chapters, with the ones matching review keywords pinned on top and highlighted: kesimpulan, minus, kekurangan, kelebihan, plus, nilai, worth it, sayangnya, verdict, conclusion, pros, cons, final thoughts, should you buy.

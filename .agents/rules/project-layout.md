@@ -26,7 +26,7 @@ src/
     text.js                 formatTime, parseTimestamp, findTimestamps, parseTimestampList, cleanDescription
     overview.js             isSeekable, buildOverview, overviewToText
     recipe.js               extractRecipe, recipeToText
-    list.js                 (P06)
+    list.js                 extractList, listToText
     review.js               (P07)
     classify.js             (P08)
   content/
