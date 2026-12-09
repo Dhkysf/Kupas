@@ -160,4 +160,13 @@ module.exports = (test, assert) => {
       }
     }
   });
+
+  test("repo: panel.css.js enforces [hidden] { display: none !important }", () => {
+    const cssText = fs.readFileSync(path.join(ROOT, "src", "panel", "panel.css.js"), "utf8");
+    assert.match(
+      cssText,
+      /\[hidden\]\s*\{[^}]*display\s*:\s*none\s*!important/i,
+      "Expected [hidden] { display: none !important } in src/panel/panel.css.js"
+    );
+  });
 };

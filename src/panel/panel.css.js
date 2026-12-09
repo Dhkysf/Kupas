@@ -4,6 +4,10 @@
   const Kupas = (globalThis.Kupas = globalThis.Kupas || {});
 
   Kupas.panelCss = `
+[hidden] {
+  display: none !important;
+}
+
 :host {
   all: initial;
   position: fixed;
