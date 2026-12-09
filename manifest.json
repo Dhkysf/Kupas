@@ -41,6 +41,7 @@
         "src/core/classify.js",
         "src/content/fetch.js",
         "src/content/transcript.js",
+        "src/content/settings.js",
         "src/content/main.js",
         "src/panel/panel.css.js",
         "src/panel/panel.js"

@@ -24,13 +24,17 @@
   let statusEl = null;
   let copyBtn = null;
   let refreshBtn = null;
+  let settingsBtn = null;
   let closeBtn = null;
   let previousFocus = null;
   let themeObserver = null;
   let currentOnRefresh = null;
   let currentState = null;
+  let lastRenderState = null;
   let activeTabId = "overview";
   let autoSelectedTabId = null;
+  let settingsOpen = false;
+  let currentSettings = { defaultTab: "auto", debug: false };
 
   function t(key, subs) {
     try {
@@ -270,12 +274,20 @@
       if (typeof currentOnRefresh === "function") currentOnRefresh();
     });
 
+    settingsBtn = makeEl("button", "kupas-icon-btn", "\u2699");
+    settingsBtn.type = "button";
+    settingsBtn.setAttribute("aria-label", t("settings_open"));
+    settingsBtn.addEventListener("click", () => {
+      if (settingsOpen) closeSettings();
+      else openSettings();
+    });
+
     closeBtn = makeEl("button", "kupas-icon-btn", "\u00D7");
     closeBtn.type = "button";
     closeBtn.setAttribute("aria-label", t("panel_close"));
     closeBtn.addEventListener("click", close);
 
-    actions.append(copyBtn, refreshBtn, closeBtn);
+    actions.append(copyBtn, refreshBtn, settingsBtn, closeBtn);
     header.append(title, actions);
 
     videoBarEl = makeEl("div", "kupas-video-bar");
@@ -312,7 +324,8 @@
 
   function onKeyDown(e) {
     if (e.key === "Escape" && isOpen()) {
-      close();
+      if (settingsOpen) closeSettings();
+      else close();
     }
   }
 
@@ -940,17 +953,26 @@
     return false;
   }
 
+  function getVisibleTabs() {
+    return currentSettings.debug ? TABS : TABS.filter((tab) => tab.id !== "data");
+  }
+
   function renderTabs(state) {
     tabsEl.replaceChildren();
     bodyEl.replaceChildren();
+
+    const visibleTabs = getVisibleTabs();
+    if (!visibleTabs.some((tab) => tab.id === activeTabId)) {
+      activeTabId = "overview";
+    }
 
     const tabBtns = [];
     const tabPanels = [];
 
     function selectTab(nextId, moveFocus) {
       activeTabId = nextId;
-      for (let i = 0; i < TABS.length; i += 1) {
-        const selected = TABS[i].id === nextId;
+      for (let i = 0; i < visibleTabs.length; i += 1) {
+        const selected = visibleTabs[i].id === nextId;
         tabBtns[i].setAttribute("aria-selected", String(selected));
         tabBtns[i].tabIndex = selected ? 0 : -1;
         tabPanels[i].hidden = !selected;
@@ -958,8 +980,8 @@
       }
     }
 
-    for (let i = 0; i < TABS.length; i += 1) {
-      const def = TABS[i];
+    for (let i = 0; i < visibleTabs.length; i += 1) {
+      const def = visibleTabs[i];
       const selected = def.id === activeTabId;
       const muted = isTabMuted(def.id, state.analysis);
 
@@ -982,13 +1004,13 @@
       btn.addEventListener("click", () => selectTab(def.id, false));
       btn.addEventListener("keydown", (e) => {
         let nextIdx = -1;
-        if (e.key === "ArrowRight") nextIdx = (i + 1) % TABS.length;
-        else if (e.key === "ArrowLeft") nextIdx = (i - 1 + TABS.length) % TABS.length;
+        if (e.key === "ArrowRight") nextIdx = (i + 1) % visibleTabs.length;
+        else if (e.key === "ArrowLeft") nextIdx = (i - 1 + visibleTabs.length) % visibleTabs.length;
         else if (e.key === "Home") nextIdx = 0;
-        else if (e.key === "End") nextIdx = TABS.length - 1;
+        else if (e.key === "End") nextIdx = visibleTabs.length - 1;
         if (nextIdx >= 0) {
           e.preventDefault();
-          selectTab(TABS[nextIdx].id, true);
+          selectTab(visibleTabs[nextIdx].id, true);
         }
       });
       tabBtns.push(btn);
@@ -1006,18 +1028,159 @@
     }
   }
 
+  let settingsSelectEl = null;
+  let settingsDebugEl = null;
+
+  function renderSettingsView() {
+    bodyEl.replaceChildren();
+    tabsEl.hidden = true;
+    videoBarEl.hidden = true;
+    copyBtn.disabled = true;
+    refreshBtn.disabled = true;
+    statusEl.textContent = "";
+
+    const bar = makeEl("div", "kupas-settings-bar");
+    const backBtn = makeEl("button", "kupas-btn", `\u2190 ${t("settings_back")}`);
+    backBtn.type = "button";
+    backBtn.addEventListener("click", closeSettings);
+    const heading = makeEl("h3", "kupas-settings-heading", t("settings_title"));
+    heading.tabIndex = -1;
+    bar.append(backBtn, heading);
+    bodyEl.appendChild(bar);
+
+    const tabField = makeEl("div", "kupas-field");
+    const selectId = "kupas-setting-default-tab";
+    const tabLabel = makeEl("label", "kupas-field-label", t("settings_open_on"));
+    tabLabel.setAttribute("for", selectId);
+    const select = makeEl("select", "kupas-select");
+    select.id = selectId;
+    const options = [
+      { value: "auto", label: t("settings_tab_auto") },
+      { value: "overview", label: t("panel_tab_overview") },
+      { value: "recipe", label: t("panel_tab_recipe") },
+      { value: "list", label: t("panel_tab_list") },
+      { value: "review", label: t("panel_tab_review") }
+    ];
+    for (const opt of options) {
+      const o = makeEl("option", "", opt.label);
+      o.value = opt.value;
+      select.appendChild(o);
+    }
+    select.value = currentSettings.defaultTab;
+    select.addEventListener("change", async () => {
+      if (typeof Kupas.setSettings === "function") {
+        currentSettings = await Kupas.setSettings({ defaultTab: select.value });
+      }
+      statusEl.textContent = t("settings_saved");
+    });
+    settingsSelectEl = select;
+    tabField.append(tabLabel, select);
+    bodyEl.appendChild(tabField);
+
+    const debugField = makeEl("div", "kupas-field");
+    const checkRow = makeEl("label", "kupas-check-row");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = Boolean(currentSettings.debug);
+    check.addEventListener("change", async () => {
+      if (typeof Kupas.setSettings === "function") {
+        currentSettings = await Kupas.setSettings({ debug: check.checked });
+      }
+      statusEl.textContent = t("settings_saved");
+    });
+    settingsDebugEl = check;
+    checkRow.append(check, makeEl("span", "", t("settings_debug")));
+    debugField.appendChild(checkRow);
+    bodyEl.appendChild(debugField);
+
+    const about = makeEl("div", "kupas-settings-about");
+    let version = "0.0.1";
+    try {
+      version = (chrome.runtime && chrome.runtime.getManifest && chrome.runtime.getManifest().version) || version;
+    } catch {
+      // Ignore if manifest is unavailable.
+    }
+    about.appendChild(makeEl("p", "kupas-meta", t("settings_about_version", [version])));
+    about.appendChild(makeEl("p", "kupas-meta", t("settings_about_no_ai")));
+    about.appendChild(makeEl("p", "kupas-meta", t("settings_about_shortcut")));
+    bodyEl.appendChild(about);
+
+    heading.focus();
+  }
+
+  function openSettings() {
+    ensureHost();
+    settingsOpen = true;
+    renderSettingsView();
+  }
+
+  function closeSettings() {
+    if (!settingsOpen) return;
+    settingsOpen = false;
+    settingsSelectEl = null;
+    settingsDebugEl = null;
+    if (lastRenderState) {
+      const next =
+        lastRenderState.status === "data"
+          ? { ...lastRenderState, preserveTab: true }
+          : lastRenderState;
+      render(next);
+    } else {
+      bodyEl.replaceChildren();
+    }
+    if (settingsBtn) settingsBtn.focus();
+  }
+
+  function setSettings(next) {
+    if (!next || typeof next !== "object") return;
+    currentSettings = {
+      defaultTab: next.defaultTab || "auto",
+      debug: next.debug === true
+    };
+    if (settingsOpen) {
+      if (settingsSelectEl) settingsSelectEl.value = currentSettings.defaultTab;
+      if (settingsDebugEl) settingsDebugEl.checked = currentSettings.debug;
+      return;
+    }
+    if (isOpen() && currentState) {
+      if (!currentSettings.debug && activeTabId === "data") {
+        activeTabId = "overview";
+      }
+      renderTabs(currentState);
+    }
+  }
+
   function render(state) {
     try {
       ensureHost();
       syncTheme();
-      bodyEl.replaceChildren();
-      tabsEl.replaceChildren();
-      tabsEl.hidden = true;
-      videoBarEl.hidden = true;
+      lastRenderState = state;
       currentOnRefresh = state && typeof state.onRefresh === "function" ? state.onRefresh : null;
 
       const status = state && state.status ? state.status : state && state.error ? "error" : "empty";
       currentState = status === "data" && state && state.watch ? state : null;
+
+      if (status === "data" && state && state.watch) {
+        state.analysis = state.analysis || computeAnalysis(state.watch, state.comments, state.transcript || null);
+        if (!state.preserveTab) {
+          if (currentSettings.defaultTab === "auto") {
+            activeTabId = state.analysis.classify.tab;
+            autoSelectedTabId = state.analysis.classify.tab;
+          } else {
+            activeTabId = currentSettings.defaultTab;
+            autoSelectedTabId = null;
+          }
+        }
+      }
+
+      if (settingsOpen) {
+        return;
+      }
+
+      bodyEl.replaceChildren();
+      tabsEl.replaceChildren();
+      tabsEl.hidden = true;
+      videoBarEl.hidden = true;
       copyBtn.disabled = !currentState;
       refreshBtn.disabled = status === "loading" || !state || !state.videoId;
 
@@ -1046,11 +1209,6 @@
       }
 
       if (status === "data" && state && state.watch) {
-        state.analysis = state.analysis || computeAnalysis(state.watch, state.comments, state.transcript || null);
-        if (!state.preserveTab) {
-          activeTabId = state.analysis.classify.tab;
-          autoSelectedTabId = state.analysis.classify.tab;
-        }
         statusEl.textContent = t("panel_loaded");
         const titleText = state.watch.title || t("debug_unknown");
         const channelText = state.watch.channel || t("debug_unknown");
@@ -1086,6 +1244,7 @@
   function close() {
     try {
       if (!isOpen()) return;
+      settingsOpen = false;
       delete host.dataset.open;
       if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === "function") {
         previousFocus.focus();
@@ -1108,5 +1267,5 @@
     }
   }
 
-  Kupas.panel = { toggle, render, close, isOpen };
+  Kupas.panel = { toggle, render, close, isOpen, setSettings };
 })();

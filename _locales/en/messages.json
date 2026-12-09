@@ -382,5 +382,45 @@
   "review_kind_pros": {
     "message": "pros",
     "description": "Chip label for pros review highlights and hits."
+  },
+  "settings_open": {
+    "message": "Settings",
+    "description": "Accessible label for the settings gear button in the drawer header."
+  },
+  "settings_title": {
+    "message": "Settings",
+    "description": "Heading for the settings view inside the drawer."
+  },
+  "settings_back": {
+    "message": "Back",
+    "description": "Button label to return from the settings view."
+  },
+  "settings_open_on": {
+    "message": "Open on",
+    "description": "Label for the default tab setting."
+  },
+  "settings_tab_auto": {
+    "message": "Auto (recommended)",
+    "description": "Option label for automatic default tab selection."
+  },
+  "settings_debug": {
+    "message": "Show raw data tab (debug)",
+    "description": "Checkbox label to show the raw Data tab and debug logging."
+  },
+  "settings_saved": {
+    "message": "Saved",
+    "description": "Status announcement when a setting is saved."
+  },
+  "settings_about_version": {
+    "message": "Kupas v$1",
+    "description": "Version line in the settings About section."
+  },
+  "settings_about_no_ai": {
+    "message": "No AI, no API key — Kupas only reads what is already on the page.",
+    "description": "Privacy/architecture note in the settings About section."
+  },
+  "settings_about_shortcut": {
+    "message": "Change shortcut at chrome://extensions/shortcuts",
+    "description": "Hint telling the user where to change the extension keyboard shortcut."
   }
 }

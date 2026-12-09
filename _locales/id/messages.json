@@ -382,5 +382,45 @@
   "review_kind_pros": {
     "message": "kelebihan",
     "description": "Chip label for pros review highlights and hits."
+  },
+  "settings_open": {
+    "message": "Pengaturan",
+    "description": "Accessible label for the settings gear button in the drawer header."
+  },
+  "settings_title": {
+    "message": "Pengaturan",
+    "description": "Heading for the settings view inside the drawer."
+  },
+  "settings_back": {
+    "message": "Kembali",
+    "description": "Button label to return from the settings view."
+  },
+  "settings_open_on": {
+    "message": "Buka di",
+    "description": "Label for the default tab setting."
+  },
+  "settings_tab_auto": {
+    "message": "Otomatis (disarankan)",
+    "description": "Option label for automatic default tab selection."
+  },
+  "settings_debug": {
+    "message": "Tampilkan tab data mentah (debug)",
+    "description": "Checkbox label to show the raw Data tab and debug logging."
+  },
+  "settings_saved": {
+    "message": "Tersimpan",
+    "description": "Status announcement when a setting is saved."
+  },
+  "settings_about_version": {
+    "message": "Kupas v$1",
+    "description": "Version line in the settings About section."
+  },
+  "settings_about_no_ai": {
+    "message": "Tanpa AI, tanpa API key — Kupas hanya membaca data yang sudah ada di halaman.",
+    "description": "Privacy/architecture note in the settings About section."
+  },
+  "settings_about_shortcut": {
+    "message": "Ubah pintasan di chrome://extensions/shortcuts",
+    "description": "Hint telling the user where to change the extension keyboard shortcut."
   }
 }

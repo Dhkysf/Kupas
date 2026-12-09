@@ -13,16 +13,36 @@
   const realFetch = globalThis.fetch.bind(globalThis);
   const tokenToVideo = new Map();
   let messages = {};
+  let manifestData = { version: "0.0.1" };
   const listeners = [];
+  const storageData = {};
+  const storageListeners = [];
 
-  const ready = realFetch(`../_locales/${lang}/messages.json`)
-    .then((res) => (res.ok ? res.json() : {}))
-    .then((data) => {
-      messages = data || {};
-    })
-    .catch(() => {
-      messages = {};
-    });
+  const settingsParam = params.get("settings");
+  if (settingsParam) {
+    try {
+      storageData["kupas.settings"] = JSON.parse(settingsParam);
+    } catch {
+      // Ignore invalid ?settings= JSON.
+    }
+  }
+
+  const ready = Promise.all([
+    realFetch(`../_locales/${lang}/messages.json`)
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data) => {
+        messages = data || {};
+      })
+      .catch(() => {
+        messages = {};
+      }),
+    realFetch("../manifest.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.version) manifestData = data;
+      })
+      .catch(() => {})
+  ]);
 
   function waitDelay(signal) {
     if (delayMs <= 0) return Promise.resolve();
@@ -131,8 +151,36 @@
         return msg.replace(/\$(\d+)/g, (_, n) => (list[Number(n) - 1] ?? ""));
       }
     },
+    storage: {
+      sync: {
+        async get(key) {
+          if (typeof key === "string") {
+            return Object.hasOwn(storageData, key) ? { [key]: storageData[key] } : {};
+          }
+          return { ...storageData };
+        },
+        async set(obj) {
+          const changes = {};
+          for (const [k, v] of Object.entries(obj || {})) {
+            changes[k] = { oldValue: storageData[k], newValue: v };
+            storageData[k] = v;
+          }
+          for (const fn of storageListeners) {
+            fn(changes, "sync");
+          }
+        }
+      },
+      onChanged: {
+        addListener(fn) {
+          if (typeof fn === "function") storageListeners.push(fn);
+        }
+      }
+    },
     runtime: {
       id: "kupas-preview",
+      getManifest() {
+        return manifestData;
+      },
       onMessage: {
         addListener(fn) {
           if (typeof fn === "function") listeners.push(fn);

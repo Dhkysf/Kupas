@@ -30,6 +30,7 @@ module.exports = (test, assert) => {
     const forbidden = /\b(innerHTML|outerHTML|insertAdjacentHTML|eval)\b|\bnew\s+Function\b/;
     const fetchRe = /\bfetch\s*\(/;
     const clickRe = /\.click\s*\(/;
+    const storageRe = /\bchrome\.storage\b/;
     const straySelectorRe = /\.(?:querySelector|querySelectorAll|closest|matches)\s*\(\s*["'`]/;
     const urlRe = /https?:\/\/([^\s"'`<>)]+)/g;
 
@@ -39,6 +40,9 @@ module.exports = (test, assert) => {
       assert.ok(!forbidden.test(text), `Forbidden API found in ${rel}`);
       if (rel !== "src/content/fetch.js") {
         assert.ok(!fetchRe.test(text), `fetch() is only allowed in src/content/fetch.js, found in ${rel}`);
+      }
+      if (rel !== "src/content/settings.js") {
+        assert.ok(!storageRe.test(text), `chrome.storage is only allowed in src/content/settings.js, found in ${rel}`);
       }
       if (rel !== "src/content/transcript.js") {
         assert.ok(!clickRe.test(text), `.click() is only allowed in src/content/transcript.js, found in ${rel}`);

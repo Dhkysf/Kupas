@@ -35,11 +35,17 @@
     const seq = ++requestSeq;
     Kupas.panel.render({ status: "loading", videoId, onRefresh: handleRefresh });
 
-    Kupas.loadVideo(videoId, options).then(
-      (res) => {
+    Promise.all([
+      Kupas.loadVideo(videoId, options),
+      typeof Kupas.getSettings === "function" ? Kupas.getSettings() : Promise.resolve(null)
+    ]).then(
+      ([res, settings]) => {
         try {
           if (!alive() || seq !== requestSeq || videoId !== currentVideoId) return;
           if (!Kupas.panel || !Kupas.panel.isOpen()) return;
+          if (settings && typeof Kupas.panel.setSettings === "function") {
+            Kupas.panel.setSettings(settings);
+          }
           if (!res || !res.ok) {
             Kupas.panel.render({
               status: "error",
@@ -62,11 +68,13 @@
             onRefresh: handleRefresh,
             onLoadTranscript: () => handleLoadTranscript(videoId, seq)
           });
-        } catch {
+        } catch (err) {
+          if (typeof Kupas.log === "function") Kupas.log("render error", err);
           safeRenderError();
         }
       },
-      () => {
+      (err) => {
+        if (typeof Kupas.log === "function") Kupas.log("loadVideo error", err);
         if (alive() && seq === requestSeq && videoId === currentVideoId) {
           safeRenderError();
         }
@@ -90,7 +98,8 @@
       if (!alive() || !Kupas.panel || !Kupas.panel.isOpen()) return;
       currentVideoId = readVideoId();
       loadCurrent({ refresh: true });
-    } catch {
+    } catch (err) {
+      if (typeof Kupas.log === "function") Kupas.log("refresh error", err);
       safeRenderError();
     }
   }
@@ -105,7 +114,8 @@
       if (Kupas.panel && Kupas.panel.isOpen()) {
         loadCurrent({ refresh: false });
       }
-    } catch {
+    } catch (err) {
+      if (typeof Kupas.log === "function") Kupas.log("navigate error", err);
       safeRenderError();
     }
   }
@@ -130,7 +140,8 @@
 
       Kupas.panel.toggle({ status: "loading", videoId: currentVideoId, onRefresh: handleRefresh });
       loadCurrent({ refresh: false });
-    } catch {
+    } catch (err) {
+      if (typeof Kupas.log === "function") Kupas.log("toggle error", err);
       safeRenderError();
     }
   }
@@ -138,6 +149,20 @@
   try {
     if (!alive()) return;
     currentVideoId = readVideoId();
+    if (typeof Kupas.getSettings === "function") {
+      Kupas.getSettings().then((s) => {
+        if (Kupas.panel && typeof Kupas.panel.setSettings === "function") {
+          Kupas.panel.setSettings(s);
+        }
+      });
+    }
+    if (typeof Kupas.onSettingsChanged === "function") {
+      Kupas.onSettingsChanged((s) => {
+        if (Kupas.panel && typeof Kupas.panel.setSettings === "function") {
+          Kupas.panel.setSettings(s);
+        }
+      });
+    }
     document.addEventListener("yt-navigate-finish", onNavigate);
     window.addEventListener("popstate", onNavigate);
     chrome.runtime.onMessage.addListener(onMessage);
