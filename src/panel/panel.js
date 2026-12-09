@@ -386,6 +386,10 @@
     const len = watch.lengthSeconds;
     const overview = state.analysis.overview;
 
+    if (watch.playability && watch.playability !== "OK") {
+      container.appendChild(makeEl("p", "kupas-notice", t("overview_restricted")));
+    }
+
     if (overview.warnings.includes("description_only_links")) {
       container.appendChild(makeEl("p", "kupas-notice", t("overview_warn_links_only")));
     }

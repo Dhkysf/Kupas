@@ -458,5 +458,9 @@
   "why_email": {
     "message": "email",
     "description": "Reason chip for a removed description line."
+  },
+  "overview_restricted": {
+    "message": "YouTube limits this video (age, membership, or region), so some data may be missing.",
+    "description": "Notice shown on Overview when YouTube playabilityStatus is not OK."
   }
 }

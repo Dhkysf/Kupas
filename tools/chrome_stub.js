@@ -6,6 +6,7 @@
   const initialVideoId = params.get("v") || "0QqQwvTf1vY";
   const delayMs = Math.max(0, Number(params.get("delay")) || 0);
   const failMode = params.get("fail") || "";
+  const playabilityParam = params.get("playability");
   let failWatchUsed = false;
   let failCommentsUsed = false;
   let fakeUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(initialVideoId)}`;
@@ -85,10 +86,13 @@
         ?.continuationCommand?.token;
     if (token) tokenToVideo.set(token, videoId);
 
+    const pr = Object.assign({}, watchData.playerResponse || {});
+    if (playabilityParam) pr.playabilityStatus = { status: playabilityParam };
+
     return [
       "<!DOCTYPE html><html><head></head><body>",
       `<script>ytcfg.set(${JSON.stringify(ytcfgBlock)});</script>`,
-      `<script>var ytInitialPlayerResponse = ${JSON.stringify(watchData.playerResponse || {})};</script>`,
+      `<script>var ytInitialPlayerResponse = ${JSON.stringify(pr)};</script>`,
       `<script>var ytInitialData = ${JSON.stringify(watchData.initialData || {})};</script>`,
       "</body></html>"
     ].join("\n");
