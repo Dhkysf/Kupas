@@ -301,4 +301,96 @@ module.exports = (test, assert) => {
     assert.equal(r2.comments.reason, "no_comments");
     assert.equal(noComWatchCalls, 1);
   });
+
+  test("fetch: cache caps at 30 videos and evicts the oldest", async () => {
+    const watchCounts = new Map();
+    const Kupas = loadWithContent(["src/content/fetch.js"], {
+      fetch: async (url) => {
+        const m = url.match(/v=([A-Za-z0-9_-]{11})/);
+        if (m) {
+          watchCounts.set(m[1], (watchCounts.get(m[1]) || 0) + 1);
+          return okText(makeWatchHtml(m[1], { withComments: false }));
+        }
+        return okJson({});
+      }
+    });
+
+    const idOf = (i) => `vid${String(i).padStart(8, "0")}`;
+    for (let i = 1; i <= 30; i += 1) {
+      const res = await Kupas.loadVideo(idOf(i));
+      assert.equal(res.ok, true);
+    }
+    await Kupas.loadVideo(idOf(31));
+    await Kupas.loadVideo(idOf(2));
+    assert.equal(watchCounts.get(idOf(2)), 1);
+
+    await Kupas.loadVideo(idOf(1));
+    assert.equal(watchCounts.get(idOf(1)), 2);
+  });
+
+  test("fetch: reading a cached entry moves it to newest (LRU)", async () => {
+    const watchCounts = new Map();
+    const Kupas = loadWithContent(["src/content/fetch.js"], {
+      fetch: async (url) => {
+        const m = url.match(/v=([A-Za-z0-9_-]{11})/);
+        if (m) {
+          watchCounts.set(m[1], (watchCounts.get(m[1]) || 0) + 1);
+          return okText(makeWatchHtml(m[1], { withComments: false }));
+        }
+        return okJson({});
+      }
+    });
+
+    const idOf = (i) => `lru${String(i).padStart(8, "0")}`;
+    for (let i = 1; i <= 30; i += 1) {
+      await Kupas.loadVideo(idOf(i));
+    }
+    await Kupas.loadVideo(idOf(1));
+    await Kupas.loadVideo(idOf(31));
+
+    await Kupas.loadVideo(idOf(1));
+    assert.equal(watchCounts.get(idOf(1)), 1);
+
+    await Kupas.loadVideo(idOf(2));
+    assert.equal(watchCounts.get(idOf(2)), 2);
+  });
+
+  test("fetch: in-flight entry is not evicted when cache fills", async () => {
+    const watchCounts = new Map();
+    let releaseFirst = null;
+    const firstReady = new Promise((resolve) => {
+      releaseFirst = resolve;
+    });
+
+    const Kupas = loadWithContent(["src/content/fetch.js"], {
+      fetch: async (url) => {
+        const m = url.match(/v=([A-Za-z0-9_-]{11})/);
+        if (m) {
+          const id = m[1];
+          watchCounts.set(id, (watchCounts.get(id) || 0) + 1);
+          if (id === "flt00000001") {
+            await firstReady;
+          }
+          return okText(makeWatchHtml(id, { withComments: false }));
+        }
+        return okJson({});
+      }
+    });
+
+    const idOf = (i) => `flt${String(i).padStart(8, "0")}`;
+    const p1a = Kupas.loadVideo(idOf(1));
+    for (let i = 2; i <= 31; i += 1) {
+      await Kupas.loadVideo(idOf(i));
+    }
+    const p1b = Kupas.loadVideo(idOf(1));
+    assert.equal(watchCounts.get(idOf(1)), 1);
+
+    releaseFirst();
+    const [r1a, r1b] = await Promise.all([p1a, p1b]);
+    assert.equal(r1a.ok, true);
+    assert.equal(r1b.ok, true);
+
+    await Kupas.loadVideo(idOf(2));
+    assert.equal(watchCounts.get(idOf(2)), 2);
+  });
 };

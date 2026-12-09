@@ -28,8 +28,25 @@
   const SCROLL_STEP_MS = 180;
   const CHIP_RE = /\b(transcript|transkrip)\b/i;
 
+  const MAX_CACHE = 30;
   const cache = new Map();
   const inFlight = new Map();
+
+  function cacheGet(videoId) {
+    if (!videoId || !cache.has(videoId)) return null;
+    const val = cache.get(videoId);
+    cache.delete(videoId);
+    cache.set(videoId, val);
+    return val;
+  }
+
+  function cacheSet(videoId, val) {
+    cache.delete(videoId);
+    cache.set(videoId, val);
+    while (cache.size > MAX_CACHE) {
+      cache.delete(cache.keys().next().value);
+    }
+  }
 
   function findVisible(selector, root) {
     const els = [...(root || document).querySelectorAll(selector)];
@@ -258,7 +275,7 @@
       if (segments.length === 0) return { ok: false, reason: "no_rows" };
 
       const result = { ok: true, segments, layout: found.layout, truncated };
-      cache.set(videoId, result);
+      cacheSet(videoId, result);
       return result;
     } finally {
       const sameVideo = currentPageVideoId() === videoId;
@@ -293,15 +310,16 @@
   }
 
   Kupas.getCachedTranscript = function getCachedTranscript(videoId) {
-    return (videoId && cache.get(videoId)) || null;
+    return cacheGet(videoId);
   };
 
   Kupas.readTranscript = function readTranscript(videoId) {
     if (!videoId || currentPageVideoId() !== videoId) {
       return Promise.resolve({ ok: false, reason: "video_changed" });
     }
-    if (cache.has(videoId)) {
-      return Promise.resolve(cache.get(videoId));
+    const cached = cacheGet(videoId);
+    if (cached) {
+      return Promise.resolve(cached);
     }
     if (inFlight.has(videoId)) {
       return inFlight.get(videoId);

@@ -5,7 +5,23 @@
   const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
   const TIMEOUT_MS = 15000;
   const TRANSIENT_COMMENT_REASONS = new Set(["network", "timeout", "blocked"]);
+  const MAX_CACHE = 30;
   const cache = new Map();
+  const inFlight = new Set();
+
+  function trimCache() {
+    if (cache.size <= MAX_CACHE) return;
+    for (const [key, val] of cache) {
+      if (cache.size <= MAX_CACHE) break;
+      if (!inFlight.has(val)) cache.delete(key);
+    }
+  }
+
+  function touchCache(videoId, promise) {
+    cache.delete(videoId);
+    cache.set(videoId, promise);
+    trimCache();
+  }
 
   function shouldCache(res) {
     if (!res || !res.ok) return false;
@@ -142,17 +158,25 @@
     }
     const refresh = Boolean(options && options.refresh);
     if (!refresh && cache.has(videoId)) {
-      return cache.get(videoId);
+      const hit = cache.get(videoId);
+      touchCache(videoId, hit);
+      return hit;
     }
 
-    const promise = performLoad(videoId).then((res) => {
-      if (!shouldCache(res) && cache.get(videoId) === promise) {
-        cache.delete(videoId);
-      }
-      return res;
-    });
+    const promise = performLoad(videoId)
+      .then((res) => {
+        if (!shouldCache(res) && cache.get(videoId) === promise) {
+          cache.delete(videoId);
+        }
+        return res;
+      })
+      .finally(() => {
+        inFlight.delete(promise);
+        trimCache();
+      });
 
-    cache.set(videoId, promise);
+    inFlight.add(promise);
+    touchCache(videoId, promise);
     return promise;
   };
 })();
