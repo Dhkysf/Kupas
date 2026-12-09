@@ -2,10 +2,12 @@
 
 ## Current state
 
-- **Phase:** P07 complete — Review mode (`src/core/review.js`, Review tab, transcript keyword search, Copy switch).
-- **Next:** P08 — Classifier + polish (default tab, empty states, settings, keyboard shortcut).
+- **Phase:** P07b + P08 complete — Classifier, muted empty tabs, debug-gated Data tab, and Settings view.
+- **Next:** P09 — Audit + fixes.
 
 ## Done
+
+- P08 (Classifier + polish): added `Kupas.classifyVideo` (`src/core/classify.js`) + `classify_test.js` + `classify.tab` expectations on all 10 fixtures; computed overview/extractors once per video (and on transcript load); auto-selected default tab (or fixed `defaultTab` from settings) with screen-reader `auto` hint; muted empty tabs (`Nothing found for this video`, still clickable); added `src/content/settings.js` (`chrome.storage.sync` key `kupas.settings`, `Kupas.log` gated by `debug`), in-drawer Settings view (gear button, Back button, focus management, About), debug-gated Data tab, `tools/chrome_stub.js` storage/manifest/`?settings=` stubs, and `settings_test.js` + `repo_check_test.js` storage check. Confirmed description-collapse fix live 2026-12-10 after reloading the extension and the YouTube tab.
 
 - P07 follow-up (Review transcript hits): changed `buildTranscriptHits` (`src/core/review.js`) to emit one hit per matching segment with its own `t` and `text` (no clustering/joining) and `before`/`after` context only from non-hit neighbours (`null` otherwise); removed noisy `kurang` from `reviewCons` (`src/core/lexicon.js`); updated `review_test.js`, `.agents/rules/extraction-heuristics.md`, and `.agents/rules/testing.md`.
 - P07 (Review mode): split `Kupas.LEXICON.reviewKeywords` into `reviewVerdict`, `reviewCons`, and `reviewPros` with optional `-nya`/`nya` suffix matching in `compileWordList` (`src/core/lexicon.js`), added `Kupas.extractReview` + `Kupas.reviewToText` (`src/core/review.js`), added `Review` tab + kind chips + transcript search with context + collapsed all-chapters + Copy switch (`src/panel/panel.js`, `panel.css.js`, EN/ID locales), `tools/preview.html` review transcript sample lines, `review_test.js`, and `review` expectations in `fixtures_test.js` + all 10 `expected.json` files.
@@ -36,11 +38,14 @@
 - [x] P05 Recipe mode
 - [x] P06 List mode
 - [x] P07 Review mode
-- [ ] P08 Classifier + polish
+- [x] P08 Classifier + polish
 - [ ] P09 Audit + fixes
 - [ ] P10 Release v0.1.0
 
 ## Open manual checks (owner)
+
+- **Tip:** After every update: Reload Kupas at `chrome://extensions`, then refresh the YouTube tab.
+- P08 (Chrome, then Edge): Reload Kupas → refresh YouTube → open `LCx46_E4th0` (opens on Recipe), click a top-N video in the sidebar (opens on List), `8FE9HxKxeWY` (Review), `RcakhQN0lOM` (Overview) → gear → "Open on: Overview" → next video opens on Overview → set back to Auto → turn on "Show raw data tab" → Data tab appears → turn it off → gone → close and reopen Chrome → settings are kept.
 
 - P07 (Chrome, then Edge): Reload → refresh YouTube → Review tab on `8FE9HxKxeWY` (`Kesimpulan`, `Kekurangan ARM`, `Minus` at the top; click `Minus` → jumps to `12:55`), `oPZY7nKtUTc` (`Kesimpulan`; then Search transcript), `RcakhQN0lOM` (pinned note; Search transcript → lines with context, click one → jumps) → Copy on okemudin → paste into Notepad.
 
@@ -53,7 +58,7 @@
 
 ## Known issues
 
-- Live (2026-12-10, Chrome): after Load transcript the description stays expanded on `LCx46_E4th0` even after P04c — deferred by the owner; next step is a read-only console check of whether the transcript button was already visible (so Kupas never expanded) or YouTube re-expands it.
+- None currently open (description-collapse on `LCx46_E4th0` fixed in P04c — confirmed live 2026-12-10 after reloading the extension and the YouTube tab).
 
 ## Backlog (not in v0.1)
 

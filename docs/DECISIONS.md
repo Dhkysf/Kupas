@@ -49,7 +49,7 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 ## ADR-10: Interface languages English + Indonesian
 - **Decision:** `chrome.i18n` with `_locales/en` (default) and `_locales/id`; the browser language decides. Extraction keyword lists cover both languages.
 - **Why:** Public users + the owner's mostly Indonesian/English videos.
-- **Status:** Accepted by the owner.
+- **Status:** Accepted by the owner. UI language follows the browser (`chrome.i18n` cannot switch at runtime, so no language setting is added).
 
 ## ADR-11: Comments — first page only in v0.1
 - **Decision:** Read only the first page of top comments (about 20).
@@ -60,3 +60,8 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 - **Why:** Owner's live test on 2026-12-10 (logged in, Chrome, 4 videos) showed both direct methods are dead for an extension: `timedtext` (`&fmt=json3`) returned HTTP 200 with 0 bytes, and `youtubei/v1/get_transcript` returned HTTP 400 both with and without credentials.
 - **Rejected:** `timedtext` json3 (0 bytes), `youtubei/v1/get_transcript` (HTTP 400; faking/generating YouTube tokens is out of bounds).
 - **Consequences:** User-triggered only (ADR-07), brief UI change when Kupas opens/closes YouTube's panel, and breaks if YouTube redesigns its panel DOM — all selectors live in one `SELECTORS` constant in `src/content/transcript.js` (update via `fix-extraction` skill). Amends ADR-06.
+
+## ADR-13: Default tab from extractor results
+- **Decision:** `Kupas.classifyVideo` (`src/core/classify.js`) picks the default tab from the three extractor outputs (`recipe`, `list`, `review`) rather than a separate title-keyword heuristic. Scores: `recipe = hasRecipe ? 2 + (written steps ? 1 : 0) : 0`, `list = hasList ? 2 + (titleCount !== null ? 1 : 0) : 0`, `review = hasReview ? 2 + (verdict highlight ? 1 : 0) : 0`. Highest wins; ties break `recipe > list > review`; all zero → `overview`.
+- **Why:** Reuses the exact extractor signals, avoids a second keyword system drifting out of sync, and stays deterministic and testable offline.
+- **Consequences:** A video with no written chapters/description/comments (like `RcakhQN0lOM` before transcript load) honestly defaults to `overview`. Users can override the default tab in Settings (`kupas.settings`).

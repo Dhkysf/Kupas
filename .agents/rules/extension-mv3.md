@@ -29,12 +29,13 @@ description: Manifest V3, permissions, toolbar/shortcut, YouTube SPA navigation,
 ## Seeking and copying
 - Click on a timestamp (only when `Kupas.isSeekable(t, lengthSeconds)` is true): `const v = document.querySelector("#movie_player video") || document.querySelector("video"); v.currentTime = t;` Do not call `play()`/`pause()`. Announce `Jumped to m:ss` (or `Could not find the video player` if missing).
 - Item row component (`makeItemRow`): `[m:ss button] text [source chip]`, reused across Overview sections.
-- Tabs: `role="tablist"` / `role="tab"` / `role="tabpanel"` with `aria-selected`, `aria-controls`, roving `tabIndex`, and `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard navigation.
+- Tabs: `role="tablist"` / `role="tab"` / `role="tabpanel"` with `aria-selected`, `aria-controls`, roving `tabIndex`, and `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard navigation. Empty tabs stay clickable and are muted (`title` + `aria-description`). The `Data` tab is hidden unless `debug` is enabled in settings.
+- Settings: `src/content/settings.js` stores `{ defaultTab: "auto", debug: false }` under `chrome.storage.sync` key `kupas.settings` (validated on read, live `onChanged` updates). A gear button in the header opens the in-drawer Settings view (Back button, focus moves to heading on open and back to gear on close).
 - Copy uses `navigator.clipboard.writeText` with plain text: header (`title`, `channel`, `https://www.youtube.com/watch?v=<id>`) + `Kupas.overviewToText` (one item per line, `m:ss` timestamps, source labels in brackets; transcript included only if loaded). Show a short `"Copied"` / `"Copy failed"` status.
 
 ## Safety
 - Build every node with `createElement` + `textContent`. Links from page data are shown as text, not clickable, in v0.1.
-- Every entry point (`toggle`, navigation handler, fetch chain) is wrapped in `try/catch`; on error the drawer shows an error state with a "Refresh" button. Log with the prefix `[Kupas]` only when the `debug` setting is on.
+- Every entry point (`toggle`, navigation handler, fetch chain) is wrapped in `try/catch`; on error the drawer shows an error state with a "Refresh" button. Log with the prefix `[Kupas]` via `Kupas.log` only when the `debug` setting is on.
 
 ## i18n
 - `chrome.i18n.getMessage(key, substitutions)`; keys are `snake_case`, grouped by prefix (`panel_`, `recipe_`, `list_`, `review_`, `source_`, `error_`, `debug_`).

@@ -55,5 +55,9 @@ Keep the remaining lines in order with `t` = first timestamp on the line (or `nu
 - **Status & Copy:** `needsTranscript` = no transcript loaded; `hasReview = highlights.length >= 1 || transcriptHits.length >= 3`; warning `no_written_review` when `highlights.length === 0`. `Kupas.reviewToText(review, labels)` formats highlights, transcript hits, and notes. Never build pros/cons lists from viewer comments or invent text.
 
 ## Classifier
-- Score each type from the title, description, and chapters: recipe (resep, recipe, cara membuat, how to make, + ingredient lines), list (`^\d+ ` / `top \d+` / `\d+ (game|film|hp|...)` in the title, ranked chapters, rekomendasi), review (review, ulasan, unboxing, vs, worth it, kesimpulan chapter).
-- All tabs are always available; the drawer opens on the highest score. Tie or all zero → Overview (chapters + cleaned description).
+- `Kupas.classifyVideo({ recipe, list, review })` (`src/core/classify.js`) reuses the extractor results (no second keyword system):
+  - `recipe = hasRecipe ? 2 + (written steps from description ? 1 : 0) : 0`
+  - `list = hasList ? 2 + (titleCount !== null ? 1 : 0) : 0`
+  - `review = hasReview ? 2 + (highlights include a verdict ? 1 : 0) : 0`
+- Highest score wins; ties break `recipe > list > review`; all zero → `overview`.
+- All tabs stay available and clickable; empty tabs are muted with `"Nothing found for this video"`.

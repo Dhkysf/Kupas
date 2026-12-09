@@ -80,7 +80,7 @@ Prompts may be split (P05b, …) if a step grows. Each prompt updates `docs/PROG
 | 6 | `xYnJFR-GE0w` FrostyBlox — 42 Roblox games | List | 42 items from the viewer timestamp comment, labelled "viewer comment" |
 | 7 | `QxUnueSg1Rs` GadgetIn — HP recommendations | List | Price-range chapters + phone names from the top comment, labelled; creator's typo "2 - 1.5 Juta" shown as written |
 | 8 | `oPZY7nKtUTc` GadgetIn — Itel A300+ review | Review | Jump buttons, "Kesimpulan" highlighted first; transcript keyword hits |
-| 9 | `RcakhQN0lOM` GTID — Skyworth monitor review | Review | Description is only links → "nothing written"; transcript keyword hits only |
+| 9 | `RcakhQN0lOM` GTID — Skyworth monitor review | Review (opens on Overview) | Description is only links → "nothing written"; no chapters and no transcript before the user asks, so it opens on Overview by default; transcript keyword hits on demand |
 | 10 | `8FE9HxKxeWY` okemudin — ASUS ProArt P16 review | Review | "Minus", "Kekurangan ARM", "Kesimpulan" highlighted; transcript keyword hits |
 
 ## 8. Risks

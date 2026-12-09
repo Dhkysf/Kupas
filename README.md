@@ -1,6 +1,6 @@
 # Kupas
 
-> **Status:** Early development (`v0.0.1`). Right now this is the working extension skeleton (empty right-side drawer). Extraction modes (Recipe, List, Review, Overview) come in later milestones.
+> **Status:** Feature-complete (`v0.0.1`, P08). Extraction modes (Recipe, List, Review, Overview), auto tab selection, and Settings are working. Audit & release packaging come next.
 
 Kupas is a Chrome and Edge extension that turns a YouTube video into tidy notes (recipes, top lists, review navigation) using **only data already on the page**.
 
@@ -19,6 +19,16 @@ Kupas is a Chrome and Edge extension that turns a YouTube video into tidy notes 
 2. Turn on **Developer mode** (left sidebar or top toggle).
 3. Click **Load unpacked** and select this `Kupas` folder.
 4. Pin **Kupas** to the toolbar if needed.
+
+## How it works
+
+Kupas opens on the best-matching tab automatically:
+- **Recipe** — ingredients (grouped) + steps.
+- **List** — ranked/numbered items with jump-to-time buttons.
+- **Review** — jump to verdict, pros, and cons, plus transcript keyword hits.
+- **Overview** — chapters, creator notes, and cleaned description.
+
+Click the **Settings** gear in the drawer header to choose a fixed default tab or show the raw `Data` tab.
 
 ## Usage
 

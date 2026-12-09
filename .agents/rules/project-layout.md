@@ -28,10 +28,11 @@ src/
     recipe.js               extractRecipe, recipeToText
     list.js                 extractList, listToText
     review.js               extractReview, reviewToText
-    classify.js             (P08)
+    classify.js             classifyVideo (default tab from extractor results)
   content/
     fetch.js                watch page + comments requests + per-video cache
     transcript.js           reads YouTube's transcript panel on user click + getCachedTranscript
+    settings.js             chrome.storage.sync settings (kupas.settings) + debug-gated Kupas.log
     main.js                 video ID, YouTube navigation, toggle handling
   panel/
     panel.js                Shadow DOM drawer, tabs, items, seek, copy
@@ -57,7 +58,7 @@ AGENTS.md  README.md  LICENSE  PRIVACY.md (P10)  .gitignore
 ## Content-script load order (`manifest.json`)
 1. `src/core/ns.js`
 2. other `src/core/*.js` (dependency order: `lexicon`, `numbers`, `text`, `pagedata`, `youtube`, `comments`, `transcript`, `overview`, `recipe`, `list`, `review`, `classify`)
-3. `src/content/fetch.js`, `src/content/transcript.js`, `src/content/main.js`
+3. `src/content/fetch.js`, `src/content/transcript.js`, `src/content/settings.js`, `src/content/main.js`
 4. `src/panel/panel.css.js`, `src/panel/panel.js`
 
 `tools/preview.html` loads the same files in the same order (tests check it matches the manifest).
