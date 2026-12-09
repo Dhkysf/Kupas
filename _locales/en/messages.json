@@ -23,6 +23,22 @@
     "message": "Refresh video data",
     "description": "Accessible label for the drawer refresh button."
   },
+  "panel_copy": {
+    "message": "Copy",
+    "description": "Button label to copy the overview as plain text."
+  },
+  "panel_copy_label": {
+    "message": "Copy overview as plain text",
+    "description": "Accessible label for the copy button."
+  },
+  "panel_copied": {
+    "message": "Copied",
+    "description": "Status announcement after copying overview text."
+  },
+  "panel_copy_failed": {
+    "message": "Copy failed",
+    "description": "Status announcement when copying to clipboard fails."
+  },
   "panel_retry": {
     "message": "Retry",
     "description": "Button label to retry loading video data after an error."

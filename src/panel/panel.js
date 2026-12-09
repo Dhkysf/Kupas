@@ -22,11 +22,13 @@
   let tabsEl = null;
   let bodyEl = null;
   let statusEl = null;
+  let copyBtn = null;
   let refreshBtn = null;
   let closeBtn = null;
   let previousFocus = null;
   let themeObserver = null;
   let currentOnRefresh = null;
+  let currentState = null;
   let activeTabId = "overview";
   let lastVideoId = null;
 
@@ -149,6 +151,33 @@
     return li;
   }
 
+  async function handleCopy() {
+    if (!currentState || !currentState.watch) return;
+    try {
+      const overview = Kupas.buildOverview({
+        watch: currentState.watch,
+        comments: currentState.comments,
+        transcript: currentState.transcript || null
+      });
+      const labels = {};
+      for (const [src, key] of Object.entries(SOURCE_KEYS)) {
+        labels[src] = t(key);
+      }
+      const videoUrl = currentState.videoId
+        ? `https://www.youtube.com/watch?v=${currentState.videoId}`
+        : "";
+      const header = [currentState.watch.title, currentState.watch.channel, videoUrl]
+        .filter(Boolean)
+        .join("\n");
+      const body = Kupas.overviewToText(overview, labels);
+      const text = [header, body].filter(Boolean).join("\n\n");
+      await navigator.clipboard.writeText(text);
+      if (statusEl) statusEl.textContent = t("panel_copied");
+    } catch {
+      if (statusEl) statusEl.textContent = t("panel_copy_failed");
+    }
+  }
+
   function ensureHost() {
     if (host && host.isConnected) return;
     host = document.createElement("div");
@@ -168,6 +197,12 @@
     const title = makeEl("h2", "kupas-title", t("panel_title"));
 
     const actions = makeEl("div", "kupas-actions");
+    copyBtn = makeEl("button", "kupas-copy-btn", t("panel_copy"));
+    copyBtn.type = "button";
+    copyBtn.setAttribute("aria-label", t("panel_copy_label"));
+    copyBtn.disabled = true;
+    copyBtn.addEventListener("click", handleCopy);
+
     refreshBtn = makeEl("button", "kupas-icon-btn", "\u21BB");
     refreshBtn.type = "button";
     refreshBtn.setAttribute("aria-label", t("panel_refresh"));
@@ -180,7 +215,7 @@
     closeBtn.setAttribute("aria-label", t("panel_close"));
     closeBtn.addEventListener("click", close);
 
-    actions.append(refreshBtn, closeBtn);
+    actions.append(copyBtn, refreshBtn, closeBtn);
     header.append(title, actions);
 
     videoBarEl = makeEl("div", "kupas-video-bar");
@@ -569,6 +604,8 @@
       }
 
       const status = state && state.status ? state.status : state && state.error ? "error" : "empty";
+      currentState = status === "data" && state && state.watch ? state : null;
+      copyBtn.disabled = !currentState;
       refreshBtn.disabled = status === "loading" || !state || !state.videoId;
 
       if (status === "loading") {

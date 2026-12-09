@@ -109,7 +109,29 @@
   cursor: default;
 }
 
+.kupas-copy-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kupas-copy-btn:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.kupas-copy-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .kupas-icon-btn:focus-visible,
+.kupas-copy-btn:focus-visible,
 .kupas-btn:focus-visible,
 .kupas-link-btn:focus-visible,
 .kupas-tab:focus-visible,

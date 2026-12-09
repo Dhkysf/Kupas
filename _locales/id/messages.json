@@ -23,6 +23,22 @@
     "message": "Muat ulang data video",
     "description": "Accessible label for the drawer refresh button."
   },
+  "panel_copy": {
+    "message": "Salin",
+    "description": "Button label to copy the overview as plain text."
+  },
+  "panel_copy_label": {
+    "message": "Salin ringkasan sebagai teks biasa",
+    "description": "Accessible label for the copy button."
+  },
+  "panel_copied": {
+    "message": "Disalin",
+    "description": "Status announcement after copying overview text."
+  },
+  "panel_copy_failed": {
+    "message": "Gagal menyalin",
+    "description": "Status announcement when copying to clipboard fails."
+  },
   "panel_retry": {
     "message": "Coba lagi",
     "description": "Button label to retry loading video data after an error."
