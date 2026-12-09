@@ -27,7 +27,10 @@
       "run_at": "document_idle",
       "js": [
         "src/core/ns.js",
+        "src/core/numbers.js",
+        "src/core/pagedata.js",
         "src/core/youtube.js",
+        "src/core/comments.js",
         "src/content/main.js",
         "src/panel/panel.css.js",
         "src/panel/panel.js"
