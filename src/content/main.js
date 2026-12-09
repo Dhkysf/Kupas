@@ -58,6 +58,7 @@
               typeof Kupas.getCachedTranscript === "function"
                 ? Kupas.getCachedTranscript(videoId)
                 : null,
+            preserveTab: Boolean(options && options.refresh),
             onRefresh: handleRefresh,
             onLoadTranscript: () => handleLoadTranscript(videoId, seq)
           });

@@ -87,6 +87,14 @@
     "message": "Data",
     "description": "Label for the raw Data tab."
   },
+  "panel_tab_nothing_found": {
+    "message": "Nothing found for this video",
+    "description": "Tooltip and accessible description for tabs whose extractor found nothing."
+  },
+  "panel_tab_auto_hint": {
+    "message": "auto",
+    "description": "Screen-reader hint appended to the automatically selected tab."
+  },
   "panel_jump_to": {
     "message": "Jump to $1",
     "description": "Accessible label for a timestamp jump button."

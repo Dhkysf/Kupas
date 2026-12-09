@@ -194,6 +194,29 @@
   border-bottom-color: var(--focus);
 }
 
+.kupas-tab.is-muted {
+  font-weight: 400;
+  opacity: 0.78;
+}
+
+.kupas-tab.is-muted:hover,
+.kupas-tab.is-muted[aria-selected="true"] {
+  font-weight: 600;
+  opacity: 1;
+}
+
+.kupas-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .kupas-status {
   margin: 0;
   padding: 6px 16px;
