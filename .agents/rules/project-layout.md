@@ -23,13 +23,13 @@ src/
     pagedata.js             find + decode ytInitialData / player response / ytcfg
     comments.js             comment entities, pinned, creator, likes
     transcript.js           transcript parsing           (P03)
-    text.js                 noise filter, timestamps     (P04)
+    text.js                 formatTime (noise filter, timestamps in P04)
     recipe.js               (P05)
     list.js                 (P06)
     review.js               (P07)
     classify.js             (P08)
   content/
-    fetch.js                watch page, comments, transcript requests + per-video cache (P02/P03)
+    fetch.js                watch page, comments, transcript requests + per-video cache (P02b/P03)
     main.js                 video ID, YouTube navigation, toggle handling
   panel/
     panel.js                Shadow DOM drawer, tabs, items, seek, copy

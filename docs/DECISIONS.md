@@ -26,7 +26,7 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 - **Decision:** On panel open, the content script fetches `https://www.youtube.com/watch?v=<id>` (same origin) and parses `ytInitialData` / `ytInitialPlayerResponse` from the HTML; comments via `youtubei/v1/next`.
 - **Why:** Content scripts run in an isolated world and cannot read page variables; after in-app navigation the page's initial data is stale. The same parser works on saved fixtures in Node.
 - **Rejected:** MAIN-world script injection (more moving parts); scraping the rendered DOM (changes often, lazy-loaded).
-- **Status:** To be confirmed on the owner's browser in P02.
+- **Status:** Implemented in P02b; confirmed on the owner's browser: pending.
 
 ## ADR-06: Drawer panel inside the page (Shadow DOM), opened from the toolbar
 - **Decision:** A fixed right-side drawer in a Shadow DOM, toggled by the toolbar button or a keyboard shortcut. No button injected into YouTube's own UI in v0.1.
@@ -34,7 +34,7 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 - **Rejected:** Popup (closes), `chrome.sidePanel` (separate page, cannot seek directly, Edge differences).
 
 ## ADR-07: On-demand, polite requests
-- **Decision:** Requests only when the panel opens or the user presses Refresh: 1 watch page + 1 comments page + 1 transcript per video, cached per video ID for the tab's life, at most 1 retry.
+- **Decision:** Requests only when the panel opens or the user presses Refresh: 1 watch page + 1 comments page + 1 transcript per video, cached per video ID for the tab's life, at most 1 retry (plus a single `credentials: "omit"` retry on comments HTTP 401/403).
 - **Why:** Avoid looking like a scraper, keep YouTube fast, and respect the "no background activity" promise.
 
 ## ADR-08: Minimal permissions

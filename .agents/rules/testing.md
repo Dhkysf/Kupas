@@ -13,7 +13,7 @@ description: Unit test rules: zero-dependency runner, offline fixtures with expe
 - No throwaway scripts in the repo; use a temp folder.
 
 ## Loading code in Node
-- `tests/helpers/harness.js` loads `src/core/*.js` in manifest order into a `vm` context with a fake `globalThis.Kupas` and returns it. `src/core/` must not touch `document`, `window`, or `chrome`; the harness fails the test if it does.
+- `tests/helpers/harness.js` loads `src/core/*.js` in manifest order into a `vm` context with a fake `globalThis.Kupas` and returns it. `src/core/` must not touch `document`, `window`, or `chrome`; the harness fails the test if it does. `loadWithContent(extraRelPaths, globals)` loads `src/core/*.js` plus content scripts (e.g. `src/content/fetch.js`) with injected globals like `fetch`.
 
 ## Fixtures (ADR-09)
 - `tests/fixtures/videos/<videoId>/`:
@@ -33,4 +33,6 @@ Keep this list current when adding a test file.
 - `youtube_test.js`: `videoIdFromUrl` and `parseWatch` (creator chapters, `auto_chapter` fallback, `LOGIN_REQUIRED` fallback, bad input).
 - `comments_test.js`: `parseComments` (pinned, creator, viewer, likes/replies, order, no PII, `no_comments`, `parse_error`).
 - `fixtures_test.js`: runs `parseWatch` + `parseComments` on every folder in `tests/fixtures/videos/` against `expected.json`.
-- `repo_check_test.js`: no `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`eval`/`new Function` in `src/`; no `http(s)://` hosts other than `www.youtube.com` in `src/`; no local paths or emails in tracked text files; manifest permissions exactly `storage` + the YouTube host; every `manifest.json` script exists; every `__MSG_` key and every `getMessage("...")` key exists in both locales; both locales have the same keys; fixtures within size limits, anonymised, and `ytcfg` redacted.
+- `text_test.js`: `formatTime` on seconds, hours, and null/invalid inputs.
+- `fetch_test.js`: `loadVideo` caching, `refresh`, failed-load non-caching, `mismatch`, comments 403 `omit` retry, network retry, timeout, and comments-failure isolation.
+- `repo_check_test.js`: no `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`eval`/`new Function` in `src/`; no `fetch(` outside `src/content/fetch.js`; no `http(s)://` hosts other than `www.youtube.com` in `src/`; no local paths or emails in tracked text files; manifest permissions exactly `storage` + the YouTube host; every `manifest.json` script exists; every `__MSG_` key and every `getMessage("...")` key exists in both locales; both locales have the same keys; fixtures within size limits, anonymised, and `ytcfg` redacted.

@@ -42,5 +42,5 @@ Prefer a manual track in the video's language over `asr`. Record the chosen meth
 - Text helpers: `simpleText`, `runs[].text`, `content` — one helper `textOf(node)` in `src/core/`.
 
 ## Requests (ADR-07)
-- Only after the drawer opens or Refresh is pressed. One watch page + one comments page + one transcript per video, cached per video ID for the tab's life. At most one retry, only on a network error.
+- Only after the drawer opens or Refresh is pressed. One watch page + one comments page + one transcript per video, cached per video ID for the tab's life. At most one retry on a network error, or one retry with `credentials: "omit"` on comments HTTP 401/403.
 - No requests to any host other than `www.youtube.com`.
