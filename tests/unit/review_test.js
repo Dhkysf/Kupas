@@ -62,47 +62,70 @@ module.exports = (test, assert) => {
     assert.equal(res.chapters.length, 5);
   });
 
-  test("extractReview: transcript hits include before/after context and merge overlapping windows", () => {
+  test("extractReview: keeps one transcript hit per matching segment with non-hit context only", () => {
     const Kupas = loadCore();
     const res = Kupas.extractReview({
       watch: { title: "Monitor", lengthSeconds: 300, chapters: [] },
       transcript: [
-        { text: "Halo semua", t: 0 },
-        { text: "Nah minusnya panel agak mantul", t: 10 },
-        { text: "dan juga kurang terang di luar", t: 15 },
-        { text: "kalau di dalam ruangan aman", t: 20 },
-        { text: "untuk pemakaian harian juga oke", t: 22 },
-        { text: "tapi untuk warna mantap banget", t: 25 },
-        { text: "jadi kesimpulannya worth it", t: 30 }
+        { text: "layarnya bagus", t: 5 },
+        { text: "tapi minusnya di speaker", t: 9 },
+        { text: "Itel A300+ dan chip+ kencang", t: 13 },
+        { text: "kesimpulannya worth it", t: 17 }
       ]
     });
     assert.equal(res.needsTranscript, false);
-    assert.equal(res.hasReview, false);
+    assert.equal(res.hasReview, true);
     assert.deepEqual(JSON.parse(JSON.stringify(res.warnings)), ["no_written_review"]);
-    assert.equal(res.transcriptHits.length, 2);
-    assert.deepEqual(JSON.parse(JSON.stringify(res.transcriptHits[0])), {
-      text: "Nah minusnya panel agak mantul dan juga kurang terang di luar",
+    assert.equal(res.transcriptHits.length, 3);
+    assert.deepEqual(JSON.parse(JSON.stringify(res.transcriptHits)), [
+      {
+        text: "layarnya bagus",
+        t: 5,
+        source: "transcript",
+        detail: { kind: "pros", context: { before: null, after: null } }
+      },
+      {
+        text: "tapi minusnya di speaker",
+        t: 9,
+        source: "transcript",
+        detail: { kind: "cons", context: { before: null, after: "Itel A300+ dan chip+ kencang" } }
+      },
+      {
+        text: "kesimpulannya worth it",
+        t: 17,
+        source: "transcript",
+        detail: { kind: "verdict", context: { before: "Itel A300+ dan chip+ kencang", after: null } }
+      }
+    ]);
+  });
+
+  test("extractReview: ignores kurang (e.g. kurang lebih) while keeping kekurangan/kekurangannya", () => {
+    const Kupas = loadCore();
+    const noHit = Kupas.extractReview({
+      watch: { title: "Review", lengthSeconds: 300, chapters: [] },
+      transcript: [
+        { text: "Halo semua", t: 0 },
+        { text: "kurang lebih 10 menit pemakaian", t: 10 },
+        { text: "Selesai", t: 20 }
+      ]
+    });
+    assert.equal(noHit.transcriptHits.length, 0);
+    assert.equal(noHit.hasReview, false);
+
+    const withHit = Kupas.extractReview({
+      watch: { title: "Review", lengthSeconds: 300, chapters: [] },
+      transcript: [
+        { text: "Pembuka", t: 0 },
+        { text: "kekurangannya di baterai", t: 10 },
+        { text: "Penutup", t: 20 }
+      ]
+    });
+    assert.equal(withHit.transcriptHits.length, 1);
+    assert.deepEqual(JSON.parse(JSON.stringify(withHit.transcriptHits[0])), {
+      text: "kekurangannya di baterai",
       t: 10,
       source: "transcript",
-      detail: {
-        kind: "cons",
-        context: {
-          before: "Halo semua",
-          after: "kalau di dalam ruangan aman"
-        }
-      }
-    });
-    assert.deepEqual(JSON.parse(JSON.stringify(res.transcriptHits[1])), {
-      text: "tapi untuk warna mantap banget jadi kesimpulannya worth it",
-      t: 25,
-      source: "transcript",
-      detail: {
-        kind: "verdict",
-        context: {
-          before: "untuk pemakaian harian juga oke",
-          after: null
-        }
-      }
+      detail: { kind: "cons", context: { before: "Pembuka", after: "Penutup" } }
     });
   });
 

@@ -57,36 +57,24 @@
 
   function buildTranscriptHits(segs, lengthSeconds) {
     if (!Array.isArray(segs) || segs.length === 0) return [];
-    const clusters = [];
+    const kinds = segs.map((s) => classifyKind(s.text));
+    let hits = [];
     for (let i = 0; i < segs.length; i += 1) {
-      const kind = classifyKind(segs[i].text);
+      const kind = kinds[i];
       if (!kind) continue;
-      const prev = clusters[clusters.length - 1];
-      if (prev && i <= prev.lastIdx + 2) {
-        prev.lastIdx = i;
-        if (KIND_ORDER[kind] < KIND_ORDER[prev.kind]) {
-          prev.kind = kind;
+      hits.push({
+        text: segs[i].text,
+        t: Kupas.isSeekable(segs[i].t, lengthSeconds) ? segs[i].t : null,
+        source: "transcript",
+        detail: {
+          kind,
+          context: {
+            before: i > 0 && !kinds[i - 1] ? segs[i - 1].text : null,
+            after: i < segs.length - 1 && !kinds[i + 1] ? segs[i + 1].text : null
+          }
         }
-      } else {
-        clusters.push({ firstIdx: i, lastIdx: i, kind });
-      }
+      });
     }
-
-    let hits = clusters.map((c) => ({
-      text: segs
-        .slice(c.firstIdx, c.lastIdx + 1)
-        .map((s) => s.text)
-        .join(" "),
-      t: Kupas.isSeekable(segs[c.firstIdx].t, lengthSeconds) ? segs[c.firstIdx].t : null,
-      source: "transcript",
-      detail: {
-        kind: c.kind,
-        context: {
-          before: c.firstIdx > 0 ? segs[c.firstIdx - 1].text : null,
-          after: c.lastIdx < segs.length - 1 ? segs[c.lastIdx + 1].text : null
-        }
-      }
-    }));
 
     if (hits.length > MAX_TRANSCRIPT_HITS) {
       hits.sort((a, b) => {

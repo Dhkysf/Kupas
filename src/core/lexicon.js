@@ -19,7 +19,6 @@
     "kekurangan",
     "cons",
     "sayangnya",
-    "kurang",
     "jelek",
     "kecewa",
     "mengecewakan",
