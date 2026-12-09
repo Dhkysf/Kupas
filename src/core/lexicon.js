@@ -3,6 +3,40 @@
 
   const Kupas = (globalThis.Kupas = globalThis.Kupas || {});
 
+  const reviewVerdict = Object.freeze([
+    "kesimpulan",
+    "verdict",
+    "conclusion",
+    "final thoughts",
+    "should you buy",
+    "worth it",
+    "layak beli",
+    "rekomendasi"
+  ]);
+
+  const reviewCons = Object.freeze([
+    "minus",
+    "kekurangan",
+    "cons",
+    "sayangnya",
+    "kurang",
+    "jelek",
+    "kecewa",
+    "mengecewakan",
+    "overprice",
+    "overpriced"
+  ]);
+
+  const reviewPros = Object.freeze([
+    "kelebihan",
+    "plus",
+    "pros",
+    "bagus",
+    "mantap"
+  ]);
+
+  const reviewKeywords = Object.freeze([...reviewVerdict, ...reviewCons, ...reviewPros]);
+
   Kupas.LEXICON = Object.freeze({
     urlMarkers: Object.freeze([".com/", ".link/", "s.shopee", "tokopedia", "invol.co", "linktr.ee"]),
     promoWords: Object.freeze([
@@ -123,22 +157,10 @@
       "ingredients",
       "for the"
     ]),
-    reviewKeywords: Object.freeze([
-      "kesimpulan",
-      "minus",
-      "kekurangan",
-      "kelebihan",
-      "plus",
-      "nilai",
-      "worth it",
-      "sayangnya",
-      "verdict",
-      "conclusion",
-      "pros",
-      "cons",
-      "final thoughts",
-      "should you buy"
-    ]),
+    reviewVerdict,
+    reviewCons,
+    reviewPros,
+    reviewKeywords,
     nonRankedChapters: Object.freeze([
       "intro",
       "pendahuluan",
@@ -163,8 +185,9 @@
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  Kupas.compileWordList = function compileWordList(phrases) {
+  Kupas.compileWordList = function compileWordList(phrases, options) {
     if (!Array.isArray(phrases) || phrases.length === 0) return /(?!)/;
+    const nya = Boolean(options && options.indonesianNya);
     const parts = [];
     for (const raw of phrases) {
       if (typeof raw !== "string") continue;
@@ -172,7 +195,9 @@
       if (!p) continue;
       let body = escapeRe(p).replace(/\s+/g, "\\s+").replace(/:$/, "\\s*:");
       if (/^[\p{L}\p{N}_]/u.test(p)) body = `(?<![\\p{L}\\p{N}_])${body}`;
-      if (/[\p{L}\p{N}_]$/u.test(p)) body = `${body}(?![\\p{L}\\p{N}_])`;
+      if (/[\p{L}\p{N}_]$/u.test(p)) {
+        body = nya ? `${body}(?:-?nya)?(?![\\p{L}\\p{N}_])` : `${body}(?![\\p{L}\\p{N}_])`;
+      }
       parts.push(body);
     }
     return parts.length > 0 ? new RegExp(parts.join("|"), "iu") : /(?!)/;

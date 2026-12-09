@@ -50,6 +50,16 @@ module.exports = (test, assert) => {
     assert.equal(re.test("2 buah belimbing"), false);
     assert.equal(re.test("Beli di toko"), true);
     assert.equal(re.test("Music : Marshmallow"), true);
+
+    assert.ok(Array.isArray(Kupas.LEXICON.reviewVerdict) && Kupas.LEXICON.reviewVerdict.includes("kesimpulan"));
+    assert.ok(Array.isArray(Kupas.LEXICON.reviewCons) && Kupas.LEXICON.reviewCons.includes("minus"));
+    assert.ok(Array.isArray(Kupas.LEXICON.reviewPros) && Kupas.LEXICON.reviewPros.includes("kelebihan"));
+    assert.ok(Array.isArray(Kupas.LEXICON.reviewKeywords) && Kupas.LEXICON.reviewKeywords.includes("kesimpulan"));
+    const nyaRe = Kupas.compileWordList(["minus", "plus"], { indonesianNya: true });
+    assert.equal(nyaRe.test("minusnya"), true);
+    assert.equal(nyaRe.test("minus-nya"), true);
+    assert.equal(nyaRe.test("A300+"), false);
+    assert.equal(nyaRe.test("chip+"), false);
   });
 
   test("findTimestamps: finds m:ss, mm:ss, h:mm:ss and ignores URLs, prices, and longer numbers", () => {
