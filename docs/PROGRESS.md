@@ -2,10 +2,12 @@
 
 ## Current state
 
-- **Phase:** P04 complete — pure Overview logic (`lexicon.js`, `text.js`, `overview.js`) + transcript reader state fixes.
-- **Next:** P04b — Panel framework (tabs, Overview rendering, click-to-seek, Copy button).
+- **Phase:** P04b complete — Panel framework (tabs, Overview rendering, click-to-seek, Copy button).
+- **Next:** P05 — Recipe mode (`src/core/recipe.js`, Recipe tab).
 
 ## Done
+
+- P04b (Panel framework): added `Kupas.isSeekable`, `nav`, and `navDuplicates` to `src/core/overview.js`; added `Kupas.getCachedTranscript` in `src/content/transcript.js` and passed cached transcript in `src/content/main.js`; turned `src/panel/panel.js` + `panel.css.js` into a tabbed drawer (`Overview` + `Data` with ARIA tabs and keyboard navigation, click-to-seek item rows, description/notes collapse + removed-lines toggle, 200-row paged transcript, and plain-text `Copy` button); updated EN/ID locales, `tools/preview.html` + `chrome_stub.js`, `overview_test.js`, `fixtures_test.js`, and all 10 `expected.json` files.
 
 - P04 (Overview core logic + transcript reader fixes): added `src/core/lexicon.js` (ID+EN whole-word lists + `compileWordList`), moved `parseTimestamp` to `src/core/text.js` and added `findTimestamps`, `parseTimestampList`, `cleanDescription`, added `src/core/overview.js` (`buildOverview`, `overviewToText`), fixed `src/content/transcript.js` (collapse description if Kupas expanded it, restore `scrollTop` on already-open panel, per-video `inFlight` map, updated `debug_transcript_note`), updated `overview_test.js`, `text_test.js`, `fixtures_test.js`, and all 10 `expected.json` files.
 - Live results (owner, Chrome, logged in, 2026-12-10): P02b = exactly 1 watch + 1 next request from `fetch.js` per opened video, HTTP 200, 20 comments; P03b = `RcakhQN0lOM` (17:49) 139 transcript segments, `n1j8vqOqcYg` (35:39) 327 segments; YouTube's transcript panel opens and closes behind the Kupas drawer, so the user does not see it.
@@ -23,7 +25,7 @@
 - [x] P02b Live fetch + debug view in panel
 - [x] P03 Transcript reader (ADR-12)
 - [x] P04 Overview core logic + transcript reader fixes
-- [ ] P04b Panel framework (tabs, Overview rendering, click-to-seek, Copy)
+- [x] P04b Panel framework (tabs, Overview rendering, click-to-seek, Copy)
 - [ ] P05 Recipe mode
 - [ ] P06 List mode
 - [ ] P07 Review mode
@@ -33,6 +35,7 @@
 
 ## Open manual checks (owner)
 
+- P04b (Chrome, then Edge): Reload → refresh YouTube → `5zHFg0F1_Ao` (5 chapters once, click `2:33 Nyambel` to seek, Copy → Notepad) → `RcakhQN0lOM` (links-only notice, removed lines toggle, Load transcript + seek) → `0QqQwvTf1vY` (pinned creator note + Data tab).
 - P04: Reload extension → refresh YouTube → `LCx46_E4th0` → note whether description is collapsed → "Load transcript" → description looks the same as before.
 - P02b/P03b: Edge and logged-out runs still open.
 

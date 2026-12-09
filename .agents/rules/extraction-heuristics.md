@@ -28,7 +28,8 @@ Keep the remaining lines in order with `t` = first timestamp on the line (or `nu
 ## Timestamps
 - Formats: `m:ss`, `mm:ss`, `h:mm:ss`. Line shapes: `0:45 Title`, `00:45 - Title`, `Title - 0:45`, `1. 0:14 - Neon nights`, `#3 Title (2:10)`.
 - A block counts as a timestamp list only with ≥ 3 timestamps in increasing order. Ignore single timestamps inside normal sentences.
-- Do not use a timestamp beyond the video length when the length is known.
+- Do not use a timestamp beyond the video length when the length is known. `Kupas.isSeekable(t, lengthSeconds)` returns `true` only for finite `t >= 0` that is `<= lengthSeconds` when `lengthSeconds` is known.
+- `buildOverview` returns `nav` (chapters when present, otherwise `timestampList`) and `navDuplicates` (`true` when chapters and `timestampList` have the same times).
 
 ## Recipe
 - **Ingredient line:** starts with a quantity (`2`, `1/2`, `½`, `1,5`, `2-3`, `-135 ml` → strip the leading dash) and/or contains a unit. Units ID: gr, g, gram, kg, ons, ml, l, liter, sdm, sdt, sendok, gelas, cangkir, butir, buah, biji, siung, ruas, lembar, batang, ekor, potong, bungkus, saset, sachet, secukupnya, sejumput. EN: g, kg, ml, l, cup(s), tbsp, tsp, oz, lb, pinch, clove(s), piece(s), slice(s), to taste.

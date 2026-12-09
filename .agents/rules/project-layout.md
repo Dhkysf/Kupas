@@ -24,14 +24,14 @@ src/
     comments.js             comment entities, pinned, creator, likes
     transcript.js           transcript normalization
     text.js                 formatTime, parseTimestamp, findTimestamps, parseTimestampList, cleanDescription
-    overview.js             buildOverview, overviewToText
+    overview.js             isSeekable, buildOverview, overviewToText
     recipe.js               (P05)
     list.js                 (P06)
     review.js               (P07)
     classify.js             (P08)
   content/
     fetch.js                watch page + comments requests + per-video cache
-    transcript.js           reads YouTube's transcript panel on user click
+    transcript.js           reads YouTube's transcript panel on user click + getCachedTranscript
     main.js                 video ID, YouTube navigation, toggle handling
   panel/
     panel.js                Shadow DOM drawer, tabs, items, seek, copy

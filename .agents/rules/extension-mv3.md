@@ -27,8 +27,10 @@ description: Manifest V3, permissions, toolbar/shortcut, YouTube SPA navigation,
 - Never change YouTube's own DOM besides adding the host element, except the ADR-12 transcript panel interaction (clicking YouTube's "Show transcript" / Transcript chip / panel close button only on user request, and restoring scroll + focus).
 
 ## Seeking and copying
-- Click on a timestamp: `const v = document.querySelector("#movie_player video") || document.querySelector("video"); v.currentTime = t;` Do not call `play()`/`pause()`.
-- Copy uses `navigator.clipboard.writeText` with plain text (one item per line, `m:ss` timestamps, source labels in brackets). Show a short "Copied" state.
+- Click on a timestamp (only when `Kupas.isSeekable(t, lengthSeconds)` is true): `const v = document.querySelector("#movie_player video") || document.querySelector("video"); v.currentTime = t;` Do not call `play()`/`pause()`. Announce `Jumped to m:ss` (or `Could not find the video player` if missing).
+- Item row component (`makeItemRow`): `[m:ss button] text [source chip]`, reused across Overview sections.
+- Tabs: `role="tablist"` / `role="tab"` / `role="tabpanel"` with `aria-selected`, `aria-controls`, roving `tabIndex`, and `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard navigation.
+- Copy uses `navigator.clipboard.writeText` with plain text: header (`title`, `channel`, `https://www.youtube.com/watch?v=<id>`) + `Kupas.overviewToText` (one item per line, `m:ss` timestamps, source labels in brackets; transcript included only if loaded). Show a short `"Copied"` / `"Copy failed"` status.
 
 ## Safety
 - Build every node with `createElement` + `textContent`. Links from page data are shown as text, not clickable, in v0.1.
