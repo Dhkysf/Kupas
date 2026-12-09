@@ -5,6 +5,8 @@
   "has_description": true,
   "comments": { "min_count": 20, "has_pinned": false, "creator_count": 1 },
   "overview": {
+    "nav": { "count": 0, "source": null, "first_t": null, "last_t": null },
+    "navDuplicates": false,
     "kept_includes": ["-135 ml Ultra Milk full cream", "- 75 Gr Gula pasir"],
     "kept_excludes": ["http", "@", "[email]", "Music", "Thank you"],
     "notes_count": 1,

@@ -101,6 +101,19 @@ module.exports = (test, assert) => {
             `${id}: overview warnings`
           );
         }
+        if (expOv.nav) {
+          assert.equal(ov.nav.length, expOv.nav.count, `${id}: nav count`);
+          assert.equal(ov.nav[0]?.source || null, expOv.nav.source, `${id}: nav source`);
+          assert.equal(ov.nav[0]?.t ?? null, expOv.nav.first_t, `${id}: nav first_t`);
+          assert.equal(
+            ov.nav.length > 0 ? ov.nav[ov.nav.length - 1].t : null,
+            expOv.nav.last_t,
+            `${id}: nav last_t`
+          );
+        }
+        if (typeof expOv.navDuplicates === "boolean") {
+          assert.equal(ov.navDuplicates, expOv.navDuplicates, `${id}: navDuplicates`);
+        }
       }
     });
   }

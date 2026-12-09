@@ -5,6 +5,8 @@
   "has_description": true,
   "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 },
   "overview": {
+    "nav": { "count": 13, "source": "chapter", "first_t": 0, "last_t": 1270 },
+    "navDuplicates": true,
     "timestamp_list": { "count": 13, "first": "Rekomendasi Oktober 2026!", "first_t": 0, "last": "20 Juta++", "last_t": 1270 },
     "notes_count": 0,
     "warnings": []

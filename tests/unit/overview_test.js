@@ -48,6 +48,56 @@ module.exports = (test, assert) => {
     ]);
     assert.deepEqual(ov.transcript, [{ text: "Hello world", t: 5, source: "transcript", detail: null }]);
     assert.deepEqual(ov.warnings, []);
+    assert.deepEqual(ov.nav, ov.chapters);
+    assert.equal(ov.navDuplicates, false);
+  });
+
+  test("buildOverview: sets navDuplicates when chapters and timestampList match, falls back to timestampList", () => {
+    const Kupas = loadCore();
+    const dup = plain(
+      Kupas.buildOverview({
+        watch: {
+          lengthSeconds: 120,
+          chapters: [
+            { t: 0, title: "Intro", source: "chapter" },
+            { t: 30, title: "Main", source: "chapter" },
+            { t: 60, title: "End", source: "chapter" }
+          ],
+          description: "0:00 Intro\n0:30 Main\n1:00 End"
+        }
+      })
+    );
+    assert.deepEqual(dup.nav, dup.chapters);
+    assert.equal(dup.navDuplicates, true);
+
+    const noChap = plain(
+      Kupas.buildOverview({
+        watch: {
+          lengthSeconds: 120,
+          chapters: [],
+          description: "0:00 Intro\n0:30 Main\n1:00 End"
+        }
+      })
+    );
+    assert.deepEqual(noChap.nav, noChap.timestampList);
+    assert.equal(noChap.navDuplicates, false);
+  });
+
+  test("isSeekable: checks finite non-negative t within lengthSeconds when known", () => {
+    const Kupas = loadCore();
+    assert.equal(Kupas.isSeekable(0, null), true);
+    assert.equal(Kupas.isSeekable(60, undefined), true);
+    assert.equal(Kupas.isSeekable(60, NaN), true);
+    assert.equal(Kupas.isSeekable(60, -1), true);
+    assert.equal(Kupas.isSeekable(0, 600), true);
+    assert.equal(Kupas.isSeekable(60, 600), true);
+    assert.equal(Kupas.isSeekable(600, 600), true);
+    assert.equal(Kupas.isSeekable(1140, 600), false);
+    assert.equal(Kupas.isSeekable(-1, 600), false);
+    assert.equal(Kupas.isSeekable(NaN, 600), false);
+    assert.equal(Kupas.isSeekable(Infinity, 600), false);
+    assert.equal(Kupas.isSeekable(null, 600), false);
+    assert.equal(Kupas.isSeekable("10", 600), false);
   });
 
   test("buildOverview: adds description_only_links warning and handles null/bad inputs", () => {
@@ -65,6 +115,8 @@ module.exports = (test, assert) => {
 
     const empty = plain(Kupas.buildOverview(null));
     assert.deepEqual(empty.chapters, []);
+    assert.deepEqual(empty.nav, []);
+    assert.equal(empty.navDuplicates, false);
     assert.deepEqual(empty.notes, []);
     assert.deepEqual(empty.warnings, []);
   });

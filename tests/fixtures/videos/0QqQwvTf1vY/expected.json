@@ -5,6 +5,8 @@
   "has_description": true,
   "comments": { "min_count": 20, "has_pinned": true, "creator_count": 1 },
   "overview": {
+    "nav": { "count": 11, "source": "chapter", "first_t": 0, "last_t": 383 },
+    "navDuplicates": true,
     "timestamp_list": { "count": 11, "first": "Intro", "first_t": 0, "last": "Number 1", "last_t": 383 },
     "removed_includes": [
       "V I D E O S    T O    W A T C H    N E X T :",

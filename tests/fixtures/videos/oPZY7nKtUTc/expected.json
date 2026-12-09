@@ -5,6 +5,8 @@
   "has_description": true,
   "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 },
   "overview": {
+    "nav": { "count": 17, "source": "chapter", "first_t": 0, "last_t": 1760 },
+    "navDuplicates": true,
     "timestamp_list": { "count": 17, "first": "Itel x iPhone x Xiaomi", "first_t": 0, "last": "Kesimpulan buat Itel A300+", "last_t": 1760 },
     "notes_count": 0,
     "warnings": []

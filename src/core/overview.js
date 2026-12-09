@@ -3,6 +3,14 @@
 
   const Kupas = (globalThis.Kupas = globalThis.Kupas || {});
 
+  Kupas.isSeekable = function isSeekable(t, lengthSeconds) {
+    if (typeof t !== "number" || !Number.isFinite(t) || t < 0) return false;
+    if (typeof lengthSeconds === "number" && Number.isFinite(lengthSeconds) && lengthSeconds >= 0) {
+      return t <= lengthSeconds;
+    }
+    return true;
+  };
+
   Kupas.buildOverview = function buildOverview(input) {
     try {
       const watch = input && typeof input === "object" ? input.watch : null;
@@ -69,11 +77,19 @@
         warnings.push("description_only_links");
       }
 
-      return { chapters, timestampList, description, notes, transcript, warnings };
+      const nav = chapters.length > 0 ? chapters : timestampList;
+      const navDuplicates =
+        chapters.length > 0 &&
+        timestampList.length === chapters.length &&
+        chapters.every((ch, i) => ch.t === timestampList[i].t);
+
+      return { chapters, timestampList, nav, navDuplicates, description, notes, transcript, warnings };
     } catch {
       return {
         chapters: [],
         timestampList: [],
+        nav: [],
+        navDuplicates: false,
         description: { kept: [], removed: [] },
         notes: [],
         transcript: null,
@@ -102,8 +118,9 @@
       if (!overview || typeof overview !== "object") return "";
       const sections = [];
 
-      const navItems =
-        Array.isArray(overview.chapters) && overview.chapters.length > 0
+      const navItems = Array.isArray(overview.nav)
+        ? overview.nav
+        : Array.isArray(overview.chapters) && overview.chapters.length > 0
           ? overview.chapters
           : Array.isArray(overview.timestampList)
             ? overview.timestampList

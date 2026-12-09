@@ -5,6 +5,8 @@
   "has_description": true,
   "comments": { "min_count": 20, "has_pinned": true, "creator_count": 0 },
   "overview": {
+    "nav": { "count": 0, "source": null, "first_t": null, "last_t": null },
+    "navDuplicates": false,
     "kept_count": 0,
     "warnings": ["description_only_links"],
     "notes_count": 1,

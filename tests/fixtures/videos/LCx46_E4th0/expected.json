@@ -5,6 +5,8 @@
   "has_description": true,
   "comments": { "min_count": 20, "has_pinned": false, "creator_count": 0 },
   "overview": {
+    "nav": { "count": 0, "source": null, "first_t": null, "last_t": null },
+    "navDuplicates": false,
     "kept_includes": ["BAHAN 1 : Campur jadi 1", "Cara Membuat :", "7. Sajikan segera"],
     "removed_includes": ["PERALATAN MASAK", "PIRING SAJI", "👇👇👇"]
   }
