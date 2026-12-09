@@ -71,6 +71,10 @@
     "message": "Overview",
     "description": "Label for the Overview tab."
   },
+  "panel_tab_recipe": {
+    "message": "Recipe",
+    "description": "Label for the Recipe tab."
+  },
   "panel_tab_data": {
     "message": "Data",
     "description": "Label for the raw Data tab."
@@ -258,5 +262,33 @@
   "debug_transcript_count": {
     "message": "$1 segments",
     "description": "Segment count shown after loading the transcript."
+  },
+  "recipe_section_ingredients": {
+    "message": "Ingredients",
+    "description": "Heading for the ingredients section in the Recipe tab."
+  },
+  "recipe_section_steps": {
+    "message": "Steps",
+    "description": "Heading for the steps section in the Recipe tab."
+  },
+  "recipe_not_found": {
+    "message": "No recipe found in this video's description.",
+    "description": "Message shown on the Recipe tab when no recipe is found."
+  },
+  "recipe_warn_steps_chapters": {
+    "message": "The steps are not written down. Showing the chapters instead.",
+    "description": "Warning shown when recipe steps fall back to video chapters."
+  },
+  "recipe_warn_steps_need_transcript": {
+    "message": "The steps are not written down. Load the transcript to find spoken steps.",
+    "description": "Warning shown when recipe steps are missing and transcript is not loaded yet."
+  },
+  "recipe_warn_steps_transcript": {
+    "message": "The steps are not written down. Showing spoken steps from the transcript.",
+    "description": "Warning shown when recipe steps are extracted from the transcript."
+  },
+  "recipe_warn_steps_none": {
+    "message": "No written or spoken steps were found.",
+    "description": "Message shown when neither written steps nor transcript steps were found."
   }
 }
