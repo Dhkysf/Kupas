@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dark>
+<head>
+  <meta charset="utf-8">
+  <title>Kupas Preview</title>
+  <style>
+    body {
+      margin: 0;
+      padding-top: 56px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0f0f0f;
+      color: #f1f1f1;
+    }
+    html:not([dark]) body {
+      background: #f9f9f9;
+      color: #0f0f0f;
+    }
+    .masthead {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: #202020;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      z-index: 1000;
+    }
+    .masthead button {
+      padding: 6px 12px;
+      border: 1px solid #555;
+      border-radius: 6px;
+      background: #303030;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    main {
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <strong>Kupas Preview</strong>
+    <button id="btn-toggle" type="button">Toggle</button>
+    <button id="btn-theme" type="button">Dark/Light</button>
+    <button id="btn-home" type="button">Go to home</button>
+  </header>
+  <main>
+    <div id="movie_player">
+      <video controls width="640" height="360"></video>
+    </div>
+  </main>
+
+  <script src="./chrome_stub.js"></script>
+  <script src="../src/core/ns.js"></script>
+  <script src="../src/core/youtube.js"></script>
+  <script src="../src/content/main.js"></script>
+  <script src="../src/panel/panel.css.js"></script>
+  <script src="../src/panel/panel.js"></script>
+  <script>
+    document.getElementById("btn-toggle").addEventListener("click", async () => {
+      await chrome.__ready;
+      chrome.runtime._dispatch({ type: "kupas:toggle" });
+    });
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      document.documentElement.toggleAttribute("dark");
+    });
+    document.getElementById("btn-home").addEventListener("click", async () => {
+      await chrome.__ready;
+      Kupas._setPreviewUrl("https://www.youtube.com/");
+    });
+  </script>
+</body>
+</html>
