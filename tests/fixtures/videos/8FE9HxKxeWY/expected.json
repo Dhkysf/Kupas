@@ -64,5 +64,8 @@
     "notes_count": 0,
     "needsTranscript": true,
     "warnings": []
+  },
+  "classify": {
+    "tab": "review"
   }
 }

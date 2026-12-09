@@ -51,5 +51,8 @@
     "warnings": [
       "no_written_review"
     ]
+  },
+  "classify": {
+    "tab": "overview"
   }
 }

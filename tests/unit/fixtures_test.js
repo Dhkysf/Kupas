@@ -321,6 +321,14 @@ module.exports = (test, assert) => {
           );
         }
       }
+      if (expected.classify) {
+        const ov = Kupas.buildOverview({ watch: w, comments: c, transcript: null });
+        const rec = Kupas.extractRecipe({ watch: w, comments: c, transcript: null, overview: ov });
+        const lst = Kupas.extractList({ watch: w, comments: c, overview: ov });
+        const rev = Kupas.extractReview({ watch: w, comments: c, transcript: null, overview: ov });
+        const cls = Kupas.classifyVideo({ recipe: rec, list: lst, review: rev });
+        assert.equal(cls.tab, expected.classify.tab, `${id}: classify tab`);
+      }
     });
   }
 };

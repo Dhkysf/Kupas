@@ -38,6 +38,7 @@
         "src/core/recipe.js",
         "src/core/list.js",
         "src/core/review.js",
+        "src/core/classify.js",
         "src/content/fetch.js",
         "src/content/transcript.js",
         "src/content/main.js",
