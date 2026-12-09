@@ -164,7 +164,7 @@
     "description": "Heading for the transcript section."
   },
   "debug_transcript_note": {
-    "message": "Kupas akan membuka panel transkrip YouTube sebentar.",
+    "message": "Kupas membuka panel transkrip YouTube sebentar (mungkin tersembunyi di balik panel ini).",
     "description": "Short note explaining that loading the transcript briefly opens YouTube's panel."
   },
   "debug_transcript_load": {

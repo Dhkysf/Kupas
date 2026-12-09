@@ -6,6 +6,7 @@
   const SELECTORS = {
     showTranscriptBtn: "ytd-video-description-transcript-section-renderer button",
     descriptionExpand: "#description #expand",
+    descriptionCollapse: "#description #collapse",
     engagementPanel: "ytd-engagement-panel-section-list-renderer",
     panelCloseBtn: "#visibility-button button, button[aria-label='Close'], button[aria-label='Tutup']",
     transcriptChip: "yt-chip-cloud-chip-renderer, chip-view-model button, [role='tab']",
@@ -27,11 +28,11 @@
   const CHIP_RE = /\b(transcript|transkrip)\b/i;
 
   const cache = new Map();
-  let inFlight = null;
+  const inFlight = new Map();
 
   function findShowTranscriptBtn() {
     const btns = [...document.querySelectorAll(SELECTORS.showTranscriptBtn)];
-    return btns.find((b) => b.getClientRects().length > 0) || btns[0] || null;
+    return btns.find((b) => b.getClientRects().length > 0) || null;
   }
 
   function currentPageVideoId() {
@@ -167,8 +168,11 @@
     const savedScrollY = window.scrollY;
     const savedFocus = document.activeElement;
     let openedByUs = false;
+    let expandedDescByUs = false;
     let touchedUi = false;
     let openedPanel = null;
+    let savedScroller = null;
+    let savedScrollerTop = 0;
 
     try {
       let found = findVisibleRows();
@@ -176,7 +180,8 @@
         let btn = findShowTranscriptBtn();
         if (!btn) {
           const expand = document.querySelector(SELECTORS.descriptionExpand);
-          if (expand) {
+          if (expand && expand.getClientRects().length > 0) {
+            expandedDescByUs = true;
             touchedUi = true;
             expand.click();
             const expRes = await waitWithNavigation(videoId, EXPAND_WAIT_MS, () =>
@@ -218,6 +223,10 @@
 
       const scroller = findScrollableAncestor(found.rows[0], openedPanel);
       if (scroller) {
+        if (!openedByUs) {
+          savedScroller = scroller;
+          savedScrollerTop = scroller.scrollTop;
+        }
         const start = Date.now();
         let prevCount = found.rows.length;
         let stable = 0;
@@ -254,6 +263,12 @@
             : [...document.querySelectorAll(SELECTORS.engagementPanel)].filter(isPanelVisible).pop();
         const closeBtn = panel ? panel.querySelector(SELECTORS.panelCloseBtn) : null;
         if (closeBtn) closeBtn.click();
+      } else if (savedScroller && savedScroller.isConnected) {
+        savedScroller.scrollTop = savedScrollerTop;
+      }
+      if (expandedDescByUs) {
+        const collapse = document.querySelector(SELECTORS.descriptionCollapse);
+        if (collapse && collapse.getClientRects().length > 0) collapse.click();
       }
       if (touchedUi) {
         window.scrollTo(0, savedScrollY);
@@ -271,12 +286,13 @@
     if (cache.has(videoId)) {
       return Promise.resolve(cache.get(videoId));
     }
-    if (inFlight) {
-      return inFlight;
+    if (inFlight.has(videoId)) {
+      return inFlight.get(videoId);
     }
-    inFlight = runRead(videoId).finally(() => {
-      inFlight = null;
+    const p = runRead(videoId).finally(() => {
+      if (inFlight.get(videoId) === p) inFlight.delete(videoId);
     });
-    return inFlight;
+    inFlight.set(videoId, p);
+    return p;
   };
 })();

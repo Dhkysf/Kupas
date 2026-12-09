@@ -49,7 +49,7 @@
       max-width: 420px;
     }
     .fake-transcript-list {
-      max-height: 240px;
+      max-height: 160px;
       overflow-y: auto;
       margin-top: 8px;
     }
@@ -79,9 +79,11 @@
       <video controls width="640" height="360"></video>
     </div>
     <div id="description">
-      <ytd-video-description-transcript-section-renderer id="fake-transcript-section">
-        <button id="fake-show-transcript" type="button">Show transcript</button>
-      </ytd-video-description-transcript-section-renderer>
+      <button id="expand" type="button">Show more</button>
+      <div id="fake-desc-expanded" hidden>
+        <button id="collapse" type="button">Show less</button>
+        <div id="fake-transcript-slot"></div>
+      </div>
     </div>
     <div id="fake-panel-slot"></div>
   </main>
@@ -102,9 +104,36 @@
   <script>
     const panelMode = new URLSearchParams(location.search).get("panel") || "view_model";
     const fakePanelSlot = document.getElementById("fake-panel-slot");
-    if (panelMode === "none") {
-      document.getElementById("fake-transcript-section").remove();
+    const descExpandBtn = document.getElementById("expand");
+    const descCollapseBtn = document.getElementById("collapse");
+    const descExpandedBox = document.getElementById("fake-desc-expanded");
+    const fakeTranscriptSlot = document.getElementById("fake-transcript-slot");
+
+    function expandFakeDescription() {
+      descExpandBtn.hidden = true;
+      descExpandedBox.hidden = false;
+      fakeTranscriptSlot.replaceChildren();
+      if (panelMode !== "none") {
+        const sec = document.createElement("ytd-video-description-transcript-section-renderer");
+        sec.id = "fake-transcript-section";
+        const btn = document.createElement("button");
+        btn.id = "fake-show-transcript";
+        btn.type = "button";
+        btn.textContent = "Show transcript";
+        btn.addEventListener("click", openFakePanel);
+        sec.appendChild(btn);
+        fakeTranscriptSlot.appendChild(sec);
+      }
     }
+
+    function collapseFakeDescription() {
+      fakeTranscriptSlot.replaceChildren();
+      descExpandedBox.hidden = true;
+      descExpandBtn.hidden = false;
+    }
+
+    descExpandBtn.addEventListener("click", expandFakeDescription);
+    descCollapseBtn.addEventListener("click", collapseFakeDescription);
 
     function fmtSec(sec) {
       const m = Math.floor(sec / 60);
@@ -203,11 +232,6 @@
 
       panel.appendChild(list);
       fakePanelSlot.appendChild(panel);
-    }
-
-    const fakeShowBtn = document.getElementById("fake-show-transcript");
-    if (fakeShowBtn) {
-      fakeShowBtn.addEventListener("click", openFakePanel);
     }
 
     const fixtureSelect = document.getElementById("fixture-select");

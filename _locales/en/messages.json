@@ -164,7 +164,7 @@
     "description": "Heading for the transcript section."
   },
   "debug_transcript_note": {
-    "message": "Kupas will briefly open YouTube's transcript panel.",
+    "message": "Kupas briefly opens YouTube's transcript panel (it may be hidden behind this drawer).",
     "description": "Short note explaining that loading the transcript briefly opens YouTube's panel."
   },
   "debug_transcript_load": {
