@@ -69,12 +69,8 @@
     return { ok: true, watch, ytcfg };
   }
 
-  async function fetchComments(token, ytcfg) {
-    if (!token) {
-      return { ok: false, reason: "no_comments", comments: [] };
-    }
-
-    const url = new URL("https://www.youtube.com/youtubei/v1/next?prettyPrint=false");
+  function buildInnertubePost(endpointPath, ytcfg, payload) {
+    const url = new URL(`https://www.youtube.com/youtubei/v1/${endpointPath}?prettyPrint=false`);
     if (ytcfg && ytcfg.apiKey) {
       url.searchParams.set("key", ytcfg.apiKey);
     }
@@ -95,17 +91,28 @@
     if (ytcfg && ytcfg.gl) client.gl = ytcfg.gl;
     if (ytcfg && ytcfg.visitorData) client.visitorData = ytcfg.visitorData;
 
-    const baseInit = {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ context: { client }, continuation: token })
+    return {
+      url: url.toString(),
+      init: {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ context: { client }, ...payload })
+      }
     };
+  }
 
-    let res = await fetchWithTimeout(url.toString(), baseInit, "json");
+  async function fetchComments(token, ytcfg) {
+    if (!token) {
+      return { ok: false, reason: "no_comments", comments: [] };
+    }
+
+    const req = buildInnertubePost("next", ytcfg, { continuation: token });
+
+    let res = await fetchWithTimeout(req.url, req.init, "json");
     if (!res.ok && (res.status === 401 || res.status === 403)) {
-      res = await fetchWithTimeout(url.toString(), { ...baseInit, credentials: "omit" }, "json");
+      res = await fetchWithTimeout(req.url, { ...req.init, credentials: "omit" }, "json");
     } else if (!res.ok && res.kind === "network") {
-      res = await fetchWithTimeout(url.toString(), baseInit, "json");
+      res = await fetchWithTimeout(req.url, req.init, "json");
     }
 
     if (!res.ok) {
@@ -126,7 +133,7 @@
       return { ok: false, videoId, reason: watchRes.reason };
     }
     const comments = await fetchComments(watchRes.watch.commentsToken, watchRes.ytcfg);
-    return { ok: true, videoId, watch: watchRes.watch, comments };
+    return { ok: true, videoId, watch: watchRes.watch, comments, ytcfg: watchRes.ytcfg };
   }
 
   Kupas.loadVideo = function loadVideo(videoId, options) {
@@ -147,5 +154,163 @@
 
     cache.set(videoId, promise);
     return promise;
+  };
+
+  function buildTimedTextUrl(baseUrl) {
+    if (typeof baseUrl !== "string" || !baseUrl) return null;
+    try {
+      const parsed = new URL(baseUrl, "https://www.youtube.com");
+      const out = new URL("https://www.youtube.com/api/timedtext");
+      for (const [k, v] of parsed.searchParams.entries()) {
+        out.searchParams.append(k, v);
+      }
+      out.searchParams.set("fmt", "json3");
+      return out.toString();
+    } catch {
+      return null;
+    }
+  }
+
+  function byteLength(str) {
+    return typeof TextEncoder === "function" ? new TextEncoder().encode(str).length : str.length;
+  }
+
+  async function probeTranscriptMethod(method, url, init, parser) {
+    const start = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(url, { ...init, signal: controller.signal });
+      if (!res.ok) {
+        return {
+          method,
+          status: res.status,
+          outcome: "http_error",
+          bytes: 0,
+          segments: 0,
+          first: [],
+          ms: Date.now() - start
+        };
+      }
+      const text = await res.text();
+      const bytes = byteLength(text);
+      if (text.trim().length === 0) {
+        return {
+          method,
+          status: res.status,
+          outcome: "empty",
+          bytes,
+          segments: 0,
+          first: [],
+          ms: Date.now() - start
+        };
+      }
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        return {
+          method,
+          status: res.status,
+          outcome: "parse_error",
+          bytes,
+          segments: 0,
+          first: [],
+          ms: Date.now() - start
+        };
+      }
+      const segments = parser(parsed);
+      if (segments.length === 0) {
+        return {
+          method,
+          status: res.status,
+          outcome: "empty",
+          bytes,
+          segments: 0,
+          first: [],
+          ms: Date.now() - start
+        };
+      }
+      return {
+        method,
+        status: res.status,
+        outcome: "ok",
+        bytes,
+        segments: segments.length,
+        first: segments.slice(0, 2),
+        ms: Date.now() - start
+      };
+    } catch (err) {
+      const outcome = err && err.name === "AbortError" ? "timeout" : "network";
+      return {
+        method,
+        status: null,
+        outcome,
+        bytes: 0,
+        segments: 0,
+        first: [],
+        ms: Date.now() - start
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  Kupas.testTranscript = async function testTranscript(videoId) {
+    const loaded = await Kupas.loadVideo(videoId);
+    const watch = loaded && loaded.ok ? loaded.watch : null;
+    const ytcfg = loaded && loaded.ok ? loaded.ytcfg : null;
+    const picked = watch ? Kupas.pickCaptionTrack(watch.captionTracks) : null;
+    const track = picked
+      ? { languageCode: picked.languageCode || null, kind: picked.kind || "manual" }
+      : null;
+
+    const methods = [];
+    const ttUrl = buildTimedTextUrl(picked && picked.baseUrl);
+    if (!ttUrl) {
+      methods.push({
+        method: "timedtext",
+        status: null,
+        outcome: "skipped",
+        reason: "no_tracks",
+        bytes: 0,
+        segments: 0,
+        first: [],
+        ms: 0
+      });
+    } else {
+      methods.push(await probeTranscriptMethod("timedtext", ttUrl, {}, Kupas.parseTimedText));
+    }
+
+    const params = watch && watch.transcriptParams;
+    if (!params) {
+      for (const method of ["get_transcript", "get_transcript_omit"]) {
+        methods.push({
+          method,
+          status: null,
+          outcome: "skipped",
+          reason: "no_params",
+          bytes: 0,
+          segments: 0,
+          first: [],
+          ms: 0
+        });
+      }
+    } else {
+      const gtReq = buildInnertubePost("get_transcript", ytcfg, { params });
+      methods.push(
+        await probeTranscriptMethod("get_transcript", gtReq.url, gtReq.init, Kupas.parseTranscriptPanel)
+      );
+      methods.push(
+        await probeTranscriptMethod(
+          "get_transcript_omit",
+          gtReq.url,
+          { ...gtReq.init, credentials: "omit" },
+          Kupas.parseTranscriptPanel
+        )
+      );
+    }
+
+    return { videoId, track, methods };
   };
 })();

@@ -2,9 +2,12 @@
 
 const { loadWithContent } = require("../helpers/harness");
 
-function makeWatchHtml(videoId, { withComments = true } = {}) {
+function makeWatchHtml(videoId, { withComments = true, captionTracks = null, transcriptParams = null } = {}) {
   const initialData = {
     currentVideoEndpoint: { watchEndpoint: { videoId } },
+    engagementPanels: transcriptParams
+      ? [{ getTranscriptEndpoint: { params: transcriptParams } }]
+      : [],
     contents: {
       twoColumnWatchNextResults: {
         results: {
@@ -38,7 +41,10 @@ function makeWatchHtml(videoId, { withComments = true } = {}) {
       author: "Creator",
       lengthSeconds: "120",
       shortDescription: "Desc"
-    }
+    },
+    captions: captionTracks
+      ? { playerCaptionsTracklistRenderer: { captionTracks } }
+      : undefined
   };
   const ytcfg = {
     INNERTUBE_API_KEY: "test_key",
@@ -294,5 +300,139 @@ module.exports = (test, assert) => {
     assert.equal(r1.comments.reason, "no_comments");
     assert.equal(r2.comments.reason, "no_comments");
     assert.equal(noComWatchCalls, 1);
+  });
+
+  test("testTranscript: reuses cached watch, runs 3 methods in order, does not cache report", async () => {
+    let watchCalls = 0;
+    const calls = [];
+    const sampleTimed = {
+      events: [
+        { tStartMs: 0, segs: [{ utf8: "One" }] },
+        { tStartMs: 2000, segs: [{ utf8: "Two" }] },
+        { tStartMs: 4000, segs: [{ utf8: "Three" }] }
+      ]
+    };
+    const samplePanel = {
+      actions: [
+        {
+          transcriptSegmentRenderer: { startMs: "1000", snippet: { simpleText: "Alpha" } }
+        },
+        {
+          transcriptSegmentRenderer: { startMs: "3000", snippet: { runs: [{ text: "Beta" }] } }
+        }
+      ]
+    };
+
+    const Kupas = loadWithContent(["src/content/fetch.js"], {
+      fetch: async (url, init) => {
+        if (url.includes("/watch")) {
+          watchCalls += 1;
+          return okText(
+            makeWatchHtml("lllllllllll", {
+              withComments: false,
+              captionTracks: [
+                { languageCode: "en", kind: "asr", baseUrl: "/api/timedtext?v=lllllllllll&lang=en&kind=asr" },
+                { languageCode: "id", baseUrl: "/api/timedtext?v=lllllllllll&lang=id" }
+              ],
+              transcriptParams: "PARAM_123"
+            })
+          );
+        }
+        calls.push({ url, method: (init && init.method) || "GET", credentials: init && init.credentials, body: init && init.body, headers: init && init.headers });
+        if (url.includes("/api/timedtext")) {
+          return okText(JSON.stringify(sampleTimed));
+        }
+        if (url.includes("/youtubei/v1/get_transcript")) {
+          return okText(JSON.stringify(samplePanel));
+        }
+        return okJson({});
+      }
+    });
+
+    await Kupas.loadVideo("lllllllllll");
+    const r1 = await Kupas.testTranscript("lllllllllll");
+    const r2 = await Kupas.testTranscript("lllllllllll");
+
+    assert.equal(watchCalls, 1);
+    assert.equal(calls.length, 6);
+    assert.equal(r1.videoId, "lllllllllll");
+    assert.deepEqual(JSON.parse(JSON.stringify(r1.track)), { languageCode: "id", kind: "manual" });
+    assert.equal(r1.methods.length, 3);
+    assert.deepEqual(
+      JSON.parse(JSON.stringify(r1.methods.map((m) => m.method))),
+      ["timedtext", "get_transcript", "get_transcript_omit"]
+    );
+    assert.equal(r1.methods[0].outcome, "ok");
+    assert.equal(r1.methods[0].status, 200);
+    assert.equal(r1.methods[0].segments, 3);
+    assert.equal(r1.methods[0].first.length, 2);
+    assert.ok(r1.methods[0].bytes > 0);
+    assert.ok(r1.methods[0].ms >= 0);
+
+    assert.equal(calls[0].method, "GET");
+    assert.equal(calls[0].url, "https://www.youtube.com/api/timedtext?v=lllllllllll&lang=id&fmt=json3");
+    assert.equal(calls[1].method, "POST");
+    assert.ok(calls[1].url.startsWith("https://www.youtube.com/youtubei/v1/get_transcript?prettyPrint=false&key=test_key"));
+    assert.equal(calls[1].credentials, undefined);
+    assert.equal(JSON.parse(calls[1].body).params, "PARAM_123");
+    assert.equal(calls[2].method, "POST");
+    assert.equal(calls[2].credentials, "omit");
+    assert.equal(r2.methods[0].outcome, "ok");
+  });
+
+  test("testTranscript: handles empty, http_error, parse_error, skipped, and timeout without stopping", async () => {
+    const fastTimeout = (fn) => setTimeout(fn, 5);
+    const Kupas = loadWithContent(["src/content/fetch.js"], {
+      setTimeout: fastTimeout,
+      fetch: (url, init) => {
+        if (url.includes("/watch")) {
+          return Promise.resolve(
+            okText(
+              makeWatchHtml("mmmmmmmmmmm", {
+                withComments: false,
+                captionTracks: [{ languageCode: "en", kind: "asr", baseUrl: "/api/timedtext?v=mmmmmmmmmmm&lang=en" }],
+                transcriptParams: "P_M"
+              })
+            )
+          );
+        }
+        if (url.includes("/api/timedtext")) {
+          return new Promise((_resolve, reject) => {
+            init.signal.addEventListener("abort", () => {
+              const err = new Error("Aborted");
+              err.name = "AbortError";
+              reject(err);
+            });
+          });
+        }
+        if (init && init.credentials === "omit") {
+          return Promise.resolve({ ok: false, status: 403, text: async () => "" });
+        }
+        return Promise.resolve(okText("{}"));
+      }
+    });
+
+    const rep = await Kupas.testTranscript("mmmmmmmmmmm");
+    assert.equal(rep.methods[0].method, "timedtext");
+    assert.equal(rep.methods[0].outcome, "timeout");
+    assert.equal(rep.methods[0].status, null);
+    assert.equal(rep.methods[1].method, "get_transcript");
+    assert.equal(rep.methods[1].outcome, "empty");
+    assert.equal(rep.methods[1].status, 200);
+    assert.equal(rep.methods[2].method, "get_transcript_omit");
+    assert.equal(rep.methods[2].outcome, "http_error");
+    assert.equal(rep.methods[2].status, 403);
+
+    const KupasSkip = loadWithContent(["src/content/fetch.js"], {
+      fetch: async () => okText(makeWatchHtml("nnnnnnnnnnn", { withComments: false }))
+    });
+    const skipped = await KupasSkip.testTranscript("nnnnnnnnnnn");
+    assert.equal(skipped.track, null);
+    assert.equal(skipped.methods[0].outcome, "skipped");
+    assert.equal(skipped.methods[0].reason, "no_tracks");
+    assert.equal(skipped.methods[1].outcome, "skipped");
+    assert.equal(skipped.methods[1].reason, "no_params");
+    assert.equal(skipped.methods[2].outcome, "skipped");
+    assert.equal(skipped.methods[2].reason, "no_params");
   });
 };

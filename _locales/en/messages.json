@@ -138,5 +138,25 @@
   "debug_caption_manual": {
     "message": "manual",
     "description": "Label for manual caption tracks."
+  },
+  "debug_section_transcript": {
+    "message": "Transcript test",
+    "description": "Heading for the temporary transcript spike test section."
+  },
+  "debug_transcript_run": {
+    "message": "Run transcript test",
+    "description": "Button label to run the transcript spike test."
+  },
+  "debug_transcript_running": {
+    "message": "Running transcript test...",
+    "description": "Status text while the transcript spike test is running."
+  },
+  "debug_transcript_done": {
+    "message": "Transcript test finished.",
+    "description": "Status text when the transcript spike test finishes."
+  },
+  "debug_transcript_track": {
+    "message": "Track",
+    "description": "Label for the picked caption track in the transcript test report."
   }
 }

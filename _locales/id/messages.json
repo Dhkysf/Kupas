@@ -138,5 +138,25 @@
   "debug_caption_manual": {
     "message": "manual",
     "description": "Label for manual caption tracks."
+  },
+  "debug_section_transcript": {
+    "message": "Uji transkrip",
+    "description": "Heading for the temporary transcript spike test section."
+  },
+  "debug_transcript_run": {
+    "message": "Jalankan uji transkrip",
+    "description": "Button label to run the transcript spike test."
+  },
+  "debug_transcript_running": {
+    "message": "Menjalankan uji transkrip...",
+    "description": "Status text while the transcript spike test is running."
+  },
+  "debug_transcript_done": {
+    "message": "Uji transkrip selesai.",
+    "description": "Status text when the transcript spike test finishes."
+  },
+  "debug_transcript_track": {
+    "message": "Trek",
+    "description": "Label for the picked caption track in the transcript test report."
   }
 }

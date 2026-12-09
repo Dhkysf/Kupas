@@ -166,8 +166,27 @@
   cursor: pointer;
 }
 
-.kupas-btn:hover {
+.kupas-btn:hover:not(:disabled) {
   background: var(--btn-hover);
+}
+
+.kupas-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.kupas-pre {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  overflow-x: auto;
 }
 
 .kupas-section {

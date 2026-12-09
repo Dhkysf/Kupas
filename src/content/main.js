@@ -54,7 +54,8 @@
             videoId,
             watch: res.watch,
             comments: res.comments,
-            onRefresh: handleRefresh
+            onRefresh: handleRefresh,
+            onTranscriptTest: () => handleTranscriptTest(videoId, seq)
           });
         } catch {
           safeRenderError();
@@ -66,6 +67,17 @@
         }
       }
     );
+  }
+
+  function handleTranscriptTest(videoId, seq) {
+    if (typeof Kupas.testTranscript !== "function") {
+      return Promise.resolve(null);
+    }
+    return Kupas.testTranscript(videoId).then((report) => {
+      if (!alive() || seq !== requestSeq || videoId !== currentVideoId) return null;
+      if (!Kupas.panel || !Kupas.panel.isOpen()) return null;
+      return report;
+    });
   }
 
   function handleRefresh() {

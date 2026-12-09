@@ -128,7 +128,28 @@
     return Boolean(host && host.dataset.open === "true");
   }
 
-  function renderData(watch, comments) {
+  function formatTranscriptReport(report) {
+    const lines = [`video: ${report.videoId}`];
+    const trackLabel = report.track
+      ? `${report.track.languageCode || t("debug_unknown")} (${
+          report.track.kind === "asr" ? t("debug_caption_auto") : t("debug_caption_manual")
+        })`
+      : t("debug_none");
+    lines.push(`${t("debug_transcript_track")}: ${trackLabel}`);
+    for (const m of report.methods || []) {
+      const outcome = m.reason ? `${m.outcome} (${m.reason})` : m.outcome;
+      lines.push("");
+      lines.push(`[${m.method}]`);
+      lines.push(`outcome: ${outcome} | status: ${m.status ?? "-"}`);
+      lines.push(`segments: ${m.segments} | bytes: ${m.bytes} | ms: ${m.ms}`);
+      for (const seg of m.first || []) {
+        lines.push(`  ${Kupas.formatTime(seg.t)} ${seg.text}`);
+      }
+    }
+    return lines.join("\n");
+  }
+
+  function renderData(watch, comments, onTranscriptTest) {
     bodyEl.appendChild(makeEl("p", "kupas-banner", t("debug_banner")));
 
     const videoSec = makeSection(t("debug_section_video"));
@@ -224,6 +245,42 @@
       comSec.appendChild(ul);
     }
     bodyEl.appendChild(comSec);
+
+    if (typeof onTranscriptTest === "function") {
+      const trSec = makeSection(t("debug_section_transcript"));
+      const runBtn = makeEl("button", "kupas-btn", t("debug_transcript_run"));
+      runBtn.type = "button";
+      const trStatus = makeEl("p", "kupas-meta", "");
+      trStatus.setAttribute("role", "status");
+      trStatus.setAttribute("aria-live", "polite");
+      const pre = makeEl("pre", "kupas-pre", "");
+      pre.hidden = true;
+
+      runBtn.addEventListener("click", async () => {
+        runBtn.disabled = true;
+        trStatus.textContent = t("debug_transcript_running");
+        pre.textContent = "";
+        pre.hidden = true;
+        try {
+          const report = await onTranscriptTest();
+          if (!trSec.isConnected) return;
+          if (!report) {
+            trStatus.textContent = "";
+            return;
+          }
+          trStatus.textContent = t("debug_transcript_done");
+          pre.textContent = formatTranscriptReport(report);
+          pre.hidden = false;
+        } catch {
+          if (trSec.isConnected) trStatus.textContent = t("error_generic");
+        } finally {
+          if (trSec.isConnected) runBtn.disabled = false;
+        }
+      });
+
+      trSec.append(runBtn, trStatus, pre);
+      bodyEl.appendChild(trSec);
+    }
   }
 
   function render(state) {
@@ -262,7 +319,7 @@
 
       if (status === "data" && state && state.watch) {
         statusEl.textContent = t("panel_loaded");
-        renderData(state.watch, state.comments);
+        renderData(state.watch, state.comments, state.onTranscriptTest);
         return;
       }
 
