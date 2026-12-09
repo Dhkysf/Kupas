@@ -44,7 +44,8 @@ Anyone can use it: **no AI, no API key, no account, no strong PC**. It only read
 toolbar click / shortcut
   -> src/background/worker.js  (sends "toggle" to the tab)
   -> src/content/main.js       (knows the current video ID, follows YouTube navigation)
-  -> src/content/fetch.js      (watch page HTML, comments, transcript; same origin; cached per video)
+  -> src/content/fetch.js      (watch page HTML, comments; same origin; cached per video)
+  -> src/content/transcript.js (reads YouTube's transcript panel on user click, ADR-12)
   -> src/core/*                (pure: parse -> clean -> extract recipe/list/review -> classify)
   -> src/panel/*               (Shadow DOM drawer: tabs, items with source chips, click = seek, Copy)
 ```
@@ -62,7 +63,7 @@ toolbar click / shortcut
 | P05 | Recipe mode | Ingredients (sections), steps, chapter outline + transcript fallback | Acceptance rows 1–3 |
 | P06 | List mode | Chapters / description / comment lists, rank without name, conflicts | Acceptance rows 4–7 |
 | P07 | Review mode | Keyword chapter navigation, transcript hits, pinned comment | Acceptance rows 8–10 |
-| P08 | Classifier + polish | Default tab, empty states, settings (UI language, default tab), keyboard shortcut | Each acceptance video opens on the right tab |
+| P08 | Classifier + polish | Default tab, empty states, settings (default tab + debug; no UI language setting, ADR-10), keyboard shortcut | Each acceptance video opens on the right tab |
 | P09 | Audit | `/ponytail-audit` with `@audit-rubric`, then fix prompts | No open Must-fix |
 | P10 | Release v0.1.0 | Icons, `PRIVACY.md`, packed zip, GitHub Release; store listing optional | `@release-checklist` complete |
 

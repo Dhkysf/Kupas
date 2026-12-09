@@ -2,10 +2,12 @@
 
 ## Current state
 
-- **Phase:** P07b + P08 complete — Classifier, muted empty tabs, debug-gated Data tab, and Settings view.
-- **Next:** P09 — Audit + fixes.
+- **Phase:** P09 audit + fixes complete (2026-12-10) — Must-fix 3 fixed in A1–A3.
+- **Next:** P10 — Release v0.1.0.
 
 ## Done
+
+- P09 audit fixes (A1–A6): `347d290` (A1: zero/live `lengthSeconds` as unknown), `c8a0640` + `43beb46` (A2: transcript cleanup navigation guard, `truncated` flag), `6904169` + `3350f1a` (A3: cache cap at 30, `main_test.js`), `2347909` (A4: muted tab contrast, focus, `dir="auto"`), `4fcf400` + `ec9d064` (A5: `why_*` i18n, labels, restricted notice), `06c3dc5` (A6: single loading render, status line).
 
 - P09 audit finding #5: added `tests/unit/main_test.js` covering `src/content/main.js` drawer navigation, stale-result guards, refresh, non-watch empty state, and `chrome.runtime.id` teardown with fakes; noted `src/content/transcript.js` preview coverage in `.agents/rules/testing.md`.
 - P09 audit findings #6, #7, #9, #10: updated `debug_banner` and `panel_copy_label` in EN/ID locales, translated removed-line reason chips (`why_*`) with `REMOVED_REASON_KEYS` + `repo_check_test.js` scan, added `overview_restricted` notice in Overview when `watch.playability !== "OK"` (plus `?playability=` stub in `tools/chrome_stub.js`), opened the drawer once in `main.js` (`open(state)` skips `render` when `state` is omitted), and added `setStatus` (4 s auto-clear) + `.kupas-sr-only` live region for `panel_loaded` (`src/panel/panel.js`).
@@ -46,7 +48,7 @@
 - [x] P06 List mode
 - [x] P07 Review mode
 - [x] P08 Classifier + polish
-- [ ] P09 Audit + fixes
+- [x] P09 Audit + fixes
 - [ ] P10 Release v0.1.0
 
 ## Open manual checks (owner)
@@ -75,3 +77,7 @@
 - Firefox port.
 - YouTube Shorts support.
 - More lexicon languages besides Indonesian and English.
+- Share the *ToText formatting helpers in src/core/text.js (audit #12, after v0.1 — touches all extractors).
+- Transcript chip text only matches English/Indonesian YouTube UI (audit #15).
+- Recipe detector may flag 3+ short spec lines as ingredients; add a negative fixture when a real video does it (audit #17).
+- Live stream support beyond unknown length.

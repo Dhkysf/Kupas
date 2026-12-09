@@ -40,7 +40,7 @@ src/
 tests/
   run_all.js
   helpers/harness.js
-  unit/*_test.js            youtube, numbers, pagedata, comments, fixtures, agents, repo_check
+  unit/*_test.js            agents, classify, comments, fetch, fixtures, list, main, numbers, overview, pagedata, recipe, repo_check, review, settings, text, transcript, youtube
   fixtures/videos/<id>/     watch.json, comments.json, expected.json (transcript.json in P03)
   fixtures/raw/             git-ignored raw captures
 tools/

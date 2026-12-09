@@ -50,6 +50,7 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 - **Decision:** `chrome.i18n` with `_locales/en` (default) and `_locales/id`; the browser language decides. Extraction keyword lists cover both languages.
 - **Why:** Public users + the owner's mostly Indonesian/English videos.
 - **Status:** Accepted by the owner. UI language follows the browser (`chrome.i18n` cannot switch at runtime, so no language setting is added).
+- **Consequences:** YouTube UI in other languages can make the redesigned transcript panel's chip lookup fail → `panel_timeout` (known v0.1 limit).
 
 ## ADR-11: Comments — first page only in v0.1
 - **Decision:** Read only the first page of top comments (about 20).
