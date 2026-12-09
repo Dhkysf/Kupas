@@ -41,6 +41,18 @@
     main {
       padding: 24px;
     }
+    #fake-yt-panel {
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      max-width: 420px;
+    }
+    .fake-transcript-list {
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -66,6 +78,12 @@
     <div id="movie_player">
       <video controls width="640" height="360"></video>
     </div>
+    <div id="description">
+      <ytd-video-description-transcript-section-renderer id="fake-transcript-section">
+        <button id="fake-show-transcript" type="button">Show transcript</button>
+      </ytd-video-description-transcript-section-renderer>
+    </div>
+    <div id="fake-panel-slot"></div>
   </main>
 
   <script src="./chrome_stub.js"></script>
@@ -77,16 +95,128 @@
   <script src="../src/core/comments.js"></script>
   <script src="../src/core/transcript.js"></script>
   <script src="../src/content/fetch.js"></script>
+  <script src="../src/content/transcript.js"></script>
   <script src="../src/content/main.js"></script>
   <script src="../src/panel/panel.css.js"></script>
   <script src="../src/panel/panel.js"></script>
   <script>
+    const panelMode = new URLSearchParams(location.search).get("panel") || "view_model";
+    const fakePanelSlot = document.getElementById("fake-panel-slot");
+    if (panelMode === "none") {
+      document.getElementById("fake-transcript-section").remove();
+    }
+
+    function fmtSec(sec) {
+      const m = Math.floor(sec / 60);
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function makeFakeRow(i, layout) {
+      const timeText = fmtSec(i * 5);
+      const lineText = `Sample transcript line ${i + 1}`;
+      if (layout === "legacy") {
+        const row = document.createElement("ytd-transcript-segment-renderer");
+        const ts = document.createElement("div");
+        ts.className = "segment-timestamp";
+        ts.textContent = timeText;
+        const txt = document.createElement("div");
+        txt.className = "segment-text";
+        txt.textContent = lineText;
+        row.append(ts, txt);
+        return row;
+      }
+      const row = document.createElement("transcript-segment-view-model");
+      const a11y = document.createElement("span");
+      a11y.className = "ytwTranscriptSegmentViewModelTimestampA11yLabel";
+      a11y.textContent = `${i * 5} seconds`;
+      const ts = document.createElement("div");
+      ts.className = "ytwTranscriptSegmentViewModelTimestamp";
+      ts.textContent = timeText;
+      const txt = document.createElement("span");
+      txt.setAttribute("role", "text");
+      txt.textContent = lineText;
+      row.append(a11y, ts, txt);
+      return row;
+    }
+
+    function closeFakePanel() {
+      fakePanelSlot.replaceChildren();
+    }
+
+    function openFakePanel() {
+      closeFakePanel();
+      const panel = document.createElement("ytd-engagement-panel-section-list-renderer");
+      panel.id = "fake-yt-panel";
+
+      const visBtn = document.createElement("div");
+      visBtn.id = "visibility-button";
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.textContent = "Close panel";
+      closeBtn.addEventListener("click", closeFakePanel);
+      visBtn.appendChild(closeBtn);
+      panel.appendChild(visBtn);
+
+      const list = document.createElement("div");
+      list.className = "fake-transcript-list";
+
+      function fillRows(count, layout, start = 0) {
+        for (let i = start; i < start + count; i += 1) {
+          list.appendChild(makeFakeRow(i, layout));
+        }
+      }
+
+      if (panelMode === "chips") {
+        const chips = document.createElement("div");
+        const chapChip = document.createElement("yt-chip-cloud-chip-renderer");
+        chapChip.textContent = "Chapters";
+        chapChip.setAttribute("aria-selected", "true");
+        const trChip = document.createElement("yt-chip-cloud-chip-renderer");
+        trChip.textContent = "Transcript";
+        trChip.addEventListener("click", () => {
+          chapChip.setAttribute("aria-selected", "false");
+          trChip.setAttribute("aria-selected", "true");
+          list.replaceChildren();
+          fillRows(25, "view_model");
+        });
+        chips.append(chapChip, trChip);
+        panel.appendChild(chips);
+        const placeholder = document.createElement("p");
+        placeholder.textContent = "Chapters view";
+        list.appendChild(placeholder);
+      } else if (panelMode === "lazy") {
+        let rendered = 30;
+        fillRows(30, "view_model", 0);
+        list.addEventListener("scroll", () => {
+          if (rendered < 120 && list.scrollTop + list.clientHeight >= list.scrollHeight - 4) {
+            const batch = Math.min(30, 120 - rendered);
+            fillRows(batch, "view_model", rendered);
+            rendered += batch;
+          }
+        });
+      } else if (panelMode === "legacy") {
+        fillRows(25, "legacy");
+      } else if (panelMode !== "slow") {
+        fillRows(25, "view_model");
+      }
+
+      panel.appendChild(list);
+      fakePanelSlot.appendChild(panel);
+    }
+
+    const fakeShowBtn = document.getElementById("fake-show-transcript");
+    if (fakeShowBtn) {
+      fakeShowBtn.addEventListener("click", openFakePanel);
+    }
+
     const fixtureSelect = document.getElementById("fixture-select");
     const initialV = new URLSearchParams(location.search).get("v") || "0QqQwvTf1vY";
     if ([...fixtureSelect.options].some((o) => o.value === initialV)) {
       fixtureSelect.value = initialV;
     }
     fixtureSelect.addEventListener("change", async () => {
+      closeFakePanel();
       await chrome.__ready;
       Kupas._setPreviewUrl(`https://www.youtube.com/watch?v=${fixtureSelect.value}`);
     });
@@ -98,6 +228,7 @@
       document.documentElement.toggleAttribute("dark");
     });
     document.getElementById("btn-home").addEventListener("click", async () => {
+      closeFakePanel();
       await chrome.__ready;
       Kupas._setPreviewUrl("https://www.youtube.com/");
     });
