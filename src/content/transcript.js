@@ -6,7 +6,6 @@
   const SELECTORS = {
     showTranscriptBtn: "ytd-video-description-transcript-section-renderer button",
     descriptionExpand: "#description ytd-text-inline-expander > tp-yt-paper-button#expand",
-    descriptionCollapse: "#description ytd-text-inline-expander > tp-yt-paper-button#collapse",
     descriptionExpander: "ytd-text-inline-expander",
     expanderCollapse: ":scope > tp-yt-paper-button#collapse",
     engagementPanel: "ytd-engagement-panel-section-list-renderer",
@@ -258,17 +257,20 @@
       cache.set(videoId, result);
       return result;
     } finally {
+      const sameVideo = currentPageVideoId() === videoId;
       if (openedByUs) {
         const panel =
           openedPanel && openedPanel.isConnected
             ? openedPanel
-            : [...document.querySelectorAll(SELECTORS.engagementPanel)].filter(isPanelVisible).pop();
-        const closeBtn = panel ? panel.querySelector(SELECTORS.panelCloseBtn) : null;
+            : sameVideo
+              ? [...document.querySelectorAll(SELECTORS.engagementPanel)].filter(isPanelVisible).pop()
+              : null;
+        const closeBtn = panel ? findVisible(SELECTORS.panelCloseBtn, panel) : null;
         if (closeBtn) closeBtn.click();
-      } else if (savedScroller && savedScroller.isConnected) {
+      } else if (sameVideo && savedScroller && savedScroller.isConnected) {
         savedScroller.scrollTop = savedScrollerTop;
       }
-      if (expandedExpander && expandedExpander.isConnected) {
+      if (sameVideo && expandedExpander && expandedExpander.isConnected) {
         const colRes = await waitWithNavigation(videoId, EXPAND_WAIT_MS, () => {
           if (!expandedExpander.isConnected) return null;
           return findVisible(SELECTORS.expanderCollapse, expandedExpander) || undefined;
@@ -277,7 +279,7 @@
           colRes.value.click();
         }
       }
-      if (touchedUi) {
+      if (touchedUi && currentPageVideoId() === videoId) {
         window.scrollTo(0, savedScrollY);
         if (savedFocus && savedFocus.isConnected && typeof savedFocus.focus === "function") {
           savedFocus.focus({ preventScroll: true });
