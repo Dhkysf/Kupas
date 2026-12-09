@@ -32,6 +32,7 @@
         "src/core/pagedata.js",
         "src/core/youtube.js",
         "src/core/comments.js",
+        "src/core/transcript.js",
         "src/content/fetch.js",
         "src/content/main.js",
         "src/panel/panel.css.js",
