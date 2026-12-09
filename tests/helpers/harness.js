@@ -44,4 +44,30 @@ function loadCore() {
   return context.Kupas;
 }
 
-module.exports = { loadCore, ROOT };
+function loadWithContent(extraRelPaths, globals = {}) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
+  const coreScripts = manifest.content_scripts[0].js.filter((p) => p.startsWith("src/core/"));
+
+  const context = {
+    URL,
+    URLSearchParams,
+    console,
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    ...globals,
+    globalThis: null
+  };
+  context.globalThis = context;
+
+  vm.createContext(context);
+
+  for (const rel of [...coreScripts, ...extraRelPaths]) {
+    const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    vm.runInContext(code, context, { filename: rel });
+  }
+
+  return context.Kupas;
+}
+
+module.exports = { loadCore, loadWithContent, ROOT };

@@ -29,7 +29,8 @@
       padding: 0 16px;
       z-index: 1000;
     }
-    .masthead button {
+    .masthead button,
+    .masthead select {
       padding: 6px 12px;
       border: 1px solid #555;
       border-radius: 6px;
@@ -45,6 +46,18 @@
 <body>
   <header class="masthead">
     <strong>Kupas Preview</strong>
+    <select id="fixture-select" aria-label="Fixture video">
+      <option value="0QqQwvTf1vY">0QqQwvTf1vY (11 chapters, pinned creator)</option>
+      <option value="5zHFg0F1_Ao">5zHFg0F1_Ao</option>
+      <option value="8FE9HxKxeWY">8FE9HxKxeWY</option>
+      <option value="LCx46_E4th0">LCx46_E4th0</option>
+      <option value="n1j8vqOqcYg">n1j8vqOqcYg</option>
+      <option value="oPZY7nKtUTc">oPZY7nKtUTc</option>
+      <option value="PzSHErWPv1M">PzSHErWPv1M</option>
+      <option value="QxUnueSg1Rs">QxUnueSg1Rs</option>
+      <option value="RcakhQN0lOM">RcakhQN0lOM</option>
+      <option value="xYnJFR-GE0w">xYnJFR-GE0w (no chapters, long comment)</option>
+    </select>
     <button id="btn-toggle" type="button">Toggle</button>
     <button id="btn-theme" type="button">Dark/Light</button>
     <button id="btn-home" type="button">Go to home</button>
@@ -58,13 +71,24 @@
   <script src="./chrome_stub.js"></script>
   <script src="../src/core/ns.js"></script>
   <script src="../src/core/numbers.js"></script>
+  <script src="../src/core/text.js"></script>
   <script src="../src/core/pagedata.js"></script>
   <script src="../src/core/youtube.js"></script>
   <script src="../src/core/comments.js"></script>
+  <script src="../src/content/fetch.js"></script>
   <script src="../src/content/main.js"></script>
   <script src="../src/panel/panel.css.js"></script>
   <script src="../src/panel/panel.js"></script>
   <script>
+    const fixtureSelect = document.getElementById("fixture-select");
+    const initialV = new URLSearchParams(location.search).get("v") || "0QqQwvTf1vY";
+    if ([...fixtureSelect.options].some((o) => o.value === initialV)) {
+      fixtureSelect.value = initialV;
+    }
+    fixtureSelect.addEventListener("change", async () => {
+      await chrome.__ready;
+      Kupas._setPreviewUrl(`https://www.youtube.com/watch?v=${fixtureSelect.value}`);
+    });
     document.getElementById("btn-toggle").addEventListener("click", async () => {
       await chrome.__ready;
       chrome.runtime._dispatch({ type: "kupas:toggle" });

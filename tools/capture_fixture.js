@@ -230,7 +230,8 @@ function printSummary(videoId, watchData, commentsData, Kupas) {
   console.log(`\n=== ${videoId} ===`);
   console.log(`Title:    ${w.title}`);
   console.log(`Channel:  ${w.channel}`);
-  console.log(`Length:   ${w.lengthSeconds}s | Playability: ${w.playability}`);
+  const lengthText = w.lengthSeconds != null ? `${w.lengthSeconds}s` : "unknown";
+  console.log(`Length:   ${lengthText} | Playability: ${w.playability}`);
   console.log(`Chapters: ${w.chapters.length} (${w.chapters[0]?.source || "none"}) | first: ${firstChap} | last: ${lastChap}`);
   console.log(`Captions: ${langs}`);
   console.log(`Comments: ${c.comments.length} (pinned: ${pinnedCount}, creator: ${creatorCount}) | top 3 likes: [${top3Likes.join(", ")}]`);
