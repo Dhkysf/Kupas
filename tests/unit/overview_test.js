@@ -121,35 +121,53 @@ module.exports = (test, assert) => {
     assert.deepEqual(empty.warnings, []);
   });
 
-  test("overviewToText: formats timed/untimed items with bracketed labels and blank-line sections", () => {
+  test("overviewToText: labels single-source sections once, keeps per-item labels for notes, and turns lone - into blank line", () => {
     const Kupas = loadCore();
     const ov = Kupas.buildOverview({
       watch: {
         chapters: [{ t: 65, title: "Step 1", source: "chapter" }],
-        description: "Line one"
+        description: "00:00 Intro\n-\nLine one"
       },
       comments: {
-        comments: [{ text: "Creator\nnote", isPinned: false, isCreator: true, likes: 3 }]
+        comments: [
+          { text: "Pinned\nnote", isPinned: true, isCreator: false, likes: 9 },
+          { text: "Creator\nnote", isPinned: false, isCreator: true, likes: 0 }
+        ]
       },
       transcript: [{ t: 5, text: "Hi" }]
     });
     const labels = {
+      sections: {
+        chapters: "Chapters",
+        timestamps: "Timestamps from description",
+        description: "Description",
+        notes: "Creator notes",
+        transcript: "Transcript"
+      },
       chapter: "chapter",
       description: "description",
-      comment_creator: "creator comment",
+      comment_pinned: "pinned",
+      comment_creator: "creator",
       transcript: "transcript"
     };
     const txt = Kupas.overviewToText(ov, labels);
     assert.equal(
       txt,
       [
-        "1:05 Step 1 [chapter]",
+        "Chapters [chapter]",
+        "1:05 Step 1",
         "",
-        "Line one [description]",
+        "Description [description]",
+        "00:00 Intro",
         "",
-        "Creator note [creator comment]",
+        "Line one",
         "",
-        "0:05 Hi [transcript]"
+        "Creator notes",
+        "Pinned note [pinned \u00B7 9]",
+        "Creator note [creator]",
+        "",
+        "Transcript [transcript]",
+        "0:05 Hi"
       ].join("\n")
     );
   });

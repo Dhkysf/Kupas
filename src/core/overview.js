@@ -98,6 +98,14 @@
     }
   };
 
+  const DEFAULT_SECTIONS = {
+    chapters: "Chapters",
+    timestamps: "Timestamps from description",
+    description: "Description",
+    notes: "Creator notes",
+    transcript: "Transcript"
+  };
+
   function resolveLabel(labels, source) {
     if (labels && typeof labels === "object") {
       if (labels.sources && typeof labels.sources[source] === "string") return labels.sources[source];
@@ -106,11 +114,24 @@
     return source;
   }
 
-  function formatItemLine(text, t, source, labels) {
+  function resolveSection(labels, key) {
+    if (labels && typeof labels === "object" && labels.sections && typeof labels.sections[key] === "string") {
+      return labels.sections[key];
+    }
+    return DEFAULT_SECTIONS[key] || key;
+  }
+
+  function formatLikes(n) {
+    if (typeof n !== "number" || !Number.isFinite(n) || n <= 0) return "";
+    if (n >= 1e6) return `${(n / 1e6).toFixed(1).replace(/\.0$/, "")}M`;
+    if (n >= 1e3) return `${(n / 1e3).toFixed(1).replace(/\.0$/, "")}K`;
+    return String(n);
+  }
+
+  function formatItemText(text, t) {
     const clean = String(text || "").replace(/\s*\r?\n\s*/g, " ").trim();
     const time = typeof t === "number" && Number.isFinite(t) ? Kupas.formatTime(t) : "";
-    const label = resolveLabel(labels, source);
-    return `${time ? `${time} ` : ""}${clean} [${label}]`;
+    return `${time ? `${time} ` : ""}${clean}`;
   }
 
   Kupas.overviewToText = function overviewToText(overview, labels) {
@@ -126,32 +147,66 @@
             ? overview.timestampList
             : [];
       if (navItems.length > 0) {
-        sections.push(
-          navItems.map((it) => formatItemLine(it.text, it.t, it.source, labels)).join("\n")
-        );
+        const headingKey = navItems[0].source === "description" ? "timestamps" : "chapters";
+        const heading = resolveSection(labels, headingKey);
+        const sources = new Set(navItems.map((it) => it.source));
+        if (sources.size === 1) {
+          const label = resolveLabel(labels, navItems[0].source);
+          sections.push(
+            [`${heading} [${label}]`, ...navItems.map((it) => formatItemText(it.text, it.t))].join("\n")
+          );
+        } else {
+          sections.push(
+            [
+              heading,
+              ...navItems.map(
+                (it) => `${formatItemText(it.text, it.t)} [${resolveLabel(labels, it.source)}]`
+              )
+            ].join("\n")
+          );
+        }
       }
 
-      const kept = Array.isArray(overview.description?.kept)
-        ? overview.description.kept.filter((l) => l && l.text)
-        : [];
+      const kept = Array.isArray(overview.description?.kept) ? overview.description.kept : [];
       if (kept.length > 0) {
-        sections.push(
-          kept.map((l) => formatItemLine(l.text, l.t, "description", labels)).join("\n")
-        );
+        const descLines = [];
+        for (const l of kept) {
+          if (!l) continue;
+          const clean = String(l.text || "").replace(/\s*\r?\n\s*/g, " ").trim();
+          const out = clean === "" || clean === "-" ? "" : clean;
+          if (out === "" && (descLines.length === 0 || descLines[descLines.length - 1] === "")) {
+            continue;
+          }
+          descLines.push(out);
+        }
+        while (descLines.length > 0 && descLines[descLines.length - 1] === "") {
+          descLines.pop();
+        }
+        if (descLines.length > 0) {
+          const heading = `${resolveSection(labels, "description")} [${resolveLabel(labels, "description")}]`;
+          sections.push([heading, ...descLines].join("\n"));
+        }
       }
 
       const notes = Array.isArray(overview.notes) ? overview.notes : [];
       if (notes.length > 0) {
+        const heading = resolveSection(labels, "notes");
         sections.push(
-          notes.map((it) => formatItemLine(it.text, it.t, it.source, labels)).join("\n")
+          [
+            heading,
+            ...notes.map((it) => {
+              const label = resolveLabel(labels, it.source);
+              const likes = formatLikes(it.detail && it.detail.likes);
+              return `${formatItemText(it.text, it.t)} [${label}${likes ? ` \u00B7 ${likes}` : ""}]`;
+            })
+          ].join("\n")
         );
       }
 
       const transcript = Array.isArray(overview.transcript) ? overview.transcript : [];
       if (transcript.length > 0) {
-        sections.push(
-          transcript.map((it) => formatItemLine(it.text, it.t, it.source, labels)).join("\n")
-        );
+        const heading = `${resolveSection(labels, "transcript")} [${resolveLabel(labels, "transcript")}]`;
+        sections.push([heading, ...transcript.map((it) => formatItemText(it.text, it.t))].join("\n"));
       }
 
       return sections.join("\n\n");
