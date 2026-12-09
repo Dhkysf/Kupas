@@ -72,7 +72,7 @@ Prompts may be split (P05b, …) if a step grows. Each prompt updates `docs/PROG
 
 | # | Video | Type | Expected result |
 |---|---|---|---|
-| 1 | `PzSHErWPv1M` Luvita Ho — cheddar cheesecake | Recipe | 10 ingredients from description. Steps: "not written — see transcript" + transcript lines with units |
+| 1 | `PzSHErWPv1M` Luvita Ho — cheddar cheesecake | Recipe | 9 ingredients from description. Steps: "not written — see transcript" + transcript lines with units |
 | 2 | `5zHFg0F1_Ao` Willgoz — ayam goreng ketumbar | Recipe | Ingredients in 3 groups (main, Bumbu halus, Sambal rawit). Voucher lines removed. Steps = 5-chapter outline |
 | 3 | `LCx46_E4th0` Rudy Choirudin — es pisang ijo | Recipe | Ingredients in 4 groups (BAHAN 1–4) + 7 numbered steps. Shop links removed |
 | 4 | `n1j8vqOqcYg` gameranx — 20 horror games | List | 20 named items from chapters (Intro/Bonus kept as non-ranked) |

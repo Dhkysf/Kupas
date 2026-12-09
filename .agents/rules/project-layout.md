@@ -25,7 +25,7 @@ src/
     transcript.js           transcript normalization
     text.js                 formatTime, parseTimestamp, findTimestamps, parseTimestampList, cleanDescription
     overview.js             isSeekable, buildOverview, overviewToText
-    recipe.js               (P05)
+    recipe.js               extractRecipe, recipeToText
     list.js                 (P06)
     review.js               (P07)
     classify.js             (P08)

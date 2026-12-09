@@ -32,11 +32,11 @@ Keep the remaining lines in order with `t` = first timestamp on the line (or `nu
 - `buildOverview` returns `nav` (chapters when present, otherwise `timestampList`) and `navDuplicates` (`true` when chapters and `timestampList` have the same times).
 
 ## Recipe
-- **Ingredient line:** starts with a quantity (`2`, `1/2`, `½`, `1,5`, `2-3`, `-135 ml` → strip the leading dash) and/or contains a unit. Units ID: gr, g, gram, kg, ons, ml, l, liter, sdm, sdt, sendok, gelas, cangkir, butir, buah, biji, siung, ruas, lembar, batang, ekor, potong, bungkus, saset, sachet, secukupnya, sejumput. EN: g, kg, ml, l, cup(s), tbsp, tsp, oz, lb, pinch, clove(s), piece(s), slice(s), to taste.
-- **Group header:** a short line ending with `:` or a short all-caps line (`BAHAN 1 :`, `Bumbu halus :`, `Sambal rawit :`, `Ingredients`, `For the sauce:`). A lone `-` line is a group break. Header text is shown as written.
-- **Steps:** the block after a header matching `cara membuat|cara memasak|cara bikin|langkah|instructions|method|directions|steps`, numbered or one step per line, until the next header or noise.
-- **Fallbacks, in order:** steps not written → creator chapters as an outline (warning `steps_not_written`) → transcript lines containing a unit or a cooking verb (masukkan, aduk, goreng, panggang, kukus, rebus, tumis, add, mix, bake, fry, boil) with timestamps, max 20.
-- Ingredients can also come from a pinned/creator comment when the description has none.
+- **Work on `overview.description.kept`**, never on the raw description. Strip a leading bullet (`-`, `•`, `*`) for display only; keep the original line in `detail.raw`.
+- **Ingredient line:** after stripping a leading bullet, starts with a quantity (`2`, `1/2`, `½`, `2,5`, `1.5`, `2-3`, `135`) and/or contains a `LEXICON.units` word, AND is short (≤ 10 words), AND has no timestamp (`findTimestamps` empty), AND is not a numbered step (`1. Campur ...`, `2) ...`).
+- **Block acceptance & groups:** accept candidate lines only after a `LEXICON.ingredientHeaders` header or when ≥ 3 candidate lines are consecutive. A header line (ends with `:`, or contains `:` with a 1–4 word non-quantity prefix, or short all-caps) followed by ≥ 1 ingredient starts a group with title as written. Blank lines inside a block do not end it when the next line is an ingredient; lone `-` ends a group; headers with no ingredients after them are ignored.
+- **Steps:** block after `LEXICON.recipeStepHeaders`, or ≥ 3 sequentially numbered lines (`1.`, `2.`, `3.`) averaging > 30 chars (`source: "description"`).
+- **Fallbacks & warnings:** when no written steps: (a) chapters (`steps_not_written`); (b) loaded transcript segments matching a unit or `LEXICON.cookingVerbs`, max 20, sorted by time (`steps_from_transcript`); (c) nothing → `steps_not_written` + `needsTranscript: true`. Ingredients may fall back to `comment_pinned` / `comment_creator` when the description has none. `hasRecipe = totalIngredients >= 3 || writtenSteps.length > 0`. `Kupas.recipeToText(recipe, labels)` formats Ingredients + Steps for Copy.
 
 ## List
 - **Priority:** creator chapters with names → description timestamp list → pinned/creator comment list → viewer comment with the most likes that has a timestamp list or a numbered list of ≥ 5 → chapters without names.

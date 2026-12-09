@@ -2,10 +2,12 @@
 
 ## Current state
 
-- **Phase:** P04b complete — Panel framework (tabs, Overview rendering, click-to-seek, Copy button).
-- **Next:** P05 — Recipe mode (`src/core/recipe.js`, Recipe tab).
+- **Phase:** P05 complete — Recipe mode (`src/core/recipe.js`, Recipe tab, transcript fallback, Copy switch).
+- **Next:** P06 — List mode (`src/core/list.js`, List tab).
 
 ## Done
+
+- P05 (Recipe mode): added `Kupas.LEXICON.ingredientHeaders` (`src/core/lexicon.js`), `Kupas.extractRecipe` + `Kupas.recipeToText` (`src/core/recipe.js`), `Recipe` tab + transcript fallback + Copy switch (`src/panel/panel.js`, `panel.css.js`, EN/ID locales), `tools/preview.html` cooking transcript sample lines, `recipe_test.js`, and `recipe` expectations in `fixtures_test.js` + all 10 `expected.json` files.
 
 - P04b (Panel framework): added `Kupas.isSeekable`, `nav`, and `navDuplicates` to `src/core/overview.js`; added `Kupas.getCachedTranscript` in `src/content/transcript.js` and passed cached transcript in `src/content/main.js`; turned `src/panel/panel.js` + `panel.css.js` into a tabbed drawer (`Overview` + `Data` with ARIA tabs and keyboard navigation, click-to-seek item rows, description/notes collapse + removed-lines toggle, 200-row paged transcript, and plain-text `Copy` button); updated EN/ID locales, `tools/preview.html` + `chrome_stub.js`, `overview_test.js`, `fixtures_test.js`, and all 10 `expected.json` files. Follow-up fixes: `overviewToText` now labels single-source sections once and turns lone `-` into blank lines; Overview Description renders inline clickable timestamps without duplicate prefixes, places toggles on separate rows, and truncates removed lines with ellipsis; `transcript.js` scopes description expand/collapse to visible `ytd-text-inline-expander > tp-yt-paper-button` and collapses via the same expander.
 
@@ -26,7 +28,7 @@
 - [x] P03 Transcript reader (ADR-12)
 - [x] P04 Overview core logic + transcript reader fixes
 - [x] P04b Panel framework (tabs, Overview rendering, click-to-seek, Copy)
-- [ ] P05 Recipe mode
+- [x] P05 Recipe mode
 - [ ] P06 List mode
 - [ ] P07 Review mode
 - [ ] P08 Classifier + polish
@@ -35,13 +37,14 @@
 
 ## Open manual checks (owner)
 
+- P05 (Chrome, then Edge): Reload → refresh YouTube → Recipe tab on `LCx46_E4th0` (4 groups + 7 steps), `5zHFg0F1_Ao` (3 groups + chapter outline, click a step time → jumps), `PzSHErWPv1M` (9 ingredients, then "Load transcript" → spoken steps appear), and one non-recipe video (honest "no recipe" line) → Copy on Rudy → paste into Notepad.
 - P04b (Chrome, then Edge): Reload → refresh YouTube → `5zHFg0F1_Ao` (5 chapters once, inline clickable timestamps in Description, separate-row toggles, single-line ellipsis on removed lines, Copy → Notepad) → `RcakhQN0lOM` (links-only notice, removed lines toggle, Load transcript + seek) → `0QqQwvTf1vY` (pinned creator note + Data tab).
 - P04/transcript collapse: Reload extension → refresh YouTube → `LCx46_E4th0` with description collapsed → "Load transcript" → description is collapsed again and page did not jump; then open description by hand → Refresh in drawer → "Load transcript" → description stays open.
 - P02b/P03b: Edge and logged-out runs still open.
 
 ## Known issues
 
-None.
+- Live (2026-12-10, Chrome): after Load transcript the description stays expanded on `LCx46_E4th0` even after P04c — deferred by the owner; next step is a read-only console check of whether the transcript button was already visible (so Kupas never expanded) or YouTube re-expands it.
 
 ## Backlog (not in v0.1)
 
