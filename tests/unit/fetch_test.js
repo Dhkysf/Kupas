@@ -256,4 +256,43 @@ module.exports = (test, assert) => {
     assert.equal(res.comments.ok, false);
     assert.equal(res.comments.reason, "network");
   });
+
+  test("fetch: transient comment failures are not cached; no_comments stays cached", async () => {
+    let watchCalls = 0;
+    const Kupas = loadWithContent(["src/content/fetch.js"], {
+      fetch: async (url) => {
+        if (url.includes("/watch")) {
+          watchCalls += 1;
+          return okText(makeWatchHtml("jjjjjjjjjjj"));
+        }
+        if (watchCalls === 1) return { ok: false, status: 500, json: async () => ({}) };
+        return okJson(makeCommentsJson("Recovered"));
+      }
+    });
+
+    const first = await Kupas.loadVideo("jjjjjjjjjjj");
+    assert.equal(first.comments.ok, false);
+    assert.equal(first.comments.reason, "network");
+
+    const second = await Kupas.loadVideo("jjjjjjjjjjj");
+    assert.equal(second.comments.ok, true);
+    assert.equal(watchCalls, 2);
+
+    let noComWatchCalls = 0;
+    const KupasNoCom = loadWithContent(["src/content/fetch.js"], {
+      fetch: async (url) => {
+        if (url.includes("/watch")) {
+          noComWatchCalls += 1;
+          return okText(makeWatchHtml("kkkkkkkkkkk", { withComments: false }));
+        }
+        return okJson({});
+      }
+    });
+
+    const r1 = await KupasNoCom.loadVideo("kkkkkkkkkkk");
+    const r2 = await KupasNoCom.loadVideo("kkkkkkkkkkk");
+    assert.equal(r1.comments.reason, "no_comments");
+    assert.equal(r2.comments.reason, "no_comments");
+    assert.equal(noComWatchCalls, 1);
+  });
 };

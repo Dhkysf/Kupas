@@ -4,7 +4,16 @@
   const Kupas = (globalThis.Kupas = globalThis.Kupas || {});
   const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
   const TIMEOUT_MS = 15000;
+  const TRANSIENT_COMMENT_REASONS = new Set(["network", "timeout", "blocked"]);
   const cache = new Map();
+
+  function shouldCache(res) {
+    if (!res || !res.ok) return false;
+    if (res.comments && !res.comments.ok && TRANSIENT_COMMENT_REASONS.has(res.comments.reason)) {
+      return false;
+    }
+    return true;
+  }
 
   function isBlockedStatus(status) {
     return status === 401 || status === 403 || status === 429;
@@ -130,7 +139,7 @@
     }
 
     const promise = performLoad(videoId).then((res) => {
-      if (!res.ok && cache.get(videoId) === promise) {
+      if (!shouldCache(res) && cache.get(videoId) === promise) {
         cache.delete(videoId);
       }
       return res;
