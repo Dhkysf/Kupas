@@ -78,6 +78,7 @@
     <div id="movie_player">
       <video controls width="640" height="360"></video>
     </div>
+    <p id="preview-seek-log">Last seek: none</p>
     <div id="description">
       <button id="expand" type="button">Show more</button>
       <div id="fake-desc-expanded" hidden>
@@ -217,11 +218,11 @@
         placeholder.textContent = "Chapters view";
         list.appendChild(placeholder);
       } else if (panelMode === "lazy") {
-        let rendered = 30;
-        fillRows(30, "view_model", 0);
+        let rendered = 60;
+        fillRows(60, "view_model", 0);
         list.addEventListener("scroll", () => {
-          if (rendered < 120 && list.scrollTop + list.clientHeight >= list.scrollHeight - 4) {
-            const batch = Math.min(30, 120 - rendered);
+          if (rendered < 240 && list.scrollTop + list.clientHeight >= list.scrollHeight - 4) {
+            const batch = Math.min(60, 240 - rendered);
             fillRows(batch, "view_model", rendered);
             rendered += batch;
           }
@@ -258,6 +259,24 @@
       await chrome.__ready;
       Kupas._setPreviewUrl("https://www.youtube.com/");
     });
+
+    (function installSeekSpy() {
+      const video = document.querySelector("#movie_player video");
+      const log = document.getElementById("preview-seek-log");
+      if (!video || !log) return;
+      let storedTime = 0;
+      Object.defineProperty(video, "currentTime", {
+        configurable: true,
+        get() {
+          return storedTime;
+        },
+        set(val) {
+          storedTime = Number(val) || 0;
+          window.__kupasLastSeek = storedTime;
+          log.textContent = `Last seek: ${storedTime}s`;
+        }
+      });
+    })();
   </script>
 </body>
 </html>

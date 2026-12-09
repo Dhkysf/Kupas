@@ -154,4 +154,22 @@
     fakeUrl = url;
     document.dispatchEvent(new Event("yt-navigate-finish"));
   };
+
+  const clipboardMode = params.get("clipboard") || "";
+  const stubClipboard = {
+    async writeText(text) {
+      if (clipboardMode === "fail") {
+        throw new Error("Clipboard write failed");
+      }
+      globalThis.__kupasLastCopied = String(text);
+    }
+  };
+  try {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: stubClipboard
+    });
+  } catch {
+    // Ignore if navigator.clipboard is non-configurable.
+  }
 })();
