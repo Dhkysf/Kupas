@@ -111,6 +111,18 @@
       "directions",
       "steps"
     ]),
+    ingredientHeaders: Object.freeze([
+      "resep",
+      "resepnya",
+      "bahan",
+      "bahan-bahan",
+      "bumbu",
+      "bumbu halus",
+      "sambal",
+      "saus",
+      "ingredients",
+      "for the"
+    ]),
     reviewKeywords: Object.freeze([
       "kesimpulan",
       "minus",

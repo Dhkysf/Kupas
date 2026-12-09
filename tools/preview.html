@@ -130,6 +130,7 @@
   <script src="../src/core/comments.js"></script>
   <script src="../src/core/transcript.js"></script>
   <script src="../src/core/overview.js"></script>
+  <script src="../src/core/recipe.js"></script>
   <script src="../src/content/fetch.js"></script>
   <script src="../src/content/transcript.js"></script>
   <script src="../src/content/main.js"></script>
@@ -179,7 +180,12 @@
 
     function makeFakeRow(i, layout) {
       const timeText = fmtSec(i * 5);
-      const lineText = `Sample transcript line ${i + 1}`;
+      const cookingLines = {
+        1: "Pertama masukkan 135 ml susu cair dan keju parut",
+        3: "Aduk rata adonan lalu panggang di oven",
+        6: "Tambahkan 1/2 sdt vanila dan gula pasir"
+      };
+      const lineText = cookingLines[i] || `Sample transcript line ${i + 1}`;
       if (layout === "legacy") {
         const row = document.createElement("ytd-transcript-segment-renderer");
         const ts = document.createElement("div");

@@ -35,6 +35,7 @@
         "src/core/comments.js",
         "src/core/transcript.js",
         "src/core/overview.js",
+        "src/core/recipe.js",
         "src/content/fetch.js",
         "src/content/transcript.js",
         "src/content/main.js",
