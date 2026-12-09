@@ -29,13 +29,16 @@ Facts below were measured on 10 real videos on 2026-12-08. YouTube changes these
 - Like counts are localised strings: `"2,8 rb"`, `"1,5 rb"`, `"1.5K"`, `"12"`, `""`. Parse them in `src/core/numbers.js` (rb/K = thousand, jt/M = million, comma or dot decimal); empty = 0.
 - Do not keep author names: the panel shows "creator", "pinned", or "viewer", never the commenter's name.
 
-## Transcript (NOT verified yet — P03 spike landed; P03b decides)
-P03 added a temporary "Run transcript test" button (`Kupas.testTranscript`) in the debug drawer that probes `timedtext`, `get_transcript`, and `get_transcript_omit` in order. Results from the owner's browser will be recorded in an ADR in `docs/DECISIONS.md` in P03b.
-Candidates, to be tried in the owner's browser in this order:
-1. `captionTracks[].baseUrl` + `&fmt=json3` → `events[].segs[].utf8`, `tStartMs`.
-2. `POST /youtubei/v1/get_transcript` with `{ context, params }` → `transcriptSegmentRenderer` (`startMs`, `snippet`).
-3. Open YouTube's own transcript panel and read `ytd-transcript-segment-renderer` nodes (last resort; touches YouTube UI).
-Prefer a manual track in the video's language over `asr`. Record the chosen method and why in `docs/DECISIONS.md`.
+## Transcript (ADR-12)
+- Read from YouTube's own transcript engagement panel on the page (`src/content/transcript.js`), only on user click. No network request is made for the transcript.
+- **Dead direct methods** (measured 2026-12-10, logged in, Chrome, 4 videos): `timedtext` `&fmt=json3` → HTTP 200 with 0 bytes; `youtubei/v1/get_transcript` → HTTP 400 (with and without credentials). Never fake or generate YouTube tokens.
+- **Selectors** (all in `SELECTORS` at the top of `src/content/transcript.js`):
+  - Open button: `ytd-video-description-transcript-section-renderer button` (pick first visible; if missing, click `#description #expand` once and re-check).
+  - Chips: if the "In this video" panel opens, click the Transcript chip.
+  - Rows: `transcript-segment-view-model` (`.ytwTranscriptSegmentViewModelTimestamp` + `span[role="text"]`, ignoring `.ytwTranscriptSegmentViewModelTimestampA11yLabel`), falling back to legacy `ytd-transcript-segment-renderer` (`.segment-timestamp` + `.segment-text`).
+  - Lazy list: scroll the rows' scrollable ancestor to the bottom in steps (≤ 20 s, ≤ 5000 rows, 2 stable checks), then normalize via `Kupas.normalizeTranscript`.
+  - Cleanup: if Kupas opened the panel, click its close button (`#visibility-button button`, `button[aria-label='Close']` / `'Tutup'`) in `finally` and restore `window.scrollY` + focus.
+- **Failure reasons:** `no_transcript_button`, `panel_timeout`, `no_rows`, `video_changed`. Verify selectors on a live page when rows come back zero.
 
 ## Parsing rules
 - Known paths first; a recursive `walk(obj, key)` only as a fallback.

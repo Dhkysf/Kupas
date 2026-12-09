@@ -24,7 +24,7 @@ description: Manifest V3, permissions, toolbar/shortcut, YouTube SPA navigation,
 - Host element `<div id="kupas-root">` appended to `document.body`, `attachShadow({ mode: "open" })`. All CSS lives in `src/panel/panel.css.js` as a string constant, injected into a `<style>` inside the shadow root (no `web_accessible_resources` needed).
 - Fixed on the right, width 380 px (max 90 vw), full height below YouTube's masthead, scrollable. Close button + `Escape` closes. Focus moves into the drawer when opened and back when closed.
 - Theme: YouTube sets `html[dark]` for dark mode. Mirror it with a `data-theme` attribute on the host; colours must pass WCAG AA in both themes.
-- Never change YouTube's own DOM besides adding the host element.
+- Never change YouTube's own DOM besides adding the host element, except the ADR-12 transcript panel interaction (clicking YouTube's "Show transcript" / Transcript chip / panel close button only on user request, and restoring scroll + focus).
 
 ## Seeking and copying
 - Click on a timestamp: `const v = document.querySelector("#movie_player video") || document.querySelector("video"); v.currentTime = t;` Do not call `play()`/`pause()`.

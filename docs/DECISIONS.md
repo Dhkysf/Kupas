@@ -26,12 +26,13 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 - **Decision:** On panel open, the content script fetches `https://www.youtube.com/watch?v=<id>` (same origin) and parses `ytInitialData` / `ytInitialPlayerResponse` from the HTML; comments via `youtubei/v1/next`.
 - **Why:** Content scripts run in an isolated world and cannot read page variables; after in-app navigation the page's initial data is stale. The same parser works on saved fixtures in Node.
 - **Rejected:** MAIN-world script injection (more moving parts); scraping the rendered DOM (changes often, lazy-loaded).
-- **Status:** Implemented in P02b; confirmed on the owner's browser: pending.
+- **Status:** Implemented in P02b; watch page + comments confirmed on the owner's browser (logged in, Chrome, 2026-12-10).
 
 ## ADR-06: Drawer panel inside the page (Shadow DOM), opened from the toolbar
 - **Decision:** A fixed right-side drawer in a Shadow DOM, toggled by the toolbar button or a keyboard shortcut. No button injected into YouTube's own UI in v0.1.
 - **Why:** Clicking a timestamp must seek the video in the same page (a popup closes on click); Shadow DOM isolates our CSS; not touching YouTube's layout means fewer breakages.
 - **Rejected:** Popup (closes), `chrome.sidePanel` (separate page, cannot seek directly, Edge differences).
+- **Status:** Amended by ADR-12 (Kupas may click YouTube's transcript button and its panel close button, only on the user's request, and restores the state).
 
 ## ADR-07: On-demand, polite requests
 - **Decision:** Requests only when the panel opens or the user presses Refresh: 1 watch page + 1 comments page + 1 transcript per video, cached per video ID for the tab's life, at most 1 retry (plus a single `credentials: "omit"` retry on comments HTTP 401/403).
@@ -53,3 +54,9 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 ## ADR-11: Comments — first page only in v0.1
 - **Decision:** Read only the first page of top comments (about 20).
 - **Why:** Enough for the acceptance set (useful comments are pinned or top-liked); keeps requests to one.
+
+## ADR-12: Transcript from YouTube's own transcript panel
+- **Decision:** Read transcripts from YouTube's own engagement panel on the page (`src/content/transcript.js`), only when the user clicks to load them. If the panel is not already open, click YouTube's "Show transcript" button (expanding `#description #expand` once if needed), select the Transcript chip if the "In this video" panel opens, scroll any lazy list, normalize rows in `src/core/transcript.js`, and close the panel again (restoring `window.scrollY` and focus). If the user already opened the panel, leave it open.
+- **Why:** Owner's live test on 2026-12-10 (logged in, Chrome, 4 videos) showed both direct methods are dead for an extension: `timedtext` (`&fmt=json3`) returned HTTP 200 with 0 bytes, and `youtubei/v1/get_transcript` returned HTTP 400 both with and without credentials.
+- **Rejected:** `timedtext` json3 (0 bytes), `youtubei/v1/get_transcript` (HTTP 400; faking/generating YouTube tokens is out of bounds).
+- **Consequences:** User-triggered only (ADR-07), brief UI change when Kupas opens/closes YouTube's panel, and breaks if YouTube redesigns its panel DOM — all selectors live in one `SELECTORS` constant in `src/content/transcript.js` (update via `fix-extraction` skill). Amends ADR-06.
