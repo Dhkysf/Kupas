@@ -34,6 +34,7 @@
         "src/core/comments.js",
         "src/core/transcript.js",
         "src/content/fetch.js",
+        "src/content/transcript.js",
         "src/content/main.js",
         "src/panel/panel.css.js",
         "src/panel/panel.js"

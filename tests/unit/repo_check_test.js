@@ -29,6 +29,8 @@ module.exports = (test, assert) => {
 
     const forbidden = /\b(innerHTML|outerHTML|insertAdjacentHTML|eval)\b|\bnew\s+Function\b/;
     const fetchRe = /\bfetch\s*\(/;
+    const clickRe = /\.click\s*\(/;
+    const straySelectorRe = /\.(?:querySelector|querySelectorAll|closest|matches)\s*\(\s*["'`]/;
     const urlRe = /https?:\/\/([^\s"'`<>)]+)/g;
 
     for (const file of srcFiles) {
@@ -37,6 +39,11 @@ module.exports = (test, assert) => {
       assert.ok(!forbidden.test(text), `Forbidden API found in ${rel}`);
       if (rel !== "src/content/fetch.js") {
         assert.ok(!fetchRe.test(text), `fetch() is only allowed in src/content/fetch.js, found in ${rel}`);
+      }
+      if (rel !== "src/content/transcript.js") {
+        assert.ok(!clickRe.test(text), `.click() is only allowed in src/content/transcript.js, found in ${rel}`);
+      } else {
+        assert.ok(!straySelectorRe.test(text), `Selector literal outside SELECTORS found in ${rel}`);
       }
 
       for (const m of text.matchAll(urlRe)) {
@@ -101,7 +108,7 @@ module.exports = (test, assert) => {
 
     for (const file of walk(path.join(ROOT, "src"), new Set([".js"]))) {
       const text = fs.readFileSync(file, "utf8");
-      for (const m of text.matchAll(/(?:\bt|getMessage)\(\s*["']([a-z0-9_]+)["']\s*\)/g)) {
+      for (const m of text.matchAll(/(?:\bt|getMessage)\(\s*["']([a-z0-9_]+)["']\s*[,)]/g)) {
         usedKeys.add(m[1]);
       }
       for (const m of text.matchAll(/__MSG_([a-z0-9_]+)__/g)) {

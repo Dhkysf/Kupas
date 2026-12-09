@@ -5,120 +5,49 @@ const { loadCore } = require("../helpers/harness");
 const plain = (v) => JSON.parse(JSON.stringify(v));
 
 module.exports = (test, assert) => {
-  test("parseTimedText: parses json3 events, joins segs, normalizes newlines, drops invalid", () => {
+  test("parseTimestamp: parses m:ss and h:mm:ss with surrounding whitespace", () => {
     const Kupas = loadCore();
-    const json = {
-      events: [
-        { tStartMs: 1500, segs: [{ utf8: "Hello\n" }, { utf8: "world  " }] },
-        { tStartMs: 0, segs: [{ utf8: "Start" }] },
-        { tStartMs: 3000, segs: [{ utf8: "  \n  " }] },
-        { tStartMs: 4000 },
-        { segs: [{ utf8: "no time" }] },
-        { tStartMs: null, segs: [{ utf8: "null time" }] },
-        { tStartMs: "", segs: [{ utf8: "empty time" }] },
-        { tStartMs: -100, segs: [{ utf8: "neg time" }] },
-        { tStartMs: "abc", segs: [{ utf8: "bad time" }] },
-        null
-      ]
-    };
+    assert.equal(Kupas.parseTimestamp("0:00"), 0);
+    assert.equal(Kupas.parseTimestamp("0:05"), 5);
+    assert.equal(Kupas.parseTimestamp("12:34"), 754);
+    assert.equal(Kupas.parseTimestamp("100:00"), 6000);
+    assert.equal(Kupas.parseTimestamp("1:02:03"), 3723);
+    assert.equal(Kupas.parseTimestamp("  0:05 \n"), 5);
+    assert.equal(Kupas.parseTimestamp("\t1:02:03\r\n"), 3723);
+  });
 
-    assert.deepEqual(plain(Kupas.parseTimedText(json)), [
-      { t: 1.5, text: "Hello world" },
-      { t: 0, text: "Start" }
+  test("parseTimestamp: returns null for invalid inputs", () => {
+    const Kupas = loadCore();
+    for (const bad of ["", "   ", "abc", "0:60", "1:60:00", "1:5", "-1:00", "1:02:03:04", null, undefined, 42, {}]) {
+      assert.equal(Kupas.parseTimestamp(bad), null);
+    }
+  });
+
+  test("normalizeTranscript: collapses whitespace, drops invalid/empty, sorts, deduplicates consecutive", () => {
+    const Kupas = loadCore();
+    const rows = [
+      { time: "0:12", text: "Second\n  line  here" },
+      { time: "0:05", text: "First" },
+      { time: "0:05", text: "First" },
+      { time: "0:05", text: "Different at same t" },
+      { time: "0:20", text: "   \n\t  " },
+      { time: "bad", text: "Invalid time" },
+      { text: "Missing time" },
+      null,
+      { time: "0:12", text: "Second line here" }
+    ];
+
+    assert.deepEqual(plain(Kupas.normalizeTranscript(rows)), [
+      { t: 5, text: "First" },
+      { t: 5, text: "Different at same t" },
+      { t: 12, text: "Second line here" }
     ]);
   });
 
-  test("parseTimedText: handles empty events and unknown shapes without throwing", () => {
+  test("normalizeTranscript: never throws on non-array or junk inputs", () => {
     const Kupas = loadCore();
-    assert.deepEqual(plain(Kupas.parseTimedText({ events: [] })), []);
-    assert.deepEqual(plain(Kupas.parseTimedText(null)), []);
-    assert.deepEqual(plain(Kupas.parseTimedText(undefined)), []);
-    assert.deepEqual(plain(Kupas.parseTimedText(42)), []);
-    assert.deepEqual(plain(Kupas.parseTimedText("x")), []);
-    assert.deepEqual(plain(Kupas.parseTimedText({})), []);
-    assert.deepEqual(plain(Kupas.parseTimedText({ events: "bad" })), []);
-  });
-
-  test("parseTranscriptPanel: parses nested transcriptSegmentRenderer items", () => {
-    const Kupas = loadCore();
-    const json = {
-      actions: [
-        {
-          updateEngagementPanelAction: {
-            content: {
-              transcriptRenderer: {
-                content: {
-                  transcriptSearchPanelRenderer: {
-                    body: {
-                      transcriptSegmentListRenderer: {
-                        initialSegments: [
-                          {
-                            transcriptSegmentRenderer: {
-                              startMs: "2500",
-                              snippet: { runs: [{ text: "First\n" }, { text: "line " }] }
-                            }
-                          },
-                          {
-                            transcriptSegmentRenderer: {
-                              startMs: 5000,
-                              snippet: { simpleText: "  Second line  " }
-                            }
-                          },
-                          {
-                            transcriptSegmentRenderer: {
-                              startMs: "7000",
-                              snippet: { simpleText: " \n " }
-                            }
-                          },
-                          {
-                            transcriptSegmentRenderer: {
-                              startMs: "-5",
-                              snippet: { simpleText: "negative" }
-                            }
-                          },
-                          {
-                            transcriptSegmentRenderer: {
-                              snippet: { simpleText: "missing time" }
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    };
-
-    assert.deepEqual(plain(Kupas.parseTranscriptPanel(json)), [
-      { t: 2.5, text: "First line" },
-      { t: 5, text: "Second line" }
-    ]);
-  });
-
-  test("parseTranscriptPanel: handles unknown shapes without throwing", () => {
-    const Kupas = loadCore();
-    assert.deepEqual(plain(Kupas.parseTranscriptPanel(null)), []);
-    assert.deepEqual(plain(Kupas.parseTranscriptPanel(undefined)), []);
-    assert.deepEqual(plain(Kupas.parseTranscriptPanel(42)), []);
-    assert.deepEqual(plain(Kupas.parseTranscriptPanel("x")), []);
-    assert.deepEqual(plain(Kupas.parseTranscriptPanel({})), []);
-  });
-
-  test("pickCaptionTrack: prefers manual over asr, preserves order, handles empty/invalid", () => {
-    const Kupas = loadCore();
-    const asrEn = { languageCode: "en", kind: "asr", baseUrl: "/a" };
-    const manualId = { languageCode: "id", kind: "manual", baseUrl: "/b" };
-    const manualEn = { languageCode: "en", baseUrl: "/c" };
-    const asrId = { languageCode: "id", kind: "asr", baseUrl: "/d" };
-
-    assert.deepEqual(Kupas.pickCaptionTrack([asrEn, manualId, manualEn]), manualId);
-    assert.deepEqual(Kupas.pickCaptionTrack([asrEn, asrId]), asrEn);
-    assert.equal(Kupas.pickCaptionTrack([]), null);
-    assert.equal(Kupas.pickCaptionTrack(null), null);
-    assert.equal(Kupas.pickCaptionTrack("bad"), null);
+    for (const bad of [null, undefined, 42, "str", {}]) {
+      assert.deepEqual(plain(Kupas.normalizeTranscript(bad)), []);
+    }
   });
 };

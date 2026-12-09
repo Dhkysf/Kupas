@@ -2,58 +2,47 @@
   "use strict";
 
   const Kupas = (globalThis.Kupas = globalThis.Kupas || {});
+  const MSS_RE = /^(\d+):([0-5]\d)$/;
+  const HMMSS_RE = /^(\d+):([0-5]\d):([0-5]\d)$/;
 
-  function parseMs(raw) {
-    if (raw == null || raw === "") return null;
-    const ms = Number(raw);
-    return Number.isFinite(ms) && ms >= 0 ? ms : null;
-  }
+  Kupas.parseTimestamp = function parseTimestamp(str) {
+    if (typeof str !== "string") return null;
+    const s = str.trim();
+    let m = MSS_RE.exec(s);
+    if (m) {
+      const sec = Number(m[1]) * 60 + Number(m[2]);
+      return Number.isSafeInteger(sec) ? sec : null;
+    }
+    m = HMMSS_RE.exec(s);
+    if (m) {
+      const sec = Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+      return Number.isSafeInteger(sec) ? sec : null;
+    }
+    return null;
+  };
 
-  function cleanText(str) {
-    return str.replace(/\r?\n/g, " ").trim();
-  }
-
-  Kupas.parseTimedText = function parseTimedText(json) {
+  Kupas.normalizeTranscript = function normalizeTranscript(rows) {
     try {
-      if (!json || !Array.isArray(json.events)) return [];
+      if (!Array.isArray(rows)) return [];
+      const parsed = [];
+      for (const row of rows) {
+        if (!row || typeof row !== "object") continue;
+        const t = Kupas.parseTimestamp(row.time);
+        if (t === null) continue;
+        const text = typeof row.text === "string" ? row.text.replace(/\s+/g, " ").trim() : "";
+        if (!text) continue;
+        parsed.push({ t, text });
+      }
+      parsed.sort((a, b) => a.t - b.t);
       const out = [];
-      for (const ev of json.events) {
-        if (!ev || !Array.isArray(ev.segs)) continue;
-        const ms = parseMs(ev.tStartMs);
-        if (ms === null) continue;
-        const joined = ev.segs
-          .map((s) => (s && typeof s.utf8 === "string" ? s.utf8 : ""))
-          .join("");
-        const text = cleanText(joined);
-        if (text) out.push({ t: ms / 1000, text });
+      for (const item of parsed) {
+        const prev = out[out.length - 1];
+        if (prev && prev.t === item.t && prev.text === item.text) continue;
+        out.push(item);
       }
       return out;
     } catch {
       return [];
     }
-  };
-
-  Kupas.parseTranscriptPanel = function parseTranscriptPanel(json) {
-    try {
-      const renderers = Kupas._walk(json, "transcriptSegmentRenderer");
-      const out = [];
-      for (const r of renderers) {
-        if (!r || typeof r !== "object") continue;
-        const ms = parseMs(r.startMs);
-        if (ms === null) continue;
-        const text = cleanText(Kupas.textOf(r.snippet));
-        if (text) out.push({ t: ms / 1000, text });
-      }
-      return out;
-    } catch {
-      return [];
-    }
-  };
-
-  Kupas.pickCaptionTrack = function pickCaptionTrack(tracks) {
-    if (!Array.isArray(tracks)) return null;
-    const valid = tracks.filter((tr) => tr && typeof tr === "object");
-    if (valid.length === 0) return null;
-    return valid.find((tr) => tr.kind !== "asr") || valid[0];
   };
 })();
