@@ -78,6 +78,14 @@ module.exports = (test, assert) => {
     const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
     assert.deepEqual(manifest.permissions, ["storage"]);
     assert.deepEqual(manifest.host_permissions, ["https://www.youtube.com/*"]);
+    assert.equal(manifest.minimum_chrome_version, "121");
+    assert.equal(typeof manifest.background?.service_worker, "string");
+    assert.ok(Array.isArray(manifest.background?.scripts), "manifest.background.scripts must be an array");
+    assert.equal(manifest.background.scripts.length, 1);
+    assert.equal(manifest.background.scripts[0], manifest.background.service_worker);
+    assert.equal(manifest.browser_specific_settings?.gecko?.id, "kupas@dhkysf");
+    assert.equal(manifest.browser_specific_settings?.gecko?.strict_min_version, "140.0");
+    assert.deepEqual(manifest.browser_specific_settings?.gecko?.data_collection_permissions?.required, ["none"]);
 
     const scripts = [manifest.background.service_worker, ...manifest.content_scripts[0].js];
     for (const rel of scripts) {
