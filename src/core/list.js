@@ -198,32 +198,53 @@
       const rankedChapters = [];
       const nonRankedRe = getNonRankedRe();
 
-      for (const ch of overview.chapters) {
+      const parsedChapters = overview.chapters.map((ch) => {
         const seekableT = Kupas.isSeekable(ch.t, len) ? ch.t : null;
         if (nonRankedRe.test(ch.text)) {
-          nonRanked.push({
-            text: ch.text,
-            t: seekableT,
-            source: ch.source,
-            detail: { rank: null }
-          });
-          continue;
+          return {
+            nonRanked: true,
+            item: {
+              text: ch.text,
+              t: seekableT,
+              source: ch.source,
+              detail: { rank: null }
+            }
+          };
         }
         const rankOnly = parseRankOnly(ch.text);
         if (rankOnly !== null) {
-          rankedChapters.push({
-            text: null,
-            t: seekableT,
-            source: ch.source,
-            detail: { rank: rankOnly, raw: ch.text }
-          });
-        } else {
-          rankedChapters.push({
+          return {
+            nonRanked: false,
+            item: {
+              text: null,
+              t: seekableT,
+              source: ch.source,
+              detail: { rank: rankOnly, raw: ch.text }
+            }
+          };
+        }
+        const pref = parseRankPrefix(ch.text);
+        return {
+          nonRanked: false,
+          item: {
             text: ch.text,
             t: seekableT,
             source: ch.source,
-            detail: { rank: null }
-          });
+            detail: { rank: pref ? pref.rank : null }
+          }
+        };
+      });
+
+      const candidateChapters = parsedChapters.filter((entry) => !entry.nonRanked);
+      const writtenRankCount = candidateChapters.filter((entry) => entry.item.detail.rank !== null).length;
+      const mostlyRanked =
+        candidateChapters.length >= 3 && writtenRankCount * 4 >= candidateChapters.length * 3;
+
+      for (const entry of parsedChapters) {
+        if (entry.nonRanked || (mostlyRanked && entry.item.detail.rank === null)) {
+          nonRanked.push(entry.item);
+        } else {
+          rankedChapters.push(entry.item);
         }
       }
 

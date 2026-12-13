@@ -250,4 +250,62 @@ module.exports = (test, assert) => {
     assert.ok(txt.includes("Viewer list · 77 likes — may be wrong\n1. One"));
     assert.equal(Kupas.listToText(null), "");
   });
+
+  test("extractList: moves unranked chapters to nonRanked when >= 75% carry a written rank", () => {
+    const res = Kupas.extractList({
+      watch: {
+        title: "Top 8 Games",
+        lengthSeconds: 120,
+        chapters: [
+          { title: "Opening", t: 0, source: "chapter" },
+          { title: "8. Alpha", t: 10, source: "chapter" },
+          { title: "7. Bravo", t: 20, source: "chapter" },
+          { title: "6. Charlie", t: 30, source: "chapter" },
+          { title: "5. Delta", t: 40, source: "chapter" },
+          { title: "4. Echo", t: 50, source: "chapter" },
+          { title: "3. Foxtrot", t: 60, source: "chapter" },
+          { title: "2. Golf", t: 70, source: "chapter" },
+          { title: "1. Hotel", t: 80, source: "chapter" },
+          { title: "Wrap-up", t: 90, source: "chapter" }
+        ]
+      }
+    });
+    assert.equal(res.hasList, true);
+    assert.equal(res.primary.items.length, 8);
+    assert.equal(res.primary.items[0].text, "8. Alpha");
+    assert.deepEqual(
+      plain(res.primary.items.map((x) => x.detail.rank)),
+      [8, 7, 6, 5, 4, 3, 2, 1]
+    );
+    assert.deepEqual(
+      plain(res.nonRanked.map((x) => x.text)),
+      ["Opening", "Wrap-up"]
+    );
+    assert.deepEqual(plain(res.warnings), []);
+  });
+
+  test("extractList: keeps unranked chapters in primary when < 75% carry a written rank", () => {
+    const res = Kupas.extractList({
+      watch: {
+        title: "Top 10 Games",
+        lengthSeconds: 120,
+        chapters: [
+          { title: "2. Alpha", t: 0, source: "chapter" },
+          { title: "Bravo", t: 10, source: "chapter" },
+          { title: "Charlie", t: 20, source: "chapter" },
+          { title: "Delta", t: 30, source: "chapter" },
+          { title: "Echo", t: 40, source: "chapter" },
+          { title: "Foxtrot", t: 50, source: "chapter" },
+          { title: "Golf", t: 60, source: "chapter" },
+          { title: "Hotel", t: 70, source: "chapter" },
+          { title: "India", t: 80, source: "chapter" },
+          { title: "1. Juliet", t: 90, source: "chapter" }
+        ]
+      }
+    });
+    assert.equal(res.hasList, true);
+    assert.equal(res.primary.items.length, 10);
+    assert.deepEqual(plain(res.nonRanked), []);
+    assert.deepEqual(plain(res.warnings), []);
+  });
 };
