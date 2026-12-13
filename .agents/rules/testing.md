@@ -22,7 +22,7 @@ description: Unit test rules: zero-dependency runner, offline fixtures with expe
   - `transcript.json` — optional, once P03 picks a method.
   - `expected.json` — human-reviewed expected output per mode (only the fields that matter: counts, first/last items, warnings, sources).
 - Captured only with `tools/capture_fixture.js` (see `.agents/skills/add-fixture/SKILL.md`). Raw captures go to git-ignored `tests/fixtures/raw/`.
-- `fixtures_test.js` runs the full pipeline on every fixture and compares with `expected.json`.
+- `fixtures_test.js` runs the full pipeline on all 11 offline fixtures (including `3_lLFXZEvs4`) and compares with `expected.json`.
 - **Changing an `expected.json`:** only when the owner agreed or the prompt says so. Print the old vs new values in the reply.
 
 ## Test files (`tests/unit/`)
