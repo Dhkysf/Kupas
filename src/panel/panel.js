@@ -214,6 +214,42 @@
     return li;
   }
 
+  async function copyText(text, container) {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch {
+        // Fall back to execCommand when Clipboard API is blocked (e.g. Firefox content script).
+      }
+    }
+    const target = container || (host && host.shadowRoot) || document.body;
+    if (!target || typeof document.createElement !== "function") {
+      throw new Error("Copy failed");
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.setAttribute("aria-hidden", "true");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    ta.style.opacity = "0";
+    target.appendChild(ta);
+    try {
+      ta.focus({ preventScroll: true });
+      ta.select();
+      if (typeof document.execCommand !== "function" || !document.execCommand("copy")) {
+        throw new Error("Copy failed");
+      }
+    } finally {
+      ta.remove();
+      if (copyBtn && copyBtn.isConnected && typeof copyBtn.focus === "function") {
+        copyBtn.focus({ preventScroll: true });
+      }
+    }
+  }
+
   async function handleCopy() {
     if (!currentState || !currentState.watch || !currentState.analysis) return;
     try {
@@ -264,7 +300,7 @@
               ? Kupas.reviewToText(review, labels)
               : Kupas.overviewToText(overview, labels);
       const text = [header, body].filter(Boolean).join("\n\n");
-      await navigator.clipboard.writeText(text);
+      await copyText(text);
       setStatus(t("panel_copied"));
     } catch {
       setStatus(t("panel_copy_failed"));
@@ -1356,5 +1392,5 @@
     }
   }
 
-  Kupas.panel = { toggle, render, close, isOpen, setSettings };
+  Kupas.panel = { toggle, render, close, isOpen, setSettings, copyText };
 })();
