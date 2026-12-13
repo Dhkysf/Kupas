@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dhkysf/Kupas/releases/latest"><img src="https://img.shields.io/badge/Download_v0.1.0-E8590C?style=for-the-badge" alt="Download Kupas v0.1.0"></a>
+  <a href="https://github.com/Dhkysf/Kupas/releases/latest"><img src="https://img.shields.io/badge/Download_v0.1.1-E8590C?style=for-the-badge" alt="Download Kupas v0.1.1"></a>
 </p>
 
 <p align="center">
@@ -49,17 +49,22 @@ Click the **Settings** gear in the drawer header to choose a fixed default tab o
 ## Install (GitHub Release)
 
 ### Chrome / Edge
-1. Download `kupas-0.1.0-chrome.zip` from [GitHub Releases](https://github.com/Dhkysf/Kupas/releases) and unzip it.
+1. Download `kupas-0.1.1-chrome.zip` from [GitHub Releases](https://github.com/Dhkysf/Kupas/releases) and unzip it.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Microsoft Edge).
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and select the unzipped folder.
 5. Pin **Kupas** from the Extensions menu so its toolbar icon is visible.
 
 ### Firefox (140+)
-1. Download `kupas-0.1.0-firefox.zip` from [GitHub Releases](https://github.com/Dhkysf/Kupas/releases) and unzip it.
+1. Download `kupas-0.1.1-firefox.zip` from [GitHub Releases](https://github.com/Dhkysf/Kupas/releases) and unzip it.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on…** and pick `manifest.json` inside the unzipped folder.
-4. Firefox Add-ons (AMO) listing: coming soon.
+
+## Browser stores
+
+- Chrome Web Store: coming soon.
+- Microsoft Edge Add-ons: coming soon.
+- Firefox Add-ons (AMO): coming soon.
 
 ## Install from source (development)
 

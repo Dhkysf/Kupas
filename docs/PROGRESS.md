@@ -2,11 +2,13 @@
 
 ## Current state
 
-- **Version:** 0.1.0
-- **Phase:** P10 release prep complete (2026-12-10) — pending owner's manual release steps.
-- **Next:** Owner runs `@release-checklist` §3–4 (Firefox 140+, Chrome, and Edge smoke test, tag, push, GitHub Release).
+- **Version:** 0.1.1
+- **Phase:** P11–P13 complete (2026-12-14) — pending owner's manual release & store submissions.
+- **Next:** Owner smoke-tests both `dist/kupas-0.1.1-chrome.zip` and `dist/kupas-0.1.1-firefox.zip`, tags/pushes/creates the GitHub Release, and submits to Chrome Web Store, Edge Add-ons, and Firefox AMO.
 
 ## Done
+
+- P13 (Release v0.1.1 prep): bumped `manifest.json` to `0.1.1` with `short_name: "Kupas"` and store-ready `ext_name` in EN/ID locales, updated `CHANGELOG.md` (`[0.1.1] - 2026-12-14`), rewrote `docs/STORE.md` with per-store submission copy and `docs/store/` asset mapping, updated `README.md`, and packed `kupas-0.1.1-chrome.zip` and `kupas-0.1.1-firefox.zip`.
 
 - Firefox support (ADR-14): added dual `background` keys (`service_worker` + `scripts`), `minimum_chrome_version` 121, and `browser_specific_settings.gecko` (`kupas@dhkysf`, `140.0`, `data_collection_permissions: { required: ["none"] }`) to `manifest.json`; updated `tools/pack.js` to build `dist/kupas-<ver>-chrome.zip` and `dist/kupas-<ver>-firefox.zip` in memory (`--target` optional); added `<textarea>` + `document.execCommand("copy")` fallback in `src/panel/panel.js` + `tests/unit/panel_copy_test.js`; updated `pack_test.js`, `repo_check_test.js`, and docs.
 
@@ -57,11 +59,14 @@
 - [x] P08 Classifier + polish
 - [x] P09 Audit + fixes
 - [x] P10 Release v0.1.0 (prep done; pending owner's manual release steps)
+- [x] P11 Firefox 140+ desktop support + dual-target `tools/pack.js`
+- [x] P12 Ranked-list chapter fix (75 % rule + `3_lLFXZEvs4` fixture)
+- [x] P13 Release v0.1.1 prep + store listing copy (`docs/STORE.md`)
 
 ## Open manual checks (owner)
 
 - **Smoke test (`@release-checklist` §3, Chrome AND Edge):**
-  - Remove the unpacked dev copy, unzip `dist/kupas-0.1.0.zip`, and load the unzipped folder.
+  - Remove the unpacked dev copy, unzip `dist/kupas-0.1.1-chrome.zip` (Chrome/Edge) or `dist/kupas-0.1.1-firefox.zip` (Firefox 140+), and load the unzipped folder.
   - Open each acceptance video from `docs/PLAN.md` §7: the drawer opens on the expected tab and shows the expected result.
   - Click a timestamp → the video jumps. Copy → clipboard has plain text.
   - Navigate from one video to another without reloading → the drawer updates.
