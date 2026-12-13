@@ -5,6 +5,7 @@ const path = require("node:path");
 const zlib = require("node:zlib");
 const crypto = require("node:crypto");
 
+const TARGETS = ["chrome", "firefox"];
 const FORBIDDEN_TOP = new Set(["tests", "tools", "docs", ".agents", "dist"]);
 const REQUIRED_FILES = ["manifest.json", "LICENSE", "PRIVACY.md"];
 const REQUIRED_DIRS = ["_locales", "src"];
@@ -198,7 +199,68 @@ function buildZip(entries) {
   return Buffer.concat([...localParts, centralBuf, eocd]);
 }
 
-function pack({ rootDir = path.resolve(__dirname, ".."), outDir } = {}) {
+function buildManifestForTarget(manifest, target) {
+  if (!TARGETS.includes(target)) {
+    throw new Error(`Invalid target: ${target} (expected chrome or firefox)`);
+  }
+  const out = {};
+  for (const [key, val] of Object.entries(manifest)) {
+    if (target === "chrome" && key === "browser_specific_settings") continue;
+    if (target === "firefox" && key === "minimum_chrome_version") continue;
+    if (key === "background" && val && typeof val === "object") {
+      const bg = {};
+      for (const [bgKey, bgVal] of Object.entries(val)) {
+        if (target === "chrome" && bgKey === "scripts") continue;
+        if (target === "firefox" && bgKey === "service_worker") continue;
+        bg[bgKey] = bgVal;
+      }
+      if (target === "chrome" && (typeof bg.service_worker !== "string" || !bg.service_worker)) {
+        throw new Error("manifest.background.service_worker is required for chrome");
+      }
+      if (target === "firefox" && (!Array.isArray(bg.scripts) || bg.scripts.length === 0)) {
+        throw new Error("manifest.background.scripts is required for firefox");
+      }
+      out[key] = bg;
+      continue;
+    }
+    out[key] = val;
+  }
+  if (target === "firefox" && !out.browser_specific_settings?.gecko?.id) {
+    throw new Error("manifest.browser_specific_settings.gecko.id is required for firefox");
+  }
+  return JSON.stringify(out, null, 2) + "\n";
+}
+
+function packTarget({ resolvedRoot, resolvedOut, manifest, files, target }) {
+  const manifestJson = buildManifestForTarget(manifest, target);
+  const entries = files.map((name) => ({
+    name,
+    data:
+      name === "manifest.json"
+        ? Buffer.from(manifestJson, "utf8")
+        : fs.readFileSync(path.join(resolvedRoot, name))
+  }));
+  const zipBuf = buildZip(entries);
+
+  fs.mkdirSync(resolvedOut, { recursive: true });
+  const zipPath = path.join(resolvedOut, `kupas-${manifest.version}-${target}.zip`);
+  fs.writeFileSync(zipPath, zipBuf);
+  const sha256 = crypto.createHash("sha256").update(zipBuf).digest("hex");
+
+  return {
+    target,
+    zipPath,
+    version: manifest.version,
+    files,
+    size: zipBuf.length,
+    sha256
+  };
+}
+
+function pack({ rootDir = path.resolve(__dirname, ".."), outDir, target } = {}) {
+  if (target !== undefined && !TARGETS.includes(target)) {
+    throw new Error(`Invalid target: ${target} (expected chrome or firefox)`);
+  }
   const resolvedRoot = path.resolve(rootDir);
   const resolvedOut = path.resolve(outDir || path.join(resolvedRoot, "dist"));
   const manifestPath = path.join(resolvedRoot, "manifest.json");
@@ -211,40 +273,60 @@ function pack({ rootDir = path.resolve(__dirname, ".."), outDir } = {}) {
   }
 
   const files = collectAllowlistedFiles(resolvedRoot, manifest);
-  const entries = files.map((name) => ({
-    name,
-    data: fs.readFileSync(path.join(resolvedRoot, name))
-  }));
-  const zipBuf = buildZip(entries);
-
-  fs.mkdirSync(resolvedOut, { recursive: true });
-  const zipPath = path.join(resolvedOut, `kupas-${manifest.version}.zip`);
-  fs.writeFileSync(zipPath, zipBuf);
-  const sha256 = crypto.createHash("sha256").update(zipBuf).digest("hex");
-
+  if (target) {
+    return packTarget({ resolvedRoot, resolvedOut, manifest, files, target });
+  }
   return {
-    zipPath,
-    version: manifest.version,
-    files,
-    size: zipBuf.length,
-    sha256
+    chrome: packTarget({ resolvedRoot, resolvedOut, manifest, files, target: "chrome" }),
+    firefox: packTarget({ resolvedRoot, resolvedOut, manifest, files, target: "firefox" })
   };
+}
+
+function parseCliTarget(argv) {
+  let target;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--target") {
+      target = argv[i + 1];
+      if (!target) throw new Error("Missing value for --target");
+      i += 1;
+    } else if (arg.startsWith("--target=")) {
+      target = arg.slice("--target=".length);
+    } else {
+      throw new Error(`Unknown argument: ${arg}`);
+    }
+  }
+  if (target !== undefined && !TARGETS.includes(target)) {
+    throw new Error(`Invalid target: ${target} (expected chrome or firefox)`);
+  }
+  return target;
+}
+
+function printResult(res) {
+  console.log(`=== ${res.target} ===`);
+  for (const file of res.files) {
+    console.log(file);
+  }
+  console.log(`Files: ${res.files.length}`);
+  console.log(`Output: ${path.relative(process.cwd(), res.zipPath).replace(/\\/g, "/")}`);
+  console.log(`Size: ${res.size} bytes`);
+  console.log(`SHA-256: ${res.sha256}`);
 }
 
 if (require.main === module) {
   try {
-    const res = pack();
-    for (const file of res.files) {
-      console.log(file);
+    const target = parseCliTarget(process.argv.slice(2));
+    const out = pack({ target });
+    if (target) {
+      printResult(out);
+    } else {
+      printResult(out.chrome);
+      printResult(out.firefox);
     }
-    console.log(`Files: ${res.files.length}`);
-    console.log(`Output: ${path.relative(process.cwd(), res.zipPath).replace(/\\/g, "/")}`);
-    console.log(`Size: ${res.size} bytes`);
-    console.log(`SHA-256: ${res.sha256}`);
   } catch (err) {
     console.error(err && err.message ? err.message : String(err));
     process.exit(1);
   }
 }
 
-module.exports = { pack, validatePath, buildZip };
+module.exports = { pack, buildManifestForTarget, validatePath, buildZip };

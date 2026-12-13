@@ -49,44 +49,88 @@ function parseCentralDirectory(zipBuf) {
 }
 
 module.exports = (test, assert) => {
-  test("pack: builds deterministic allowlisted zip with valid central directory", () => {
+  test("pack: builds deterministic allowlisted chrome and firefox zips", () => {
     const tmp1 = fs.mkdtempSync(path.join(os.tmpdir(), "kupas-pack-1-"));
     const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), "kupas-pack-2-"));
     try {
       const res1 = pack({ rootDir: ROOT, outDir: tmp1 });
       const res2 = pack({ rootDir: ROOT, outDir: tmp2 });
 
-      assert.equal(res1.sha256, res2.sha256, "Two pack runs must produce identical SHA-256");
-      const buf1 = fs.readFileSync(res1.zipPath);
-      const buf2 = fs.readFileSync(res2.zipPath);
-      assert.equal(Buffer.compare(buf1, buf2), 0, "Two pack runs must produce identical bytes");
+      for (const target of ["chrome", "firefox"]) {
+        const r1 = res1[target];
+        const r2 = res2[target];
+        assert.ok(r1 && r2, `Missing ${target} result`);
+        assert.equal(path.basename(r1.zipPath), `kupas-${r1.version}-${target}.zip`);
+        assert.equal(r1.sha256, r2.sha256, `Two pack runs must produce identical SHA-256 for ${target}`);
+        const buf1 = fs.readFileSync(r1.zipPath);
+        const buf2 = fs.readFileSync(r2.zipPath);
+        assert.equal(Buffer.compare(buf1, buf2), 0, `Two pack runs must produce identical bytes for ${target}`);
 
-      const entries = parseCentralDirectory(buf1);
-      const names = entries.map((e) => e.name);
-      assert.deepEqual(names, res1.files);
+        const entries = parseCentralDirectory(buf1);
+        const names = entries.map((e) => e.name);
+        assert.deepEqual(names, r1.files);
 
-      for (const name of names) {
-        assert.ok(!name.includes(".."), `Unexpected .. in ${name}`);
-        assert.ok(!name.split("/").some((p) => p.startsWith(".")), `Dotfile in zip: ${name}`);
-        assert.ok(!/^(?:tests|tools|docs|\.agents|dist)\//.test(name), `Forbidden dir in zip: ${name}`);
+        for (const name of names) {
+          assert.ok(!name.includes(".."), `Unexpected .. in ${name}`);
+          assert.ok(!name.split("/").some((p) => p.startsWith(".")), `Dotfile in zip: ${name}`);
+          assert.ok(!/^(?:tests|tools|docs|\.agents|dist)\//.test(name), `Forbidden dir in zip: ${name}`);
+        }
+
+        assert.ok(names.includes("manifest.json"));
+        assert.ok(names.includes("LICENSE"));
+        assert.ok(names.includes("PRIVACY.md"));
+        assert.ok(names.includes("_locales/en/messages.json"));
+        assert.ok(names.includes("_locales/id/messages.json"));
+        assert.ok(names.includes("icons/icon-16.png"));
+        assert.ok(names.includes("icons/icon-128.png"));
+        assert.ok(names.includes("src/background/worker.js"));
+        assert.ok(names.includes("src/panel/panel.js"));
+
+        const manifestEntry = entries.find((e) => e.name === "manifest.json");
+        const rawManifest = zlib.inflateRawSync(manifestEntry.compressed).toString("utf8");
+        assert.ok(rawManifest.endsWith("\n"), `${target} manifest must end with newline`);
+        assert.ok(!rawManifest.includes("\t"), `${target} manifest must use 2-space JSON`);
+        const inflated = JSON.parse(rawManifest);
+        assert.equal(inflated.version, r1.version);
+
+        if (target === "chrome") {
+          assert.equal(inflated.background.service_worker, "src/background/worker.js");
+          assert.equal(inflated.background.scripts, undefined);
+          assert.equal(inflated.browser_specific_settings, undefined);
+          assert.equal(inflated.minimum_chrome_version, "121");
+        } else {
+          assert.deepEqual(inflated.background.scripts, ["src/background/worker.js"]);
+          assert.equal(inflated.background.service_worker, undefined);
+          assert.equal(inflated.minimum_chrome_version, undefined);
+          assert.equal(inflated.browser_specific_settings?.gecko?.id, "kupas@dhkysf");
+          assert.equal(inflated.browser_specific_settings?.gecko?.strict_min_version, "140.0");
+          assert.deepEqual(
+            inflated.browser_specific_settings?.gecko?.data_collection_permissions?.required,
+            ["none"]
+          );
+        }
       }
-
-      assert.ok(names.includes("manifest.json"));
-      assert.ok(names.includes("LICENSE"));
-      assert.ok(names.includes("PRIVACY.md"));
-      assert.ok(names.includes("_locales/en/messages.json"));
-      assert.ok(names.includes("_locales/id/messages.json"));
-      assert.ok(names.includes("icons/icon-16.png"));
-      assert.ok(names.includes("icons/icon-128.png"));
-      assert.ok(names.includes("src/background/worker.js"));
-      assert.ok(names.includes("src/panel/panel.js"));
-
-      const manifestEntry = entries.find((e) => e.name === "manifest.json");
-      const inflated = JSON.parse(zlib.inflateRawSync(manifestEntry.compressed).toString("utf8"));
-      assert.equal(inflated.version, res1.version);
     } finally {
       fs.rmSync(tmp1, { recursive: true, force: true });
       fs.rmSync(tmp2, { recursive: true, force: true });
+    }
+  });
+
+  test("pack: supports single target option and rejects invalid target", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kupas-pack-one-"));
+    try {
+      const chromeOnly = pack({ rootDir: ROOT, outDir: tmp, target: "chrome" });
+      assert.equal(chromeOnly.target, "chrome");
+      assert.ok(fs.existsSync(path.join(tmp, `kupas-${chromeOnly.version}-chrome.zip`)));
+      assert.ok(!fs.existsSync(path.join(tmp, `kupas-${chromeOnly.version}-firefox.zip`)));
+
+      const firefoxOnly = pack({ rootDir: ROOT, outDir: tmp, target: "firefox" });
+      assert.equal(firefoxOnly.target, "firefox");
+      assert.ok(fs.existsSync(path.join(tmp, `kupas-${firefoxOnly.version}-firefox.zip`)));
+
+      assert.throws(() => pack({ rootDir: ROOT, outDir: tmp, target: "safari" }), /Invalid target/);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
     }
   });
 
