@@ -16,7 +16,7 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 ## ADR-03: Chrome + Edge only, Manifest V3
 - **Decision:** One MV3 codebase for Chrome and Edge (both Chromium). `minimum_chrome_version` 120.
 - **Why:** Owner's choice; Edge accepts Chrome extensions as-is.
-- **Rejected for now:** Firefox (backlog).
+- **Status:** Superseded by ADR-14.
 
 ## ADR-04: Zero-build classic scripts
 - **Decision:** Plain JS files, one IIFE each, attached to `globalThis.Kupas`, listed in load order in `manifest.json`. No npm dependencies or bundler; Node only for tests/tools.
@@ -66,3 +66,8 @@ Short log of key decisions. Do not reverse one silently: add a new ADR that mark
 - **Decision:** `Kupas.classifyVideo` (`src/core/classify.js`) picks the default tab from the three extractor outputs (`recipe`, `list`, `review`) rather than a separate title-keyword heuristic. Scores: `recipe = hasRecipe ? 2 + (written steps ? 1 : 0) : 0`, `list = hasList ? 2 + (titleCount !== null ? 1 : 0) : 0`, `review = hasReview ? 2 + (verdict highlight ? 1 : 0) : 0`. Highest wins; ties break `recipe > list > review`; all zero → `overview`.
 - **Why:** Reuses the exact extractor signals, avoids a second keyword system drifting out of sync, and stays deterministic and testable offline.
 - **Consequences:** A video with no written chapters/description/comments (like `RcakhQN0lOM` before transcript load) honestly defaults to `overview`. Users can override the default tab in Settings (`kupas.settings`).
+
+## ADR-14: Firefox from the same codebase
+- **Decision:** Support Chrome 121+, Edge, and Firefox 140+ from one MV3 codebase using dual `background` keys (`service_worker` + `scripts`) in `manifest.json`, fixed gecko ID `kupas@dhkysf` with `data_collection_permissions.required: ["none"]`, and per-store zips built in memory by `tools/pack.js` (`kupas-<version>-chrome.zip` and `kupas-<version>-firefox.zip`).
+- **Why:** Firefox 140+ is required for `data_collection_permissions`; Chrome 121+ and Firefox 121+ each ignore the other browser's `background` key when loading unpacked, while stripping per-store keys in `tools/pack.js` avoids store validator warnings. No `webextension-polyfill` is used because Firefox MV3 supports Promises on `chrome.*` for all APIs Kupas uses, keeping zero dependencies (ADR-04).
+- **Consequences:** Clipboard Copy falls back to a hidden `<textarea>` + `document.execCommand("copy")` inside the shadow root if `navigator.clipboard.writeText` is blocked. Supersedes ADR-03.

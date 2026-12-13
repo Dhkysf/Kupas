@@ -4,7 +4,7 @@
 
 ## 1. Goal
 
-A Chrome/Edge extension that, on a YouTube watch page, shows a side panel with tidy notes for the current video:
+A Chrome/Edge/Firefox extension that, on a YouTube watch page, shows a side panel with tidy notes for the current video:
 
 - **Recipe** — ingredients (grouped by section) + steps.
 - **List** — the ranked/numbered items of a "Top N" video, each with a jump-to-time button.
@@ -16,7 +16,7 @@ Anyone can use it: **no AI, no API key, no account, no strong PC**. It only read
 ## 2. Non-goals (v0.1)
 
 - No AI summaries, no "smart" rewriting, no translation.
-- No Firefox, no mobile, no YouTube Shorts.
+- No mobile, no YouTube Shorts.
 - No own server, sync, accounts, or analytics.
 - No bulk/background scraping: data is fetched only when the user opens the panel.
 - No reading on-screen text from the video frames (OCR).

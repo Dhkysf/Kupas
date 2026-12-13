@@ -7,11 +7,11 @@ description: Manifest V3, permissions, toolbar/shortcut, YouTube SPA navigation,
 # Extension (MV3) Rules
 
 ## Manifest
-- `manifest_version: 3`, `default_locale: "en"`, `minimum_chrome_version: "120"`.
+- `manifest_version: 3`, `default_locale: "en"`, `minimum_chrome_version: "121"`, `browser_specific_settings.gecko` (`id: "kupas@dhkysf"`, `strict_min_version: "140.0"`, `data_collection_permissions.required: ["none"]`).
 - `name`, `description`, and `action.default_title` use `__MSG_*__` keys from `_locales/*/messages.json`.
 - `permissions: ["storage"]`, `host_permissions: ["https://www.youtube.com/*"]`. Nothing else without an ADR.
 - One content script entry: `matches: ["https://www.youtube.com/*"]` (YouTube is a single-page app: users land on the home page and navigate to a video without a reload), `run_at: "document_idle"`, `js` = `src/core/*` then `src/content/*` then `src/panel/*` in the order in `.agents/rules/project-layout.md`.
-- Background service worker `src/background/worker.js` only handles `chrome.action.onClicked` and sends `{ type: "kupas:toggle" }` to that tab. It never fetches anything. If the tab has no content script (not YouTube, or opened before the extension was reloaded), swallow the "Receiving end does not exist" error.
+- Background script `src/background/worker.js` (dual `background.service_worker` + `background.scripts` in `manifest.json`) only handles `chrome.action.onClicked` and sends `{ type: "kupas:toggle" }` to that tab. It never fetches anything. If the tab has no content script (not YouTube, or opened before the extension was reloaded), swallow the "Receiving end does not exist" error.
 - `commands`: `_execute_action` with `suggested_key` `Alt+Shift+K` (it fires `action.onClicked`, so no extra handler); the user can change it at `chrome://extensions/shortcuts`.
 - No `web_accessible_resources` unless a decision requires it.
 
@@ -32,7 +32,7 @@ description: Manifest V3, permissions, toolbar/shortcut, YouTube SPA navigation,
 - Item row component (`makeItemRow`): `[m:ss button] text [source chip]`, reused across Overview sections.
 - Tabs: `role="tablist"` / `role="tab"` / `role="tabpanel"` with `aria-selected`, `aria-controls`, roving `tabIndex`, and `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard navigation. Empty tabs stay clickable and are muted (`title` + `aria-description`). The `Data` tab is hidden unless `debug` is enabled in settings.
 - Settings: `src/content/settings.js` stores `{ defaultTab: "auto", debug: false }` under `chrome.storage.sync` key `kupas.settings` (validated on read, live `onChanged` updates). A gear button in the header opens the in-drawer Settings view (Back button, focus moves to heading on open and back to gear on close).
-- Copy uses `navigator.clipboard.writeText` with plain text: header (`title`, `channel`, `https://www.youtube.com/watch?v=<id>`) + the active tab's `*ToText` (`Kupas.recipeToText`, `Kupas.listToText`, `Kupas.reviewToText`, or `Kupas.overviewToText` — one item per line, `m:ss` timestamps, source labels in brackets; transcript included only if loaded). Show a short `"Copied"` / `"Copy failed"` status.
+- Copy uses `navigator.clipboard.writeText` (falling back to a hidden `<textarea>` + `document.execCommand("copy")` inside the shadow root if blocked, e.g. in Firefox content scripts) with plain text: header (`title`, `channel`, `https://www.youtube.com/watch?v=<id>`) + the active tab's `*ToText` (`Kupas.recipeToText`, `Kupas.listToText`, `Kupas.reviewToText`, or `Kupas.overviewToText` — one item per line, `m:ss` timestamps, source labels in brackets; transcript included only if loaded). Show a short `"Copied"` / `"Copy failed"` status.
 
 ## Safety
 - Build every node with `createElement` + `textContent`. Links from page data are shown as text, not clickable, in v0.1.

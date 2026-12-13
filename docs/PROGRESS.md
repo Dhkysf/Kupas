@@ -4,9 +4,11 @@
 
 - **Version:** 0.1.0
 - **Phase:** P10 release prep complete (2026-12-10) — pending owner's manual release steps.
-- **Next:** Owner runs `@release-checklist` §3–4 (Chrome + Edge smoke test, tag, push, GitHub Release).
+- **Next:** Owner runs `@release-checklist` §3–4 (Firefox 140+, Chrome, and Edge smoke test, tag, push, GitHub Release).
 
 ## Done
+
+- Firefox support (ADR-14): added dual `background` keys (`service_worker` + `scripts`), `minimum_chrome_version` 121, and `browser_specific_settings.gecko` (`kupas@dhkysf`, `140.0`, `data_collection_permissions: { required: ["none"] }`) to `manifest.json`; updated `tools/pack.js` to build `dist/kupas-<ver>-chrome.zip` and `dist/kupas-<ver>-firefox.zip` in memory (`--target` optional); added `<textarea>` + `document.execCommand("copy")` fallback in `src/panel/panel.js` + `tests/unit/panel_copy_test.js`; updated `pack_test.js`, `repo_check_test.js`, and docs.
 
 - v0.1.1 List fix: added 11th fixture `3_lLFXZEvs4` (Gnosis Power 15 RPGs) and the 75 % ranked-chapter rule in `src/core/list.js` so unranked intro/outro chapters move to `nonRanked` without triggering a false `count_mismatch` warning.
 - Docs: centered `README.md` header with shields.io badges, download button, and nav links; moved `## How it works` above Install; clarified commenter data wording in `PRIVACY.md`.
@@ -74,7 +76,6 @@
 
 - "Load more comments" button (v0.1 reads only the first page, about 20 top comments).
 - Export notes to a `.md` / `.txt` file.
-- Firefox port.
 - YouTube Shorts support.
 - More lexicon languages besides Indonesian and English.
 - Share the *ToText formatting helpers in src/core/text.js (audit #12, after v0.1 — touches all extractors).

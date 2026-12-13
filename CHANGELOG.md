@@ -5,6 +5,11 @@ All notable changes to Kupas are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Firefox (desktop 140+) support** from the same MV3 codebase (`background.scripts` + `browser_specific_settings.gecko` with `data_collection_permissions: { required: ["none"] }`), clipboard fallback in `src/panel/panel.js`, and separate Chrome/Edge and Firefox release zips in `tools/pack.js`.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

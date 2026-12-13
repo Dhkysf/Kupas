@@ -4,7 +4,7 @@ Rules for AI coding agents working in this repository. Read this file fully befo
 
 ## 1. Project
 
-**Kupas** is a Chrome/Edge extension (Manifest V3) that turns the YouTube video being watched into tidy notes: a recipe (ingredients + steps), a numbered list (top N), or review navigation (jump to verdict/cons).
+**Kupas** is a Chrome/Edge/Firefox extension (Manifest V3) that turns the YouTube video being watched into tidy notes: a recipe (ingredients + steps), a numbered list (top N), or review navigation (jump to verdict/cons).
 It uses **no AI, no API key, and no server**. Everything comes from data already on the watch page (chapters, description, comments, transcript), and every item shows where it came from.
 Owner: a beginner on Windows (Antigravity + VS Code). The repo is **public** on GitHub.
 
@@ -15,7 +15,7 @@ Owner: a beginner on Windows (Antigravity + VS Code). The repo is **public** on 
 ## 2. Hard constraints
 
 - No AI/LLM calls, API keys, analytics, telemetry, or own server. Network requests go only to `https://www.youtube.com/*` (same origin as the page) and only after the user opens the panel.
-- Manifest V3, one codebase for Chrome and Edge. No Firefox-only APIs.
+- Manifest V3, one codebase for Chrome, Edge, and Firefox 140+; no browser-only APIs without a feature check.
 - No remote code: never load JS/CSS/fonts from a URL or CDN. No `eval`, `new Function`, or string timers.
 - Zero build: classic scripts listed in `manifest.json` in load order. No npm dependencies, bundler, framework, or TypeScript. Node is used only for `tests/` and `tools/`.
 - Permissions stay `storage` + host `https://www.youtube.com/*`. A new permission needs an ADR in `docs/DECISIONS.md` and the owner's OK first.
