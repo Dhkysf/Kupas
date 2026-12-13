@@ -36,7 +36,8 @@ module.exports = (test, assert) => {
       assert.equal(w.chapters[0]?.source || null, expected.chapters.source, `${id}: chapter source mismatch`);
 
       const c = Kupas.parseComments(commentsJson);
-      assert.equal(c.ok, true, `${id}: parseComments failed`);
+      const expectedCommentsOk = expected.comments.ok !== undefined ? expected.comments.ok : true;
+      assert.equal(c.ok, expectedCommentsOk, `${id}: parseComments failed`);
       assert.ok(c.comments.length >= expected.comments.min_count, `${id}: comments count too low`);
       assert.equal(c.comments.some((x) => x.isPinned), expected.comments.has_pinned, `${id}: pinned mismatch`);
       assert.equal(

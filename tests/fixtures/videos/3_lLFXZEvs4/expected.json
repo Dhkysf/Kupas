@@ -1,0 +1,80 @@
+{
+  "title_includes": "15 Best RPGs That You Can Play for 100+ Hours!",
+  "channel": "Gnosis Power",
+  "chapters": {
+    "count": 16,
+    "first": "Perfect RPGs",
+    "last": "1. Elden Ring (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)",
+    "source": "chapter"
+  },
+  "has_description": true,
+  "comments": {
+    "ok": false,
+    "min_count": 0,
+    "has_pinned": false,
+    "creator_count": 0
+  },
+  "overview": {
+    "nav": {
+      "count": 16,
+      "source": "chapter",
+      "first_t": 0,
+      "last_t": 589
+    },
+    "notes_count": 0,
+    "warnings": []
+  },
+  "recipe": {
+    "hasRecipe": false,
+    "ingredients_count": 0,
+    "groups": [],
+    "steps_count": 0,
+    "warnings": []
+  },
+  "list": {
+    "hasList": true,
+    "titleCount": 15,
+    "primary": {
+      "source": "chapter",
+      "count": 15,
+      "first": "15. Last Epoch (PC)",
+      "first_t": 30,
+      "last": "1. Elden Ring (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)",
+      "last_t": 589,
+      "ranks": [
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "nonRanked": [
+      "Perfect RPGs"
+    ],
+    "notes_count": 0,
+    "candidates": [],
+    "warnings": []
+  },
+  "review": {
+    "hasReview": false,
+    "highlights": [],
+    "needsTranscript": true,
+    "warnings": [
+      "no_written_review"
+    ]
+  },
+  "classify": {
+    "tab": "list"
+  }
+}

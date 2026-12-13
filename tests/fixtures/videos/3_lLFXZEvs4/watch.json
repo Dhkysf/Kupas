@@ -1,0 +1,405 @@
+{
+  "initialData": {
+    "currentVideoEndpoint": {
+      "watchEndpoint": {
+        "videoId": "3_lLFXZEvs4"
+      }
+    },
+    "contents": {
+      "twoColumnWatchNextResults": {
+        "results": {
+          "results": {
+            "contents": [
+              {
+                "videoPrimaryInfoRenderer": {
+                  "title": {
+                    "simpleText": "15 Best RPGs That You Can Play for 100+ Hours!"
+                  }
+                }
+              },
+              {
+                "videoSecondaryInfoRenderer": {
+                  "owner": {
+                    "videoOwnerRenderer": {
+                      "title": {
+                        "simpleText": "Gnosis Power"
+                      }
+                    }
+                  },
+                  "attributedDescription": {
+                    "content": "Some games give you a quick weekend adventure. Others quietly take over your entire calendar, ruin your sleep schedule, and make you forget what sunlight looks like. Let us talk about 15 massive role-playing games that respect your wallet, destroy your free time, and keep you coming back for just one more quest.\n\n15 Best RPGs That You Can Play for 100+ Hours!\n\nTIMESTAMPS:\n00:00 Perfect RPGs\n00:30 #15. Last Epoch (PC)\n01:10 #14. Enshrouded (PC, PS5)\n01:52 #13. Pathfinder: Wrath of the Righteous (PC, Mac, PS4, PS5, Xbox One, Switch)\n02:30 #12. Grim Dawn (PC, Xbox One)\n03:11 #11. Dragon Age: Origins (PC, Mac, PS3, Xbox 360)\n03:50 #10. Monster Hunter World & Wilds (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)\n04:32 #9. Fallout: New Vegas (PC, PS3, Xbox 360)\n05:10 #8. Divinity: Original Sin 2 - Definitive Edition (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S, Switch, Switch 2)\n05:50 #7. Path of Exile 1 & 2 (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S)\n06:30 #6. The Elder Scrolls V: Skyrim (PC, PS3, PS4, PS5, Xbox 360, Xbox One, Xbox Series X/S, Switch, Switch 2)\n07:09 #5. Warhammer 40,000: Rogue Trader (PC, Mac, PS5, Xbox Series X/S, Switch 2)\n07:49 #4. The Witcher 3 (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch, Switch 2)\n08:28 #3. Cyberpunk 2077 (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)\n09:08 #2. Baldur's Gate 3 (PC, Mac, Linux, PS5, Xbox Series X/S)\n09:49 #1. Elden Ring (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)\n\nSUBSCRIBE for more content!\n\n#best #rpg #games"
+                  }
+                }
+              },
+              {
+                "itemSectionRenderer": {
+                  "sectionIdentifier": "comment-item-section",
+                  "contents": [
+                    {
+                      "continuationItemRenderer": {
+                        "continuationEndpoint": {
+                          "continuationCommand": {
+                            "token": "Eg0SCzNfbExGWFpFdnM0GAYyJSIRIgszX2xMRlhaRXZzNDAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "playerOverlays": {
+      "playerOverlayRenderer": {
+        "decoratedPlayerBarRenderer": {
+          "decoratedPlayerBarRenderer": {
+            "playerBar": {
+              "multiMarkersPlayerBarRenderer": {
+                "markersMap": [
+                  {
+                    "key": "DESCRIPTION_CHAPTERS",
+                    "value": {
+                      "chapters": [
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "Perfect RPGs"
+                            },
+                            "timeRangeStartMillis": 0
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "15. Last Epoch (PC)"
+                            },
+                            "timeRangeStartMillis": 30000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "14. Enshrouded (PC, PS5)"
+                            },
+                            "timeRangeStartMillis": 70000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "13. Pathfinder: Wrath of the Righteous (PC, Mac, PS4, PS5, Xbox One, Switch)"
+                            },
+                            "timeRangeStartMillis": 112000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "12. Grim Dawn (PC, Xbox One)"
+                            },
+                            "timeRangeStartMillis": 150000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "11. Dragon Age: Origins (PC, Mac, PS3, Xbox 360)"
+                            },
+                            "timeRangeStartMillis": 191000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "10. Monster Hunter World & Wilds (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)"
+                            },
+                            "timeRangeStartMillis": 230000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "9. Fallout: New Vegas (PC, PS3, Xbox 360)"
+                            },
+                            "timeRangeStartMillis": 272000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "8. Divinity: Original Sin 2 - Definitive Edition (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S, Switch, Switch 2)"
+                            },
+                            "timeRangeStartMillis": 310000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "7. Path of Exile 1 & 2 (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S)"
+                            },
+                            "timeRangeStartMillis": 350000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "6. The Elder Scrolls V: Skyrim (PC, PS3, PS4, PS5, Xbox 360, Xbox One, Xbox Series X/S, Switch, Switch 2)"
+                            },
+                            "timeRangeStartMillis": 390000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "5. Warhammer 40,000: Rogue Trader (PC, Mac, PS5, Xbox Series X/S, Switch 2)"
+                            },
+                            "timeRangeStartMillis": 429000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "4. The Witcher 3 (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch, Switch 2)"
+                            },
+                            "timeRangeStartMillis": 469000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "3. Cyberpunk 2077 (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)"
+                            },
+                            "timeRangeStartMillis": 508000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "2. Baldur's Gate 3 (PC, Mac, Linux, PS5, Xbox Series X/S)"
+                            },
+                            "timeRangeStartMillis": 548000
+                          }
+                        },
+                        {
+                          "chapterRenderer": {
+                            "title": {
+                              "simpleText": "1. Elden Ring (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)"
+                            },
+                            "timeRangeStartMillis": 589000
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "engagementPanels": [
+      {
+        "getTranscriptEndpoint": {
+          "params": "CgszX2xMRlhaRXZzNBISQ2dOaGMzSVNBbVZ1R2dBJTNEGAEqM2VuZ2FnZW1lbnQtcGFuZWwtc2VhcmNoYWJsZS10cmFuc2NyaXB0LXNlYXJjaC1wYW5lbDABOAFAAQ%3D%3D"
+        }
+      }
+    ]
+  },
+  "playerResponse": {
+    "playabilityStatus": {
+      "status": "OK"
+    },
+    "videoDetails": {
+      "videoId": "3_lLFXZEvs4",
+      "title": "15 Best RPGs That You Can Play for 100+ Hours!",
+      "author": "Gnosis Power",
+      "lengthSeconds": "642",
+      "shortDescription": "Some games give you a quick weekend adventure. Others quietly take over your entire calendar, ruin your sleep schedule, and make you forget what sunlight looks like. Let us talk about 15 massive role-playing games that respect your wallet, destroy your free time, and keep you coming back for just one more quest.\n\n15 Best RPGs That You Can Play for 100+ Hours!\n\nTIMESTAMPS:\n00:00 Perfect RPGs\n00:30 #15. Last Epoch (PC)\n01:10 #14. Enshrouded (PC, PS5)\n01:52 #13. Pathfinder: Wrath of the Righteous (PC, Mac, PS4, PS5, Xbox One, Switch)\n02:30 #12. Grim Dawn (PC, Xbox One)\n03:11 #11. Dragon Age: Origins (PC, Mac, PS3, Xbox 360)\n03:50 #10. Monster Hunter World & Wilds (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)\n04:32 #9. Fallout: New Vegas (PC, PS3, Xbox 360)\n05:10 #8. Divinity: Original Sin 2 - Definitive Edition (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S, Switch, Switch 2)\n05:50 #7. Path of Exile 1 & 2 (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S)\n06:30 #6. The Elder Scrolls V: Skyrim (PC, PS3, PS4, PS5, Xbox 360, Xbox One, Xbox Series X/S, Switch, Switch 2)\n07:09 #5. Warhammer 40,000: Rogue Trader (PC, Mac, PS5, Xbox Series X/S, Switch 2)\n07:49 #4. The Witcher 3 (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch, Switch 2)\n08:28 #3. Cyberpunk 2077 (PC, Mac, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)\n09:08 #2. Baldur's Gate 3 (PC, Mac, Linux, PS5, Xbox Series X/S)\n09:49 #1. Elden Ring (PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch 2)\n\nSUBSCRIBE for more content!\n\n#best #rpg #games"
+    },
+    "captions": {
+      "playerCaptionsTracklistRenderer": {
+        "captionTracks": [
+          {
+            "languageCode": "ar",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Arab (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=ar&kind=asr"
+          },
+          {
+            "languageCode": "nl",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Belanda (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=nl&kind=asr"
+          },
+          {
+            "languageCode": "bn",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Bengali (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=bn&kind=asr"
+          },
+          {
+            "languageCode": "hi",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Hindi (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=hi&kind=asr"
+          },
+          {
+            "languageCode": "iw",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Ibrani (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=iw&kind=asr"
+          },
+          {
+            "languageCode": "id",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Indonesia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=id&kind=asr"
+          },
+          {
+            "languageCode": "en",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Inggris (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=en&kind=asr"
+          },
+          {
+            "languageCode": "it",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Italia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=it&kind=asr"
+          },
+          {
+            "languageCode": "ja",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Jepang (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=ja&kind=asr"
+          },
+          {
+            "languageCode": "de",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Jerman (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=de&kind=asr"
+          },
+          {
+            "languageCode": "ko",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Korea (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=ko&kind=asr"
+          },
+          {
+            "languageCode": "ml",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Malayalam (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=ml&kind=asr"
+          },
+          {
+            "languageCode": "pl",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Polski (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=pl&kind=asr"
+          },
+          {
+            "languageCode": "pt",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Portugis (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=pt&kind=asr"
+          },
+          {
+            "languageCode": "fr",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Prancis (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=fr&kind=asr"
+          },
+          {
+            "languageCode": "pa",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Punjabi (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=pa&kind=asr"
+          },
+          {
+            "languageCode": "ru",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Rusia (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=ru&kind=asr"
+          },
+          {
+            "languageCode": "es",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Spanyol (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=es&kind=asr"
+          },
+          {
+            "languageCode": "ta",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Tamil (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=ta&kind=asr"
+          },
+          {
+            "languageCode": "te",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Telugu (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=te&kind=asr"
+          },
+          {
+            "languageCode": "uk",
+            "kind": "asr",
+            "name": {
+              "simpleText": "Ukraina (dibuat otomatis)"
+            },
+            "baseUrl": "/api/timedtext?v=3_lLFXZEvs4&lang=uk&kind=asr"
+          }
+        ]
+      }
+    }
+  },
+  "ytcfg": {
+    "apiKey": "REDACTED",
+    "clientVersion": "2.20261210.10.00",
+    "visitorData": "REDACTED",
+    "hl": "id",
+    "gl": "ID"
+  }
+}
